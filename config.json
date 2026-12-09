@@ -9,7 +9,8 @@
     },
     "reconnect_min_seconds": 2,
     "reconnect_max_seconds": 60,
-    "max_connects_per_minute": 8
+    "max_connects_per_minute": 8,
+    "down_grace_seconds": 30
   },
   "events": {
     "farm_buffer_m": 500,

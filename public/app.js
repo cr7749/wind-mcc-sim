@@ -44,6 +44,7 @@ const EVENT_KINDS = {
   lost: { label: "訊號中斷", sev: "serious", group: "signal" },
   regained: { label: "訊號恢復", sev: "good", group: "signal" },
   up: { label: "上游連線", sev: "good", group: "upstream" },
+  blip: { label: "短暫斷線", sev: "info", group: "upstream" },
   stale: { label: "上游無資料", sev: "warning", group: "upstream" },
   down: { label: "上游中斷", sev: "critical", group: "upstream" },
   error: { label: "上游錯誤", sev: "critical", group: "upstream" },
@@ -69,6 +70,8 @@ const S = {
   limits: null,
   dirtyMap: true, dirtyLists: true,
   upstream: "closed",   // closed | connecting | open
+  downSince: 0,         // 斷線開始時間（0＝沒有斷線中）
+  downLogged: false,    // 這次斷線是否已超過寬限時間並記錄
   staleFired: false,
 };
 
@@ -247,8 +250,9 @@ function aoiGeojson() {
 
 // ------------------------------------------------------------------ Open Waters 連線
 const Ais = (() => {
-  let ws = null, attempt = 0, timer = null;
+  let ws = null, attempt = 0, timer = null, graceTimer = null, lastClose = "";
   const connects = [];
+  const graceMs = () => (S.cfg.ais.down_grace_seconds ?? 30) * 1000;
 
   function connect() {
     clearTimeout(timer);
@@ -264,9 +268,17 @@ const Ais = (() => {
     ws = new WebSocket(S.cfg.ais.url);
     ws.onopen = () => {
       attempt = 0;
+      clearTimeout(graceTimer);
+      subscribe(); // 先訂閱再標成已連線，燈號才不會一開始就判成「無資料」
       setUpstream("open");
-      addEvent("up", { text: "已連上 Open Waters" });
-      subscribe();
+      if (!S.downSince) addEvent("up", { text: "已連上 Open Waters" });
+      else {
+        const secs = Math.round((Date.now() - S.downSince) / 1000);
+        if (S.downLogged) addEvent("up", { text: `已恢復連線（中斷 ${fmtDur(secs)}）` });
+        else addEvent("blip", { text: `${lastClose}，${secs} 秒後自動重連成功` });
+      }
+      S.downSince = 0;
+      S.downLogged = false;
     };
     ws.onmessage = (m) => {
       let d;
@@ -277,13 +289,38 @@ const Ais = (() => {
     };
     ws.onclose = (e) => {
       const wasOpen = S.upstream === "open";
+      if (wasOpen && !S.downSince) {
+        // 1006 多半是 Open Waters 伺服器重新部署或網路短暫中斷，先安靜重連，
+        // 超過寬限時間還沒恢復才記成「上游中斷」。
+        S.downSince = Date.now();
+        lastClose = e.code === 4000 ? "太久沒資料，主動斷開"
+          : `連線被切斷（代碼 ${e.code}${e.reason ? "，" + e.reason : ""}）`;
+        graceTimer = setTimeout(() => {
+          if (S.upstream === "open" || !S.downSince) return;
+          S.downLogged = true;
+          addEvent("down", { text: `${lastClose}，${Math.round(graceMs() / 1000)} 秒內沒有恢復，持續重連中` });
+          renderUpstream();
+        }, graceMs());
+      }
       setUpstream("closed");
-      if (wasOpen) addEvent("down", { text: `連線中斷（代碼 ${e.code}${e.reason ? "，" + e.reason : ""}），稍後重連` });
       const base = S.cfg.ais.reconnect_min_seconds * 2 ** attempt++;
       const delay = Math.min(S.cfg.ais.reconnect_max_seconds, base) * (0.8 + Math.random() * 0.4);
       timer = setTimeout(connect, delay * 1000);
     };
     ws.onerror = () => {}; // onclose 會接手
+  }
+
+  // 電腦睡眠喚醒、網路恢復、分頁切回前景時，不等退避計時器，立刻重連
+  function kick() {
+    if (ws && ws.readyState !== WebSocket.CLOSED) return;
+    attempt = 0;
+    connect();
+  }
+
+  // 已連線但很久沒資料（例如睡眠後連線其實已死）：主動關掉重連
+  function restart(reason) {
+    if (!ws || ws.readyState !== WebSocket.OPEN) return;
+    ws.close(4000, reason);
   }
 
   function subscribe() {
@@ -294,8 +331,15 @@ const Ais = (() => {
     ws.send(JSON.stringify({ type: "subscribe", bbox: [[s, w, n, e]], snapshot: true }));
   }
 
-  return { connect, subscribe };
+  window.addEventListener("online", kick);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+
+  return { connect, subscribe, restart };
 })();
+
+function fmtDur(secs) {
+  return secs < 120 ? `${secs} 秒` : `${Math.round(secs / 60)} 分鐘`;
+}
 
 function setUpstream(state) {
   S.upstream = state;
@@ -397,7 +441,8 @@ function updateFarms(v, live) {
 function tickChecks() {
   const now = Date.now();
   const lostMs = S.cfg.events.signal_lost_minutes * 60000;
-  for (const v of S.vessels.values()) {
+  // 自己斷線時不判斷船的訊號中斷，免得把上游問題誤報成船的問題
+  for (const v of S.upstream === "open" ? S.vessels.values() : []) {
     if (!v.live || v.lostFired || !v.time || now - v.time < lostMs) continue;
     const inScope = S.cfg.events.signal_lost_scope === "aoi" ? inAoi(v) : v.farms.size > 0;
     if (!inScope) continue;
@@ -406,7 +451,8 @@ function tickChecks() {
   }
   if (S.upstream === "open" && !S.staleFired && now - Math.max(S.lastDataAt, S.subscribedAt) > S.cfg.events.upstream_stale_minutes * 60000) {
     S.staleFired = true;
-    addEvent("stale", { text: `已 ${S.cfg.events.upstream_stale_minutes} 分鐘沒有收到任何 AIS 資料` });
+    addEvent("stale", { text: `已 ${S.cfg.events.upstream_stale_minutes} 分鐘沒有收到任何 AIS 資料，主動重新連線` });
+    Ais.restart("no data");
   }
   if (S.staleFired && now - S.lastDataAt < 60000) S.staleFired = false;
   renderUpstream();
@@ -460,6 +506,10 @@ function renderUpstream() {
   const now = Date.now();
   let state = "critical", text = "未連線";
   if (S.upstream === "connecting") { state = "warning"; text = "連線中…"; }
+  if (S.upstream !== "open" && S.downSince) {
+    if (S.downLogged) text = "中斷，重連中";
+    else { state = "warning"; text = "重新連線中…"; }
+  }
   if (S.upstream === "open") {
     const quiet = now - Math.max(S.lastDataAt, S.subscribedAt) > S.cfg.events.upstream_stale_minutes * 60000;
     state = quiet ? "warning" : "good";
