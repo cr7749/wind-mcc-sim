@@ -2,6 +2,7 @@ name: 部署網站到 GitHub Pages
 
 # 推到 main 時自動部署；也可在 Actions 頁手動執行。
 # 第一次使用前：Settings → Pages → Source 選「GitHub Actions」。
+#   （設定頁：https://github.com/cr7749/wind-mcc-sim/settings/pages，Custom domain 留空即可）
 # 只有公開 repo（GitHub Free）能用 Pages；repo 改成私人時網站會下線。
 on:
   push:
