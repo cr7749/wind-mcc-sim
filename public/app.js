@@ -139,7 +139,7 @@ function buildMap() {
         turbines: { type: "geojson", data: S.turbines, attribution: "風機：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報" },
         lanes: { type: "geojson", data: S.lanes },
         tracks: { type: "geojson", data: fc([]) },
-        vessels: { type: "geojson", data: fc([]), attribution: 'AIS：<a href="https://openwaters.io/ais/" target="_blank">Open Waters AIS</a>（各筆來源見 source；僅供個人學習，禁止散布）' },
+        vessels: { type: "geojson", data: fc([]), attribution: 'AIS：<a href="https://openwaters.io/ais/" target="_blank">Open Waters AIS</a>；Data: <a href="https://www.aishub.net" target="_blank">AISHub contributors</a>（各筆來源見 source；僅供個人學習，禁止散布）' },
         atons: { type: "geojson", data: fc([]) },
       },
       layers: [
