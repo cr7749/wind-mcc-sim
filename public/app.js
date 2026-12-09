@@ -146,8 +146,8 @@ function buildMap() {
           paint: { "line-color": "#c2c2c2", "line-width": 1, "line-opacity": 0.5, "line-dasharray": [1, 3] } },
         { id: "farms-fill", type: "fill", source: "farms",
           paint: {
-            "fill-color": ["match", ["get", "status"], "規劃中", "#9c9c9c", cssVar("--farm")],
-            "fill-opacity": ["match", ["get", "status"], "運轉中", 0.2, "施工中", 0.1, 0.07],
+            "fill-color": ["match", ["get", "status"], "規劃中", "#9c9c9c", "暫停開發", "#6b6b6b", cssVar("--farm")],
+            "fill-opacity": ["match", ["get", "status"], "運轉中", 0.2, "施工中", 0.1, "暫停開發", 0.04, 0.07],
           } },
         { id: "farms-line-op", type: "line", source: "farms", filter: ["==", ["get", "status"], "運轉中"],
           paint: { "line-color": cssVar("--farm"), "line-width": 1.5 } },
@@ -155,6 +155,8 @@ function buildMap() {
           paint: { "line-color": cssVar("--farm"), "line-width": 1.5, "line-dasharray": [3, 2] } },
         { id: "farms-line-pl", type: "line", source: "farms", filter: ["==", ["get", "status"], "規劃中"],
           paint: { "line-color": "#9c9c9c", "line-width": 1.5, "line-dasharray": [1, 2] } },
+        { id: "farms-line-ps", type: "line", source: "farms", filter: ["==", ["get", "status"], "暫停開發"],
+          paint: { "line-color": "#6b6b6b", "line-width": 1, "line-dasharray": [1, 4] } },
         { id: "farms-selected", type: "line", source: "farms", filter: ["==", ["get", "id"], ""],
           paint: { "line-color": "#efefef", "line-width": 2.5 } },
         { id: "cables-corridor", type: "fill", source: "cables", filter: ["==", ["geometry-type"], "Polygon"],
@@ -199,7 +201,7 @@ function buildMap() {
   // 圖層開關
   const groups = [
     ["底圖", ["basemap"], true], ["海事標誌", ["seamark"], true], ["水深", ["gebco"], false],
-    ["風場", ["farms-fill", "farms-line-op", "farms-line-uc", "farms-line-pl", "farms-selected"], true],
+    ["風場", ["farms-fill", "farms-line-op", "farms-line-uc", "farms-line-pl", "farms-line-ps", "farms-selected"], true],
     ["風機", ["turbines"], true],
     ["海纜", ["cables-corridor", "cables-corridor-line", "cables-array", "cables-export"], true], ["航道", ["lanes-fill", "lanes-line", "lanes-report"], true],
     ["AIS", ["vessels-still", "vessels-moving", "vessel-selected", "atons"], true], ["航跡", ["tracks"], true],
@@ -217,7 +219,7 @@ function buildMap() {
   $("#legend").innerHTML =
     Object.values(SHIP_CATS).map((c) => `<div><i class="sw arrow" style="background:${c.color}"></i>${c.label}</div>`).join("") +
     `<div><i class="sw dot" style="background:#9c9c9c"></i>圓點＝靜止或無航向；箭頭＝依 COG 旋轉</div>
-     <div><i class="sw" style="background:${cssVar("--farm")};opacity:.5"></i>風場（實線運轉中／虛線施工中／點線規劃中）</div>
+     <div><i class="sw" style="background:${cssVar("--farm")};opacity:.5"></i>風場（實線運轉中／虛線施工中／點線規劃中／深灰疏點線暫停開發）</div>
      <div><i class="sw dot" style="background:#c2c2c2"></i>風機</div>
      <div><i class="sw" style="background:${CABLE_COLOR}"></i>海纜（粗線輸出／細線陣列／虛框為只有公告範圍的海纜路廊）</div>
      <div><i class="sw dot" style="border:1.5px solid #fbb315"></i>AIS 航標（虛擬浮標等）</div>
@@ -580,7 +582,7 @@ function buildAreaSwitch() {
 
 // ------------------------------------------------------------------ 風場清單
 function buildFarmList() {
-  const order = { 運轉中: 0, 施工中: 1, 規劃中: 2 };
+  const order = { 運轉中: 0, 施工中: 1, 規劃中: 2, 暫停開發: 3 };
   const feats = [...S.farms.features].sort((a, b) => order[a.properties.status] - order[b.properties.status] || b.geometry.coordinates[0][0][1] - a.geometry.coordinates[0][0][1]);
   $("#farm-count").textContent = `${feats.length} 座・含 ${S.cfg.events.farm_buffer_m} m 緩衝`;
   const ul = $("#farm-list");
@@ -588,7 +590,7 @@ function buildFarmList() {
     const p = f.properties;
     const li = document.createElement("li");
     li.dataset.id = p.id;
-    const cls = { 運轉中: "op", 施工中: "uc", 規劃中: "pl" }[p.status];
+    const cls = { 運轉中: "op", 施工中: "uc", 規劃中: "pl", 暫停開發: "ps" }[p.status];
     li.innerHTML = `<div class="farm-row">
       <span class="name">${esc(p.name)}<span class="badge ${cls}">${p.status}</span></span>
       <span class="ships"><b data-n>0</b><small>艘</small></span>

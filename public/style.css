@@ -80,6 +80,7 @@ button:hover { border-color: var(--ink-2); }
 .badge.op { border-style: solid; color: var(--farm); border-color: var(--farm); }
 .badge.uc { border-style: dashed; color: var(--farm); border-color: var(--farm); }
 .badge.pl { border-style: dotted; }
+.badge.ps { border-style: dotted; opacity: .6; }
 
 .toggles { padding: 6px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
 .toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; }

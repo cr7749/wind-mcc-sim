@@ -216,14 +216,15 @@ SITE_OF = {
     "fengmiao1": ("台中渢妙離岸風力發電計畫第一期", set("GHIJKL")),
     "gc_ne": ("海廣離岸風力發電計畫", None),
 }
-# 能源署名單裡、本專案原本沒有的計畫：都還沒有完工或施工布告，列為規劃中
+# 能源署名單裡、本專案原本沒有的計畫：都還沒有完工或施工布告；
+# 規劃中或暫停開發（暫停開發的四座依專案擁有者提供的現況標示）
 NEW_SITES = [
-    ("haixia", "海峽", "Haixia", "海峽離岸風力發電計畫"),
-    ("haisheng3", "海盛苗栗三", "Haisheng Miaoli 3", "海盛苗栗離岸風力發電計畫三"),
-    ("haiding2", "海鼎二", "Haiding 2", "海鼎二風力發電計畫"),
-    ("huanyang", "環洋", "Huanyang", "環洋離岸風力發電計畫"),
-    ("fengmiao2", "渢妙二號", "Fengmiao 2", "台中渢妙二號離岸風力發電計畫"),
-    ("youde", "又德", "Youde", "彰化又德離岸風力發電廠"),
+    ("haixia", "海峽", "Haixia", "海峽離岸風力發電計畫", "暫停開發"),
+    ("haisheng3", "海盛苗栗三", "Haisheng Miaoli 3", "海盛苗栗離岸風力發電計畫三", "規劃中"),
+    ("haiding2", "海鼎二", "Haiding 2", "海鼎二風力發電計畫", "暫停開發"),
+    ("huanyang", "環洋", "Huanyang", "環洋離岸風力發電計畫", "暫停開發"),
+    ("fengmiao2", "渢妙二號", "Fengmiao 2", "台中渢妙二號離岸風力發電計畫", "規劃中"),
+    ("youde", "又德", "Youde", "彰化又德離岸風力發電廠", "暫停開發"),
 ]
 
 
@@ -452,11 +453,13 @@ def build():
          note="能源署名單的渢妙第一期場址有兩塊：南側 G～L 就是目前施工中的範圍，北側 A～F 沒有任何施工布告或作業通報。")
 
     # 能源署名單裡本專案原本沒有的計畫
-    for fid, name, name_en, plan in NEW_SITES:
-        farm(fid, name, name_en, "規劃中", {"type": "Polygon", "coordinates": [site_ring(sites[plan])]},
+    for fid, name, name_en, plan, status in NEW_SITES:
+        farm(fid, name, name_en, status, {"type": "Polygon", "coordinates": [site_ring(sites[plan])]},
              "boundary", "permitted_site", None, source=SITES_SRC,
              note=f"能源署許可場址（{plan}）。",
-             status_note="已取得設置同意證明文件或籌設許可；沒有找到施工或完工的航船布告，實際進度未查證。")
+             status_note=("已取得設置同意證明文件或籌設許可，目前暫停開發；沒有施工或完工的航船布告。"
+                          if status == "暫停開發" else
+                          "已取得設置同意證明文件或籌設許可；沒有找到施工或完工的航船布告，實際進度未查證。"))
 
     # 12. 大肚一號（規劃中）：公開的開發計畫文件附圖（TWD97 二度分帶＋經緯度度分秒，兩者互相吻合 ≤ 0.5 公尺）
     dadu = []

@@ -1078,7 +1078,7 @@
     "id": "haixia",
     "name": "海峽",
     "name_en": "Haixia",
-    "status": "規劃中",
+    "status": "暫停開發",
     "capacity_mw": null,
     "capacity_source": null,
     "capacity_note": "",
@@ -1090,7 +1090,7 @@
     "notice_date": "2025-07-14",
     "related_notices": [],
     "note": "能源署許可場址（海峽離岸風力發電計畫）。",
-    "status_note": "已取得設置同意證明文件或籌設許可；沒有找到施工或完工的航船布告，實際進度未查證。"
+    "status_note": "已取得設置同意證明文件或籌設許可，目前暫停開發；沒有施工或完工的航船布告。"
    }
   },
   {
@@ -1202,7 +1202,7 @@
     "id": "haiding2",
     "name": "海鼎二",
     "name_en": "Haiding 2",
-    "status": "規劃中",
+    "status": "暫停開發",
     "capacity_mw": null,
     "capacity_source": null,
     "capacity_note": "",
@@ -1214,7 +1214,7 @@
     "notice_date": "2025-07-14",
     "related_notices": [],
     "note": "能源署許可場址（海鼎二風力發電計畫）。",
-    "status_note": "已取得設置同意證明文件或籌設許可；沒有找到施工或完工的航船布告，實際進度未查證。"
+    "status_note": "已取得設置同意證明文件或籌設許可，目前暫停開發；沒有施工或完工的航船布告。"
    }
   },
   {
@@ -1422,7 +1422,7 @@
     "id": "huanyang",
     "name": "環洋",
     "name_en": "Huanyang",
-    "status": "規劃中",
+    "status": "暫停開發",
     "capacity_mw": null,
     "capacity_source": null,
     "capacity_note": "",
@@ -1434,7 +1434,7 @@
     "notice_date": "2025-07-14",
     "related_notices": [],
     "note": "能源署許可場址（環洋離岸風力發電計畫）。",
-    "status_note": "已取得設置同意證明文件或籌設許可；沒有找到施工或完工的航船布告，實際進度未查證。"
+    "status_note": "已取得設置同意證明文件或籌設許可，目前暫停開發；沒有施工或完工的航船布告。"
    }
   },
   {
@@ -1522,7 +1522,7 @@
     "id": "youde",
     "name": "又德",
     "name_en": "Youde",
-    "status": "規劃中",
+    "status": "暫停開發",
     "capacity_mw": null,
     "capacity_source": null,
     "capacity_note": "",
@@ -1534,7 +1534,7 @@
     "notice_date": "2025-07-14",
     "related_notices": [],
     "note": "能源署許可場址（彰化又德離岸風力發電廠）。",
-    "status_note": "已取得設置同意證明文件或籌設許可；沒有找到施工或完工的航船布告，實際進度未查證。"
+    "status_note": "已取得設置同意證明文件或籌設許可，目前暫停開發；沒有施工或完工的航船布告。"
    }
   },
   {
