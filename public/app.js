@@ -93,6 +93,7 @@ const S = {
   S.area = cfg.ais.default_area;
   S.areas = farms.features.map((f) => Geo.prepareArea(f, cfg.events.farm_buffer_m));
   buildMap();
+  if (!MOBILE.matches) Layout.init();
   buildAreaSwitch();
   buildFarmList();
   buildEventFilters();
@@ -210,6 +211,7 @@ function buildMap() {
   map.on("load", () => {
     map.addImage("arrow", arrowImage(), { sdf: true }); S.dirtyMap = true;
     Met.start();
+    Flow.start();
     // 手機版預設收合來源聲明，點「i」才展開
     if (MOBILE.matches) document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
   });
@@ -223,6 +225,7 @@ function buildMap() {
     ["海纜", ["cables-corridor", "cables-corridor-line", "cables-array", "cables-export"], true], ["航道", ["lanes-fill", "lanes-line", "lanes-report"], true],
     ["AIS", ["vessels-still", "vessels-moving", "vessel-selected", "atons"], true], ["航跡", ["tracks"], true],
     ["海氣象", (on) => Met.setVisible(on), true],
+    ["風場流線", (on) => Flow.setVisible(on), true],
   ];
   const box = $("#layer-toggles");
   for (const [label, ids, on] of groups) {
@@ -242,6 +245,7 @@ function buildMap() {
      <div><i class="sw" style="background:${CABLE_COLOR}"></i>海纜（粗線輸出／細線陣列／虛框為只有公告範圍的海纜路廊）</div>
      <div><i class="sw dot" style="border:1.5px solid #fbb315"></i>AIS 航標（虛擬浮標等）</div>
      <div><i class="sw met"></i>海氣象：風場中心的風速（m/s，箭頭為順風方向）與波高（m），黃框＝超過門檻，⚡＝模式預報雷雨；資料為 Open-Meteo 模式預報，非實測</div>
+     <div><i class="sw flow"></i>風場流線：線條順著 10 m 風向流動，底色與線條越亮風越強（0～20 m/s）；Open-Meteo 網格模式預報，非實測</div>
      <div id="ais-attrib"></div>`;
 
   // 提示框與點選
@@ -652,6 +656,7 @@ function buildAreaSwitch() {
       const [s, w, n, e] = a.bbox;
       map.fitBounds([[w, s], [e, n]], { padding: 30 });
       Ais.subscribe(); // 再送一次 subscribe 會取代前一個訂閱
+      Flow.areaChanged();
       S.dirtyMap = S.dirtyLists = true;
     });
     box.append(b);

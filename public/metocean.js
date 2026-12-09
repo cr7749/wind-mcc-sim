@@ -179,7 +179,7 @@ const Met = (() => {
     clearTimeout(st.timer);
     if (document.hidden) return;
     await refresh();
-    st.timer = setTimeout(tick, cfg().refresh_minutes * 60000);
+    st.timer = setTimeout(tick, (st.err ? 2 : cfg().refresh_minutes) * 60000); // 失敗（例如 429）2 分鐘後再試
   }
   function start() {
     tick();

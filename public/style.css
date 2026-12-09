@@ -32,8 +32,8 @@
 html, body { margin: 0; height: 100%; background: var(--page); color: var(--ink-1); font: 13px/1.4 var(--sans); }
 body {
   display: grid;
-  grid-template-columns: 270px 1fr 330px;
-  grid-template-rows: auto 1fr 190px;
+  grid-template-columns: var(--left-w, 270px) 1fr var(--right-w, 330px);
+  grid-template-rows: auto 1fr var(--events-h, 190px);
   grid-template-areas: "top top top" "left map right" "left events right";
   gap: 2px;
 }
@@ -145,6 +145,8 @@ button:hover { border-color: var(--ink-2); }
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
 
 /* 海氣象 */
+.flow-canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
+.sw.flow { background: linear-gradient(90deg, rgba(40,90,150,.3), rgb(200,235,255)); width: 24px !important; }
 .met-mark { display: flex; align-items: center; gap: 4px; padding: 1px 5px; background: rgba(25,25,25,.85); border: 1px solid var(--axis); border-radius: 3px; font: 11px/1.4 var(--mono); color: var(--ink-1); white-space: nowrap; cursor: pointer; }
 .met-mark svg { width: 11px; height: 11px; fill: var(--ink-1); }
 .met-mark small { color: var(--ink-2); margin-left: 1px; }
@@ -161,6 +163,13 @@ button:hover { border-color: var(--ink-2); }
 .met-spark .ln { fill: none; stroke: var(--ink-1); stroke-width: 1.5; stroke-linejoin: round; }
 .met-spark .thr { stroke: var(--warning); stroke-width: 1; stroke-dasharray: 3 3; }
 .met-src { display: block; margin-top: 4px; font-size: 11px; color: var(--ink-2); }
+
+/* 欄位拖拉把（桌機） */
+.resizer { position: fixed; z-index: 4; }
+.resizer.v { width: 7px; cursor: col-resize; }
+.resizer.h { height: 7px; cursor: row-resize; }
+.resizer:hover, .resizer.active { background: var(--accent); opacity: .6; }
+#left, #right, #events { min-width: 0; min-height: 0; }
 
 /* 手機版下方分頁（桌機隱藏） */
 #tabs { display: none; }
@@ -192,6 +201,7 @@ button:hover { border-color: var(--ink-2); }
   body[data-tab="left"] #left { display: block; }
   body[data-tab="right"] #right, body[data-tab="events"] #events { display: flex; }
 
+  .resizer { display: none; }
   #tabs {
     grid-area: tabs; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
     background: var(--page); padding-bottom: env(safe-area-inset-bottom); z-index: 6;
