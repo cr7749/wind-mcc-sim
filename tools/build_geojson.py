@@ -166,6 +166,49 @@ CAPACITY_NOTE = {
     "changfang": "能源署公布彰芳西島合計 62 座、595.2 MW（9.6 MW/座，彰芳 57＋西島 5）；此處依座數拆算。",
     "xidao": "能源署公布彰芳西島合計 62 座、595.2 MW（9.6 MW/座，彰芳 57＋西島 5）；此處依座數拆算。",
 }
+# 能源署頁面沒有的，取自新聞報導（不是官方公告；併網後可能調整）
+# fid: (MW, 來源名稱, 網址, 說明)
+CAPACITY_NEWS = {
+    "gc_se": (605.2, "Power Technology〈Greater Changhua Offshore Wind Farms〉",
+              "https://www.power-technology.com/projects/greater-changhua-offshore-wind-farms/",
+              "大彰化東南＝Greater Changhua 1。能源署頁面只公布東南＋西南第一階段合計 900 MW。"),
+    "gc_sw": (631.9, "Power Technology〈Greater Changhua Offshore Wind Farms〉；offshoreWIND.biz 2026-09-01",
+              "https://offshorewind.biz/2026/09/01/orsteds-920-mw-offshore-wind-project-in-taiwan-enters-final-commissioning-phase",
+              "大彰化西南場址含第一階段（Greater Changhua 2a，294.8 MW，2024 完工）與第二階段（2b，337.1 MW，2026-09 完工）；此處為兩者相加。"),
+    "gc_nw": (583, "offshoreWIND.biz 2026-09-01",
+              "https://offshorewind.biz/2026/09/01/orsteds-920-mw-offshore-wind-project-in-taiwan-enters-final-commissioning-phase",
+              "大彰化西北＝Greater Changhua 4；與西南第二階段合計 920 MW，2026-09 完工。"),
+    "hailong2": (532, "Power Technology〈Hailong Offshore Wind Power Project〉",
+                 "https://www.power-technology.com/projects/hailong-offshore-wind-power-project-taiwan/",
+                 "海龍二號 2A 300 MW＋2B 232 MW（開發商 Northland 另有 2A 294 MW 的說法）。"),
+    "hailong3": (512, "Power Technology〈Hailong Offshore Wind Power Project〉",
+                 "https://www.power-technology.com/projects/hailong-offshore-wind-power-project-taiwan/", ""),
+    "tpc2": (294.5, "科技新報〈台電離岸風電二期今開工〉",
+             "https://technews.tw/2022/11/03/taipower-offshore-wind2/", "31 部 × 9.5 MW。"),
+    "fengmiao1": (500, "Yahoo 股市〈渢妙一期風場與遠傳簽署企業購電協議，500MW 預定 2027 年底完工〉",
+                  "https://tw.stock.yahoo.com/news/%E6%B8%A2%E5%A6%99-%E6%9C%9F%E9%A2%A8%E5%A0%B4%E8%88%87%E9%81%A0%E5%82%B3%E7%B0%BD%E7%BD%B2%E4%BC%81%E6%A5%AD%E8%B3%BC%E9%9B%BB%E5%8D%94%E8%AD%B0-500mw%E9%A0%90%E5%AE%9A2027%E5%B9%B4%E5%BA%95%E5%AE%8C%E5%B7%A5-234212250.html",
+                  "區塊開發 3-1 期獲配，33 座風機。"),
+    "fengmiao2": (600, "數位時代〈CIP 與東元「四度結婚」！砸 1,600 億元蓋風場〉",
+                  "https://www.bnext.com.tw/article/93226/2026-cip-teco", "區塊開發 3-2 期，預計 2030 年併網。"),
+    "haisheng3": (495, "壹蘋新聞網〈離岸風電區塊開發第1期容量分配今出爐〉（2022-12-30）",
+                  "https://news.nextapple.com/finance/20221230/D5A0B83C27B73CDA10AA20D825EBD958", "區塊開發 3-1 期獲配容量（海盛風電，Formosa 4）。"),
+    "gc_ne": (800, "科技新報〈風睿能源海廣 3-2 期獲配 800MW〉",
+              "https://technews.tw/2024/08/06/sre-3-2-800mw/", "區塊開發 3-2 期獲配容量；場址最大潛能約 1 GW。"),
+    "haixia": (600, "中央社〈不同意海峽一期風場展延 能源署：限期補件否則朝向解約〉",
+               "https://www.cna.com.tw/news/afe/202502170241.aspx",
+               "一期 300 MW（第二階段遞補）＋二期 300 MW（區塊開發 3-1 期）；一期據報已被解約。"),
+    "haiding2": (600, "壹蘋新聞網〈離岸風電區塊開發第1期容量分配今出爐〉（2022-12-30）",
+                  "https://news.nextapple.com/finance/20221230/D5A0B83C27B73CDA10AA20D825EBD958",
+                 "區塊開發 3-1 期：500 MW＋100 MW 彈性容量。"),
+    "huanyang": (440, "經濟日報（環洋／蔚藍海彰化，EDF 退場）",
+                 "https://money.udn.com/money/story/5612/9452773",
+                 "區塊開發 3-1 期獲配；EDF 已向能源署提出終止行政契約。"),
+    "youde": (700, "數位時代〈離岸風電 3-2 期選商排序出爐〉",
+              "https://www.bnext.com.tw/article/79700/the-selection-of-wind-power", "區塊開發 3-2 期（森崴能源）。"),
+    "dadu1": (924, "工商時報（2026-10-14）",
+              "https://wantrich.chinatimes.com/news/20261014900522-420501", "環評初審核可容量，不是最終建置容量。"),
+}
+CAPACITY_TEXT = {"fengmiao1_north": "容量併入渢妙一期"}
 
 # ---------------------------------------------------------------- 能源署許可場址
 # 經濟部能源署〈已取得有效之風力發電離岸系統設置同意證明文件或籌設許可之離岸風電場址座標〉，
@@ -318,9 +361,12 @@ def build():
             "geometry": geom,
             "properties": {
                 "id": fid, "name": name, "name_en": name_en, "status": status,
-                "capacity_mw": CAPACITY.get(fid),
-                "capacity_source": CAPACITY_URL if fid in CAPACITY else None,
-                "capacity_note": CAPACITY_NOTE.get(fid, ""),
+                "capacity_mw": CAPACITY.get(fid) or CAPACITY_NEWS.get(fid, (None,))[0],
+                "capacity_source": CAPACITY_URL if fid in CAPACITY else CAPACITY_NEWS.get(fid, (None, None, None))[2],
+                "capacity_source_name": "經濟部能源署 風力發電單一服務窗口" if fid in CAPACITY
+                                        else CAPACITY_NEWS.get(fid, (None, None))[1],
+                "capacity_note": CAPACITY_NOTE.get(fid) or (CAPACITY_NEWS[fid][3] if fid in CAPACITY_NEWS else ""),
+                "capacity_text": CAPACITY_TEXT.get(fid),
                 "precision": precision, "boundary_kind": boundary_kind,
                 **(source or src(key)),
                 "related_notices": [r if not re.match(r"^\d{2}-\d+$", r) else notice_name(r) for r in related],
@@ -820,11 +866,13 @@ def sources_md(farms, turbines, lanes, cables):
            "`turbine_hull`＝官方風機座標的外框、`planned_area`＝開發計畫的規劃範圍、"
            "`eia_boundary`＝環說書的風場範圍、`construction_area_trimmed`＝施工範圍去掉海纜廊道。", "",
            "## windfarms.geojson", "",
-           "| 風場 | 狀態 | 容量 MW | 範圍類型 | 來源布告 | 相關布告 | 說明 |", "|---|---|---|---|---|---|---|"]
+           "| 風場 | 狀態 | 容量 MW | 容量來源 | 範圍類型 | 來源布告 | 相關布告 | 說明 |", "|---|---|---|---|---|---|---|---|"]
     for f in farms:
         p = f["properties"]
         note = " ".join(x for x in (p["note"], p["status_note"]) if x)
-        out.append(f"| {p['name']}（{p['name_en']}） | {p['status']} | {p['capacity_mw'] or '—'} | {p['boundary_kind']} | "
+        out.append(f"| {p['name']}（{p['name_en']}） | {p['status']} | {p['capacity_mw'] or p['capacity_text'] or '—'} | "
+                   f"{('[' + p['capacity_source_name'] + '](' + p['capacity_source'] + ')') if p['capacity_source'] else '—'}"
+                   f"{('：' + p['capacity_note']) if p['capacity_note'] else ''} | {p['boundary_kind']} | "
                    f"{('[' + p['source_notice'] + '](' + p['source_url'] + ')') if p['source_url'] else p['source_notice']} | {'、'.join(p['related_notices']) or '—'} | {note or '—'} |")
     out += ["", "## turbines.geojson", "", "| 風場 | 風機數 | 來源布告 |", "|---|---|---|"]
     groups = OrderedDict()
@@ -868,7 +916,8 @@ def sources_md(farms, turbines, lanes, cables):
             "`data/raw/notices/` 是用到的布告 PDF 以 `pdftotext -layout` 轉出的文字，`index.json` 有每份的網頁與 PDF 網址。"
             "", "## 其他來源", "",
             f"- 裝置容量 `capacity_mw`：經濟部能源署〈風力發電單一服務窗口〉離岸頁 {CAPACITY_URL}"
-            "（快照 `data/raw/moeaea_offshore_2026-12-09.txt`）。該頁只有已完工風場的容量，施工中風場維持 null。",
+            "（快照 `data/raw/moeaea_offshore_2026-12-09.txt`）。該頁沒有的（施工中、開發中、規劃中、暫停開發與大彰化各場址拆分）"
+            "取自新聞報導，各風場的出處見上表「容量來源」；新聞數字不是官方公告，未來可能調整。",
             "- 大肚一號範圍：公開的開發計畫文件附圖（TWD97 二度分帶與經緯度兩欄互相吻合），點位存於 `data/raw/public/dadu1_boundary.tsv`。", ""]
     return "\n".join(out)
 

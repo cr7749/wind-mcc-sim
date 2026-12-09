@@ -660,7 +660,7 @@ function buildFarmList() {
     li.innerHTML = `<div class="farm-row">
       <span class="name">${esc(p.name)}<span class="badge ${cls}">${p.status}</span></span>
       <span class="ships"><b data-n>0</b><small>艘</small></span>
-      <span class="meta">${p.capacity_mw ? p.capacity_mw + " MW" : "容量未公開"}・${esc(p.name_en)}</span></div>`;
+      <span class="meta">${capText(p)}・${esc(p.name_en)}</span></div>`;
     li.addEventListener("click", () => selectFarm(p.id, true));
     ul.append(li);
   }
@@ -680,8 +680,12 @@ function selectFarm(id, fly) {
   if (fly && f) map.fitBounds(Geo.bboxOf(f.geometry.coordinates[0]), { padding: sheetPad(MOBILE.matches ? 24 : 60), maxZoom: 12 });
 }
 
+const capText = (p) => (p.capacity_mw ? p.capacity_mw + " MW" : p.capacity_text || "容量未公開");
 function farmTip(p) {
-  return `<b>${esc(p.name)}</b><span>${p.status}・${p.capacity_mw ? p.capacity_mw + " MW" : "容量未公開"}<br>來源：${esc(p.source_notice)}</span>`;
+  return `<b>${esc(p.name)}</b><span>${p.status}・${esc(capText(p))}` +
+    (p.capacity_source_name ? `<br>容量來源：${esc(p.capacity_source_name)}` : "") +
+    (p.capacity_note ? `<br>${esc(p.capacity_note)}` : "") +
+    `<br>範圍來源：${esc(p.source_notice)}</span>`;
 }
 const CABLE_KIND = { export: "輸出海纜", array: "陣列海纜", corridor: "海纜路廊（僅公告範圍）", cable_area: "海纜施工範圍" };
 function cableTip(p) {
