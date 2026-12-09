@@ -85,11 +85,6 @@ const S = {
     ["config.json", "data/windfarms.geojson", "data/turbines.geojson", "data/lanes.geojson", "data/cables.geojson"]
       .map((u) => fetch(u).then((r) => r.json())));
   Object.assign(S, { cfg, farms, turbines, lanes, cables });
-  // 海岸線（算離岸距離）：沒有這個檔就不顯示距離
-  fetch("data/coastline.geojson").then((r) => (r.ok ? r.json() : null)).then((c) => {
-    S.coast = c && c.features[0].geometry.coordinates;
-    if (S.coast) S.dirtyLists = true;
-  }).catch(() => {});
   S.area = cfg.ais.default_area;
   S.areas = farms.features.map((f) => Geo.prepareArea(f, cfg.events.farm_buffer_m));
   buildMap();
@@ -673,7 +668,7 @@ function buildFarmList() {
     li.innerHTML = `<div class="farm-row">
       <span class="name">${esc(p.name)}<span class="badge ${cls}">${p.status}</span></span>
       <span class="ships"><b data-n>0</b><small>艘</small></span>
-      <span class="meta">${p.capacity_mw ? p.capacity_mw + " MW" : "容量未公開"}${p.shore_km_min != null ? `・離岸 ${Math.round(p.shore_km_min)}–${Math.round(p.shore_km_max)} km` : ""}・${esc(p.name_en)}</span></div>`;
+      <span class="meta">${p.capacity_mw ? p.capacity_mw + " MW" : "容量未公開"}・${esc(p.name_en)}</span></div>`;
     li.addEventListener("click", () => selectFarm(p.id, true));
     ul.append(li);
   }
@@ -694,8 +689,7 @@ function selectFarm(id, fly) {
 }
 
 function farmTip(p) {
-  const shore = p.shore_km_min != null ? `<br>離岸 ${fmtKm(p.shore_km_min)}～${fmtKm(p.shore_km_max)}（最近～最遠）` : "";
-  return `<b>${esc(p.name)}</b><span>${p.status}・${p.capacity_mw ? p.capacity_mw + " MW" : "容量未公開"}${shore}<br>來源：${esc(p.source_notice)}</span>`;
+  return `<b>${esc(p.name)}</b><span>${p.status}・${p.capacity_mw ? p.capacity_mw + " MW" : "容量未公開"}<br>來源：${esc(p.source_notice)}</span>`;
 }
 const CABLE_KIND = { export: "輸出海纜", array: "陣列海纜", corridor: "海纜路廊（僅公告範圍）", cable_area: "海纜施工範圍" };
 function cableTip(p) {
@@ -764,7 +758,6 @@ function renderDetail() {
     ["航行狀態", v.nav != null ? NAV_STATUS[v.nav] || v.nav : "—"], ["目的地", v.dest || "—"],
     ["船長", v.length ? `${v.length} m` : "—"],
     ["位置", `${v.lat.toFixed(5)}, ${v.lon.toFixed(5)}`],
-    ...(S.coast ? [["離岸距離", `${fmtKm(shoreKm(v.lon, v.lat))}（台灣本島海岸線）`]] : []),
     ["最後更新", `${fmtTime(v.time)}（${ago(v.time)}）`],
     ["所在風場", farms || "—"],
     ["資料來源", [...v.sources].join("、")], ["接收站", v.station || "—"],
@@ -775,17 +768,10 @@ function renderDetail() {
   $("#detail-close").onclick = () => { S.selected = null; S.dirtyMap = S.dirtyLists = true; };
 }
 
-// 離岸距離（台灣本島海岸線，OSM）；沒有海岸線資料時回傳 null
-function shoreKm(lon, lat) {
-  return S.coast && lon != null ? Geo.distToLineKm(S.coast, lon, lat) : null;
-}
-const fmtKm = (k) => (k < 10 ? k.toFixed(1) : k.toFixed(0)) + " km";
 function vesselTip(v) {
   if (!v) return "";
-  const sk = shoreKm(v.lon, v.lat);
   return `<b>${esc(v.name || "（未知船名）")}</b><span>MMSI ${v.mmsi}・${SHIP_CATS[shipCat(v.type)].label}<br>
-    ${v.sog != null ? v.sog.toFixed(1) + " 節" : "—"}・COG ${v.cog != null ? v.cog.toFixed(0) + "°" : "—"}・${ago(v.time)}` +
-    (sk != null ? `<br>離岸 ${fmtKm(sk)}` : "") + `<br>source：${esc(v.source)}</span>`;
+    ${v.sog != null ? v.sog.toFixed(1) + " 節" : "—"}・COG ${v.cog != null ? v.cog.toFixed(0) + "°" : "—"}・${ago(v.time)}<br>source：${esc(v.source)}</span>`;
 }
 
 // ------------------------------------------------------------------ 事件記錄

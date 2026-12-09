@@ -877,31 +877,8 @@ def fc(features, name):
     return {"type": "FeatureCollection", "name": name, "features": features}
 
 
-def add_shore_distance(farms):
-    """風場離岸距離（台灣本島海岸線，見 tools/build_coast.py）：最近、最遠，單位 km"""
-    path = os.environ.get("COASTLINE") or os.path.join(OUT, "coastline.geojson")
-    if not os.path.exists(path):
-        print("（沒有 data/coastline.geojson，略過離岸距離）")
-        return
-    import numpy as np
-    import shapely
-    from pyproj import Transformer
-    from shapely.geometry import MultiPoint, shape
-    tr = Transformer.from_crs(4326, 3826, always_xy=True)
-    to97 = lambda g: shapely.transform(g, lambda a: np.column_stack(tr.transform(a[:, 0], a[:, 1])))
-    with open(path, encoding="utf-8") as f:
-        coast = to97(shape(json.load(f)["features"][0]["geometry"]))
-    for ft in farms:
-        poly = to97(shape(ft["geometry"]))
-        edge = poly.exterior.segmentize(100)
-        far = max(coast.distance(p) for p in MultiPoint(list(edge.coords)).geoms)
-        ft["properties"]["shore_km_min"] = round(coast.distance(poly) / 1000, 1)
-        ft["properties"]["shore_km_max"] = round(far / 1000, 1)
-
-
 def main():
     farms, turbines = build()
-    add_shore_distance(farms)
     lanes = build_lanes()
     cables = build_cables()
     for fname, data in (("windfarms", farms), ("turbines", turbines), ("lanes", lanes), ("cables", cables)):
