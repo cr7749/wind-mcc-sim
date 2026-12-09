@@ -18,12 +18,11 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# 打包和部署分成兩個 job（GitHub 官方範本的做法）：同一個 job 裡剛上傳完
+# 就部署，deploy-pages 有時還查不到剛傳的檔案，會報「No artifacts named github-pages」。
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -47,5 +46,12 @@ jobs:
         with:
           path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
