@@ -107,6 +107,7 @@ const S = {
 
 // ------------------------------------------------------------------ 地圖
 let map;
+const LAYER_ON = {};
 function buildMap() {
   const ev = S.cfg.events;
   map = new maplibregl.Map({
@@ -203,6 +204,7 @@ function buildMap() {
   });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-right");
   map.addControl(new LayerControl(), "top-right");
+  map.addControl(new Sat.Control(), "top-left");
   map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
   // 手機版來源聲明收成「i」按鈕（點開才顯示），桌機照常全部顯示
   map.addControl(new maplibregl.AttributionControl({
@@ -213,6 +215,24 @@ function buildMap() {
     map.addImage("arrow", arrowImage(), { sdf: true }); S.dirtyMap = true;
     Met.start();
     Flow.start();
+    // 疊上衛星圖時先停掉風場流線、收起海氣象標記，免得畫面太亂；移除疊圖後照圖層開關恢復
+    // 風場底色也先淡掉（只留邊框），不然會蓋暗衛星圖
+    // 風機改畫成空心紅圈，圈中間露出衛星圖上真正的風機亮點，方便對照
+    const keep = {
+      "farms-fill": { "fill-opacity": 0.02 },
+      turbines: { "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#ff5a5a", "circle-stroke-width": 1.2,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.5, 11, 2.5, 13, 6, 14, 9], "circle-opacity": 1 },
+    };
+    const orig = {};
+    for (const [l, ps] of Object.entries(keep)) for (const k of Object.keys(ps)) orig[l + "|" + k] = map.getPaintProperty(l, k);
+    const paint = (vals) => { for (const [l, ps] of Object.entries(keep)) for (const k of Object.keys(ps)) map.setPaintProperty(l, k, vals(l, k)); };
+    Sat.start({
+      onShow: () => { Flow.setVisible(false); Met.setVisible(false); paint((l, k) => keep[l][k]); },
+      onHide: () => {
+        Flow.setVisible(LAYER_ON["風場流線"] !== false); Met.setVisible(LAYER_ON["海氣象"] !== false);
+        paint((l, k) => orig[l + "|" + k]);
+      },
+    });
     // 手機版預設收合來源聲明，點「i」才展開
     if (MOBILE.matches) document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
   });
@@ -227,12 +247,15 @@ function buildMap() {
     ["AIS", ["vessels-still", "vessels-moving", "vessel-selected", "atons"], true], ["航跡", ["tracks"], true],
     ["海氣象", (on) => Met.setVisible(on), true],
     ["風場流線", (on) => Flow.setVisible(on), true],
+    ["衛星影像", (on) => Sat.setVisible(on), true],
   ];
   const box = $("#layer-toggles");
   for (const [label, ids, on] of groups) {
     const l = document.createElement("label");
     l.innerHTML = `<input type="checkbox" ${on ? "checked" : ""}> ${label}`;
+    LAYER_ON[label] = on;
     l.querySelector("input").addEventListener("change", (e) => {
+      LAYER_ON[label] = e.target.checked;
       if (typeof ids === "function") return ids(e.target.checked);
       for (const id of ids) map.setLayoutProperty(id, "visibility", e.target.checked ? "visible" : "none");
     });
@@ -247,6 +270,7 @@ function buildMap() {
      <div><i class="sw dot" style="border:1.5px solid #fbb315"></i>AIS 航標（虛擬浮標等）</div>
      <div><i class="sw met"></i>海氣象：風場中心的風速（m/s，箭頭為順風方向）與波高（m），黃框＝超過門檻，⚡＝模式預報雷雨；資料為 Open-Meteo 模式預報，非實測</div>
      <div><i class="sw flow"></i>風場流線：線條順著 10 m 風向流動，底色與線條越亮風越強（0～20 m/s）；Open-Meteo 網格模式預報，非實測</div>
+     <div><i class="sw sat"></i>衛星影像：點風場後在地圖左上角疊上 Sentinel-2 灰階影像（每天更新挑圖，拍攝日期見面板；圖上的船是拍攝當時的）</div>
      <div id="ais-attrib"></div>`;
 
   // 提示框與點選
@@ -718,6 +742,7 @@ function renderFarmCounts() {
 
 function selectFarm(id, fly) {
   S.selectedFarm = id;
+  Sat.select(id);
   map.setFilter("farms-selected", ["==", ["get", "id"], id]);
   document.querySelectorAll("#farm-list li").forEach((li) => li.classList.toggle("active", li.dataset.id === id));
   const f = S.farms.features.find((x) => x.properties.id === id);
@@ -729,7 +754,7 @@ function farmTip(p) {
   return `<b>${esc(p.name)}</b><span>${p.status}・${esc(capText(p))}` +
     (p.capacity_source_name ? `<br>容量來源：${esc(p.capacity_source_name)}` : "") +
     (p.capacity_note ? `<br>${esc(p.capacity_note)}` : "") +
-    `<br>範圍來源：${esc(p.source_notice)}</span>` + Met.tipHtml(p.id);
+    `<br>範圍來源：${esc(p.source_notice)}` + Sat.tipHtml(p.id) + `</span>` + Met.tipHtml(p.id);
 }
 const CABLE_KIND = { export: "輸出海纜", array: "陣列海纜", corridor: "海纜路廊（僅公告範圍）", cable_area: "海纜施工範圍" };
 function cableTip(p) {

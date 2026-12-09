@@ -8,6 +8,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 每天更新一次風場衛星影像（台灣 17:43；Sentinel-2 上午 10:30 左右過境，L2A 通常當天下午可下載）
+  schedule:
+    - cron: "43 9 * * *"
 
 permissions:
   contents: read
@@ -41,6 +44,34 @@ jobs:
           cp data/windfarms.geojson data/turbines.geojson data/lanes.geojson data/cables.geojson _site/data/
           cp node_modules/maplibre-gl/dist/maplibre-gl.js node_modules/maplibre-gl/dist/maplibre-gl.css _site/vendor/maplibre-gl/
           ls -R _site
+
+      # 風場衛星影像（tools/build_sat.py）：Sentinel-2，經 Earth Search／AWS 公開資料，免金鑰。
+      # 快取存每次過境的分數與選中的圖，下次只處理新拍的；這步失敗時網站照常部署，只是沒有新的衛星圖。
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 還原衛星影像快取
+        uses: actions/cache/restore@v4
+        with:
+          path: .sat-cache
+          key: sat-${{ github.run_id }}
+          restore-keys: sat-
+
+      - name: 產生風場衛星影像
+        continue-on-error: true
+        timeout-minutes: 40
+        run: |
+          mkdir -p .sat-cache
+          pip install --quiet rasterio pillow numpy
+          python tools/build_sat.py --cache .sat-cache --out _site/sat
+
+      - name: 儲存衛星影像快取
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .sat-cache
+          key: sat-${{ github.run_id }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

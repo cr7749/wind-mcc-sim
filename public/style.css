@@ -187,7 +187,29 @@ button:hover { border-color: var(--ink-2); }
 #tabs { display: none; }
 
 /* ------------------------------------------------------------------ 手機版 */
+/* 衛星影像面板（地圖左上角） */
+.sat-panel { width: 250px; background: rgba(25,25,25,.94); border: 1px solid var(--axis); border-radius: 4px; padding: 8px 10px; color: var(--ink-1); font-size: 12px; pointer-events: auto; }
+.sat-panel[hidden] { display: none; }
+.sat-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.sat-head b { font-weight: 600; }
+.sat-x { border: 0; background: transparent; color: var(--ink-2); padding: 0 2px; cursor: pointer; }
+.sat-when { margin: 4px 0 6px; font: 12px var(--mono); color: var(--ink-1); }
+.sat-dates { display: flex; gap: 4px; flex-wrap: wrap; }
+.sat-dates button { padding: 2px 6px; cursor: pointer; font: 12px var(--mono); line-height: 1.25; text-align: left; }
+.sat-dates button small { display: block; font: 10px var(--sans); color: var(--ink-2); }
+.sat-dates button[aria-pressed="true"] { border-color: var(--accent); background: rgba(51,140,237,.18); }
+.sat-dates button.q-clear small { color: var(--good, #4cc38a); }
+.sat-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.sat-toggle { padding: 3px 10px; cursor: pointer; white-space: nowrap; }
+.sat-op { display: flex; align-items: center; gap: 4px; color: var(--ink-2); font-size: 11px; white-space: nowrap; min-width: 0; }
+.sat-op[hidden] { display: none; }
+.sat-op input { width: 80px; min-width: 50px; flex: 1; padding: 0; }
+.sat-note { margin-top: 6px; color: var(--ink-2); font-size: 10px; line-height: 1.4; }
+.sw.sat { background: linear-gradient(90deg, #333, #bbb); }
+
 @media (max-width: 760px) {
+  .sat-panel { width: 210px; padding: 6px 8px; }
+  .sat-note { display: none; }
   html, body { height: 100dvh; overflow: hidden; font-size: 14px; }
   body {
     grid-template-columns: 1fr;
