@@ -144,6 +144,24 @@ button:hover { border-color: var(--ink-2); }
 .maplibregl-ctrl-group { background: var(--surface-2); }
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
 
+/* 海氣象 */
+.met-mark { display: flex; align-items: center; gap: 4px; padding: 1px 5px; background: rgba(25,25,25,.85); border: 1px solid var(--axis); border-radius: 3px; font: 11px/1.4 var(--mono); color: var(--ink-1); white-space: nowrap; cursor: pointer; }
+.met-mark svg { width: 11px; height: 11px; fill: var(--ink-1); }
+.met-mark small { color: var(--ink-2); margin-left: 1px; }
+.met-mark.alert { border-color: var(--warning); }
+.met-mark .hi { color: var(--warning); }
+.sw.met { border: 1px solid var(--warning); background: var(--surface-1); }
+.met-tip { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--hairline); }
+.met-tip strong { font-family: var(--mono); color: var(--ink-1); }
+.met-tip > div { color: var(--ink-1); }
+.met-tip em { font-style: normal; color: var(--warning); }
+.met-spark { margin-top: 4px; }
+.met-spark > div { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-2); }
+.met-spark svg { display: block; }
+.met-spark .ln { fill: none; stroke: var(--ink-1); stroke-width: 1.5; stroke-linejoin: round; }
+.met-spark .thr { stroke: var(--warning); stroke-width: 1; stroke-dasharray: 3 3; }
+.met-src { display: block; margin-top: 4px; font-size: 11px; color: var(--ink-2); }
+
 /* 手機版下方分頁（桌機隱藏） */
 #tabs { display: none; }
 

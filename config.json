@@ -20,6 +20,13 @@
     "signal_lost_scope": "farms",
     "upstream_stale_minutes": 8
   },
+  "metocean": {
+    "refresh_minutes": 30,
+    "wave_height_m": 2.0,
+    "wind_speed_ms": 15,
+    "gust_ms": 20,
+    "thunder_hours": 3
+  },
   "map": {
     "center": [120.15, 24.15],
     "zoom": 9,
