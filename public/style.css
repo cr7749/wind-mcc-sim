@@ -164,6 +164,14 @@ button:hover { border-color: var(--ink-2); }
 .met-spark .thr { stroke: var(--warning); stroke-width: 1; stroke-dasharray: 3 3; }
 .met-src { display: block; margin-top: 4px; font-size: 11px; color: var(--ink-2); }
 
+/* 圖層按鈕與面板 */
+.layer-btn { display: flex; align-items: center; justify-content: center; color: var(--ink-1); }
+.maplibregl-ctrl-group button.layer-btn { background: var(--surface-2); }
+.layer-pop { position: fixed; z-index: 8; width: 240px; max-height: 70vh; overflow: auto; background: var(--surface-1); border: 1px solid var(--axis); border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,.6); }
+.layer-pop h2 { margin: 0; padding: 8px 10px 6px; font-size: 12px; letter-spacing: .06em; color: var(--ink-2); font-weight: 600; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; }
+.layer-pop h2 button { border: 0; background: none; padding: 0 4px; color: var(--ink-2); }
+.layer-pop .toggles { padding: 8px 10px 10px; }
+
 /* 欄位拖拉把（桌機） */
 .resizer { position: fixed; z-index: 4; }
 .resizer.v { width: 7px; cursor: col-resize; }
@@ -213,7 +221,8 @@ button:hover { border-color: var(--ink-2); }
   /* 觸控：點選範圍放大 */
   .list li { padding: 9px 12px; }
   .toggles { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .toggles label { min-height: 28px; }
+  .toggles label { min-height: 34px; }
+  .layer-pop { width: min(280px, calc(100vw - 70px)); }
   .vessel-tools input, .vessel-tools select { padding: 6px; font-size: 16px; } /* 16px 避免 iOS 自動放大 */
   /* 抽屜太矮，選了船就讓詳細資料佔滿，按「關閉」回清單 */
   #right:has(#vessel-detail:not([hidden])) #vessel-list { display: none; }

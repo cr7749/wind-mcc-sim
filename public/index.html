@@ -31,8 +31,7 @@
     <div class="scroll">
     <h2>風場 <small id="farm-count"></small></h2>
     <ul id="farm-list" class="list"></ul>
-    <h2>圖層</h2>
-    <div id="layer-toggles" class="toggles"></div>
+    <h2>圖例</h2>
     <div class="legend" id="legend"></div>
     <section class="notice" aria-labelledby="notice-title">
       <h2 id="notice-title">使用聲明</h2>
@@ -49,6 +48,10 @@
   </aside>
 
   <main id="map"></main>
+  <div id="layer-pop" class="layer-pop" hidden>
+    <h2>圖層<button type="button" id="layer-close" aria-label="關閉">✕</button></h2>
+    <div id="layer-toggles" class="toggles"></div>
+  </div>
 
   <aside id="right" class="panel">
     <h2>船舶 <small id="vessel-count"></small></h2>

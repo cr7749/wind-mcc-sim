@@ -202,6 +202,7 @@ function buildMap() {
     },
   });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-right");
+  map.addControl(new LayerControl(), "top-right");
   map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
   // 手機版來源聲明收成「i」按鈕（點開才顯示），桌機照常全部顯示
   map.addControl(new maplibregl.AttributionControl({
@@ -290,6 +291,32 @@ function buildMap() {
   map.on("movestart", () => { if (TOUCH) tip.hidden = true; });
 
   buildTabs();
+}
+
+// ------------------------------------------------------------------ 圖層按鈕（地圖右上角，點開圖層開關）
+class LayerControl {
+  onAdd() {
+    const c = document.createElement("div");
+    c.className = "maplibregl-ctrl maplibregl-ctrl-group";
+    c.innerHTML = `<button type="button" class="layer-btn" title="圖層" aria-label="圖層" aria-expanded="false">
+      <svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2 1 7l9 5 9-5-9-5Zm-6.6 8.3L1 11.6l9 5 9-5-2.4-1.3L10 14l-6.6-3.7Z" fill="currentColor"/></svg></button>`;
+    const btn = c.querySelector("button"), pop = $("#layer-pop");
+    const set = (open) => { pop.hidden = !open; btn.setAttribute("aria-expanded", String(open)); if (open) place(); };
+    const place = () => {
+      const r = c.getBoundingClientRect();
+      pop.style.top = r.top + "px";
+      pop.style.right = window.innerWidth - r.left + 8 + "px";
+    };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); set(pop.hidden); });
+    $("#layer-close").addEventListener("click", () => set(false));
+    const outside = (e) => { if (!pop.hidden && !pop.contains(e.target) && !c.contains(e.target)) set(false); };
+    document.addEventListener("pointerdown", outside, true);
+    document.addEventListener("touchstart", outside, { capture: true, passive: true });
+    window.addEventListener("resize", () => { if (!pop.hidden) place(); });
+    this._c = c;
+    return c;
+  }
+  onRemove() { this._c.remove(); }
 }
 
 // ------------------------------------------------------------------ 手機版分頁
