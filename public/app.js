@@ -131,7 +131,6 @@ function buildMap() {
         cables: { type: "geojson", data: S.cables, attribution: "海纜：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報" },
         turbines: { type: "geojson", data: S.turbines, attribution: "風機：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報" },
         lanes: { type: "geojson", data: S.lanes },
-        aoi: { type: "geojson", data: aoiGeojson() },
         tracks: { type: "geojson", data: fc([]) },
         vessels: { type: "geojson", data: fc([]), attribution: 'AIS：<a href="https://openwaters.io/ais/" target="_blank">Open Waters AIS</a>（各筆來源見 source；僅供個人學習，禁止散布）' },
         atons: { type: "geojson", data: fc([]) },
@@ -174,7 +173,6 @@ function buildMap() {
           paint: { "line-color": CABLE_COLOR, "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 2.5] } },
         { id: "turbines", type: "circle", source: "turbines",
           paint: { "circle-color": "#c2c2c2", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 3.5], "circle-opacity": 0.8 } },
-        { id: "aoi", type: "line", source: "aoi", paint: { "line-color": "#9c9c9c", "line-width": 1, "line-dasharray": [6, 4] } },
         { id: "tracks", type: "line", source: "tracks",
           paint: { "line-color": ["get", "color"], "line-width": 1.5, "line-opacity": 0.45 } },
         { id: "atons", type: "circle", source: "atons",
@@ -215,7 +213,6 @@ function buildMap() {
     ["風機", ["turbines"], true],
     ["海纜", ["cables-corridor", "cables-corridor-line", "cables-array", "cables-export"], true], ["航道", ["lanes-fill", "lanes-line", "lanes-report"], true],
     ["AIS", ["vessels-still", "vessels-moving", "vessel-selected", "atons"], true], ["航跡", ["tracks"], true],
-    ["訂閱範圍", ["aoi"], true],
   ];
   const box = $("#layer-toggles");
   for (const [label, ids, on] of groups) {
@@ -317,10 +314,6 @@ function arrowImage() {
 }
 
 const fc = (features) => ({ type: "FeatureCollection", features });
-function aoiGeojson() {
-  const [s, w, n, e] = S.cfg.ais.areas[S.area].bbox;
-  return fc([{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[w, s], [e, s], [e, n], [w, n], [w, s]] } }]);
-}
 
 // ------------------------------------------------------------------ Open Waters 連線
 const Ais = (() => {
@@ -644,7 +637,6 @@ function buildAreaSwitch() {
       S.area = key;
       box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
       S.vessels.clear(); S.atons.clear(); S.selected = null;
-      map.getSource("aoi").setData(aoiGeojson());
       const [s, w, n, e] = a.bbox;
       map.fitBounds([[w, s], [e, n]], { padding: 30 });
       Ais.subscribe(); // 再送一次 subscribe 會取代前一個訂閱
