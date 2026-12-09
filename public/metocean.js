@@ -58,7 +58,7 @@ const Met = (() => {
       renderMarkers();
     } catch (e) {
       st.err = String(e.message || e);
-      if (st.first) addEvent("met_err", { text: `抓不到 Open-Meteo 海氣象（${st.err}），${cfg().refresh_minutes} 分鐘後再試` });
+      if (st.first) addEvent("met_err", { text: `抓不到 Open-Meteo 海氣象（${st.err}），2 分鐘後自動再試` });
     }
     st.first = false;
   }
