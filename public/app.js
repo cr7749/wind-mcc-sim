@@ -49,6 +49,7 @@ const EVENT_KINDS = {
   stale: { label: "上游無資料", sev: "warning", group: "upstream" },
   down: { label: "上游中斷", sev: "critical", group: "upstream" },
   error: { label: "上游錯誤", sev: "critical", group: "upstream" },
+  fail: { label: "連不上", sev: "critical", group: "upstream" },
 };
 const EVENT_GROUPS = { farm: "進出風場", loiter: "停留／低速", signal: "訊號中斷", upstream: "上游資料源" };
 
@@ -147,12 +148,14 @@ function buildMap() {
         { id: "farms-fill", type: "fill", source: "farms",
           paint: {
             "fill-color": ["match", ["get", "status"], "規劃中", "#9c9c9c", "暫停開發", "#6b6b6b", cssVar("--farm")],
-            "fill-opacity": ["match", ["get", "status"], "運轉中", 0.2, "施工中", 0.1, "暫停開發", 0.04, 0.07],
+            "fill-opacity": ["match", ["get", "status"], "運轉中", 0.2, "施工中", 0.1, "開發中", 0.08, "暫停開發", 0.04, 0.07],
           } },
         { id: "farms-line-op", type: "line", source: "farms", filter: ["==", ["get", "status"], "運轉中"],
           paint: { "line-color": cssVar("--farm"), "line-width": 1.5 } },
         { id: "farms-line-uc", type: "line", source: "farms", filter: ["==", ["get", "status"], "施工中"],
           paint: { "line-color": cssVar("--farm"), "line-width": 1.5, "line-dasharray": [3, 2] } },
+        { id: "farms-line-dv", type: "line", source: "farms", filter: ["==", ["get", "status"], "開發中"],
+          paint: { "line-color": cssVar("--farm"), "line-width": 1.5, "line-dasharray": [1, 2] } },
         { id: "farms-line-pl", type: "line", source: "farms", filter: ["==", ["get", "status"], "規劃中"],
           paint: { "line-color": "#9c9c9c", "line-width": 1.5, "line-dasharray": [1, 2] } },
         { id: "farms-line-ps", type: "line", source: "farms", filter: ["==", ["get", "status"], "暫停開發"],
@@ -201,7 +204,7 @@ function buildMap() {
   // 圖層開關
   const groups = [
     ["底圖", ["basemap"], true], ["海事標誌", ["seamark"], true], ["水深", ["gebco"], false],
-    ["風場", ["farms-fill", "farms-line-op", "farms-line-uc", "farms-line-pl", "farms-line-ps", "farms-selected"], true],
+    ["風場", ["farms-fill", "farms-line-op", "farms-line-uc", "farms-line-dv", "farms-line-pl", "farms-line-ps", "farms-selected"], true],
     ["風機", ["turbines"], true],
     ["海纜", ["cables-corridor", "cables-corridor-line", "cables-array", "cables-export"], true], ["航道", ["lanes-fill", "lanes-line", "lanes-report"], true],
     ["AIS", ["vessels-still", "vessels-moving", "vessel-selected", "atons"], true], ["航跡", ["tracks"], true],
@@ -219,7 +222,7 @@ function buildMap() {
   $("#legend").innerHTML =
     Object.values(SHIP_CATS).map((c) => `<div><i class="sw arrow" style="background:${c.color}"></i>${c.label}</div>`).join("") +
     `<div><i class="sw dot" style="background:#9c9c9c"></i>圓點＝靜止或無航向；箭頭＝依 COG 旋轉</div>
-     <div><i class="sw" style="background:${cssVar("--farm")};opacity:.5"></i>風場（實線運轉中／虛線施工中／點線規劃中／深灰疏點線暫停開發）</div>
+     <div><i class="sw" style="background:${cssVar("--farm")};opacity:.5"></i>風場（實線運轉中／虛線施工中／紫點線開發中／灰點線規劃中／深灰疏點線暫停開發）</div>
      <div><i class="sw dot" style="background:#c2c2c2"></i>風機</div>
      <div><i class="sw" style="background:${CABLE_COLOR}"></i>海纜（粗線輸出／細線陣列／虛框為只有公告範圍的海纜路廊）</div>
      <div><i class="sw dot" style="border:1.5px solid #fbb315"></i>AIS 航標（虛擬浮標等）</div>
@@ -268,6 +271,7 @@ function aoiGeojson() {
 // ------------------------------------------------------------------ Open Waters 連線
 const Ais = (() => {
   let ws = null, attempt = 0, timer = null, graceTimer = null, lastClose = "";
+  let failCount = 0, failLoggedAt = 0, opened = false;
   const connects = [];
   const graceMs = () => (S.cfg.ais.down_grace_seconds ?? 30) * 1000;
 
@@ -282,13 +286,17 @@ const Ais = (() => {
     }
     connects.push(now);
     setUpstream("connecting");
+    opened = false;
     ws = new WebSocket(S.cfg.ais.url);
     ws.onopen = () => {
+      opened = true;
+      const tries = failCount;
+      failCount = 0; failLoggedAt = 0;
       attempt = 0;
       clearTimeout(graceTimer);
       subscribe(); // 先訂閱再標成已連線，燈號才不會一開始就判成「無資料」
       setUpstream("open");
-      if (!S.downSince) addEvent("up", { text: "已連上 Open Waters" });
+      if (!S.downSince) addEvent("up", { text: tries ? `連上 Open Waters（前面失敗 ${tries} 次）` : "已連上 Open Waters" });
       else {
         const secs = Math.round((Date.now() - S.downSince) / 1000);
         if (S.downLogged) addEvent("up", { text: `已恢復連線（中斷 ${fmtDur(secs)}）` });
@@ -306,6 +314,18 @@ const Ais = (() => {
     };
     ws.onclose = (e) => {
       const wasOpen = S.upstream === "open";
+      if (!opened) {
+        // 連線根本沒建立（瀏覽器只會給 1006，看不到伺服器原因）：第一次失敗就記一筆，之後每 5 分鐘提醒一次
+        failCount++;
+        // 斷線後的寬限期內不記（由 down 事件處理），首次連線或已判定中斷後才記
+        const quiet = S.downSince && !S.downLogged;
+        if (!quiet && (!failLoggedAt || Date.now() - failLoggedAt > 300000)) {
+          failLoggedAt = Date.now();
+          addEvent("fail", { text: `無法連上 Open Waters（代碼 ${e.code}，已試 ${failCount} 次，持續重試）。常見原因：`
+            + `同一個網路（同一個對外 IP）已經有 2 條匿名連線在用（其他分頁、手機、本機版）；`
+            + `公司或學校網路、防毒或擋廣告外掛封鎖 WebSocket；Open Waters 伺服器正在重新部署。` });
+        }
+      }
       if (wasOpen && !S.downSince) {
         // 1006 多半是 Open Waters 伺服器重新部署或網路短暫中斷，先安靜重連，
         // 超過寬限時間還沒恢復才記成「上游中斷」。
@@ -582,7 +602,7 @@ function buildAreaSwitch() {
 
 // ------------------------------------------------------------------ 風場清單
 function buildFarmList() {
-  const order = { 運轉中: 0, 施工中: 1, 規劃中: 2, 暫停開發: 3 };
+  const order = { 運轉中: 0, 施工中: 1, 開發中: 2, 規劃中: 3, 暫停開發: 4 };
   const feats = [...S.farms.features].sort((a, b) => order[a.properties.status] - order[b.properties.status] || b.geometry.coordinates[0][0][1] - a.geometry.coordinates[0][0][1]);
   $("#farm-count").textContent = `${feats.length} 座・含 ${S.cfg.events.farm_buffer_m} m 緩衝`;
   const ul = $("#farm-list");
@@ -590,7 +610,7 @@ function buildFarmList() {
     const p = f.properties;
     const li = document.createElement("li");
     li.dataset.id = p.id;
-    const cls = { 運轉中: "op", 施工中: "uc", 規劃中: "pl", 暫停開發: "ps" }[p.status];
+    const cls = { 運轉中: "op", 施工中: "uc", 開發中: "dv", 規劃中: "pl", 暫停開發: "ps" }[p.status];
     li.innerHTML = `<div class="farm-row">
       <span class="name">${esc(p.name)}<span class="badge ${cls}">${p.status}</span></span>
       <span class="ships"><b data-n>0</b><small>艘</small></span>

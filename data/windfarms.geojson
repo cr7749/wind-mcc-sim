@@ -1150,7 +1150,7 @@
     "id": "haisheng3",
     "name": "海盛苗栗三",
     "name_en": "Haisheng Miaoli 3",
-    "status": "規劃中",
+    "status": "開發中",
     "capacity_mw": null,
     "capacity_source": null,
     "capacity_note": "",
@@ -1162,7 +1162,7 @@
     "notice_date": "2025-07-14",
     "related_notices": [],
     "note": "能源署許可場址（海盛苗栗離岸風力發電計畫三）。",
-    "status_note": "已取得設置同意證明文件或籌設許可；沒有找到施工或完工的航船布告，實際進度未查證。"
+    "status_note": "已取得設置同意證明文件或籌設許可，開發中；尚未找到海上施工的航船布告。"
    }
   },
   {
@@ -1474,7 +1474,7 @@
     "id": "fengmiao2",
     "name": "渢妙二號",
     "name_en": "Fengmiao 2",
-    "status": "規劃中",
+    "status": "開發中",
     "capacity_mw": null,
     "capacity_source": null,
     "capacity_note": "",
@@ -1486,7 +1486,7 @@
     "notice_date": "2025-07-14",
     "related_notices": [],
     "note": "能源署許可場址（台中渢妙二號離岸風力發電計畫）。",
-    "status_note": "已取得設置同意證明文件或籌設許可；沒有找到施工或完工的航船布告，實際進度未查證。"
+    "status_note": "已取得設置同意證明文件或籌設許可，開發中；尚未找到海上施工的航船布告。"
    }
   },
   {

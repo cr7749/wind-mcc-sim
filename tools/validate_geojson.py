@@ -115,7 +115,7 @@ def plot(farms, turbines, lanes, cables):
         if os.path.exists(path):
             font_manager.fontManager.addfont(path)
             plt.rcParams["font.family"] = font_manager.FontProperties(fname=path).get_name()
-    colors = {"運轉中": "#2a9d8f", "施工中": "#e9c46a", "規劃中": "#8d99ae", "暫停開發": "#5c5c5c"}
+    colors = {"運轉中": "#2a9d8f", "施工中": "#e9c46a", "開發中": "#b5a7f2", "規劃中": "#8d99ae", "暫停開發": "#5c5c5c"}
     fig, ax = plt.subplots(figsize=(11, 12), dpi=110)
     for f in lanes:
         g = f["geometry"]
