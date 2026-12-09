@@ -4435,45 +4435,7 @@
     "kind": "array",
     "precision": "official_points",
     "note": "CHW04 系列連接的 G／H／J 編號風機即同一份布告 B 段的大彰化西北風機。",
-    "quality_note": "陣列海纜相鄰兩點相距超過 3 km（最大 13.4 km），疑似誤植或混入其他海纜的點，分段呈現",
-    "source_notice": "115 年第 199 號航船布告",
-    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
-    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
-    "notice_date": "2026-11-20"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      119.8091111,
-      24.2115278
-     ],
-     [
-      119.8081389,
-      24.2113611
-     ],
-     [
-      119.8074722,
-      24.2106944
-     ],
-     [
-      119.8070278,
-      24.2099167
-     ]
-    ]
-   },
-   "properties": {
-    "id": "26-199:CHW04-11 G03-G02#2",
-    "name": "CHW04-11 G03-G02",
-    "farm_id": "gc_nw",
-    "farm": "大彰化西北",
-    "kind": "array",
-    "precision": "official_points",
-    "note": "CHW04 系列連接的 G／H／J 編號風機即同一份布告 B 段的大彰化西北風機。",
-    "quality_note": "陣列海纜相鄰兩點相距超過 3 km（最大 13.4 km），疑似誤植或混入其他海纜的點，分段呈現",
+    "quality_note": "布告點位表最後 4 點和 CHW04-04 Z01-J14 的點完全相同、位置在 13 公里外（疑似複製錯誤），已略過",
     "source_notice": "115 年第 199 號航船布告",
     "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
     "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
@@ -7108,14 +7070,14 @@
     ]
    },
    "properties": {
-    "id": "26-199:CHW02-06 F12-F13",
-    "name": "CHW02-06 F12-F13",
+    "id": "26-199:CHW02-06 F16-F17",
+    "name": "CHW02-06 F16-F17",
     "farm_id": "gc_sw",
     "farm": "大彰化西南",
     "kind": "array",
     "precision": "official_points",
     "note": "CHW02 系列連接的 E／F 編號風機不在西北風機清單內；布告標題為西北暨西南二階完工，據此歸為西南二階。",
-    "quality_note": "",
+    "quality_note": "布告這段寫「F12-F13」，但 CHW02-04 已有同名的一段；這段起點緊接 CHW02-06 F15-F16 的終點（F16，相距約 50 m），往西再一支，依位置應為 F16-F17",
     "source_notice": "115 年第 199 號航船布告",
     "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
     "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
@@ -7474,6 +7436,10 @@
      [
       119.7813056,
       24.1570278
+     ],
+     [
+      119.7728056,
+      24.1598056
      ]
     ]
    },
@@ -7485,7 +7451,7 @@
     "kind": "array",
     "precision": "official_points",
     "note": "CHW02 系列連接的 E／F 編號風機不在西北風機清單內；布告標題為西北暨西南二階完工，據此歸為西南二階。",
-    "quality_note": "布告點位表有 10 點與前面非相鄰的點完全相同（疑似複製錯誤），已略過",
+    "quality_note": "布告點位表有 10 點與前面非相鄰的點完全相同（疑似複製錯誤），已略過；布告點位到離 E15 還有 0.9 公里處就結束，最後一段以直線接到 E15（路線為推估）",
     "source_notice": "115 年第 199 號航船布告",
     "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
     "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",

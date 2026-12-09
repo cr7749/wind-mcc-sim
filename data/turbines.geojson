@@ -10011,6 +10011,1386 @@
     "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=922",
     "notice_date": "2026-02-01"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8033056,
+     24.1584305
+    ]
+   },
+   "properties": {
+    "id": "E11",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.79575,
+     24.15875
+    ]
+   },
+   "properties": {
+    "id": "E12",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7881666,
+     24.1590555
+    ]
+   },
+   "properties": {
+    "id": "E13",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7807778,
+     24.1592778
+    ]
+   },
+   "properties": {
+    "id": "E14",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7728056,
+     24.1598056
+    ]
+   },
+   "properties": {
+    "id": "E15",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7654305,
+     24.16
+    ]
+   },
+   "properties": {
+    "id": "E16",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7578472,
+     24.1603056
+    ]
+   },
+   "properties": {
+    "id": "E17",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7504444,
+     24.1605278
+    ]
+   },
+   "properties": {
+    "id": "E18",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8412223,
+     24.1326945
+    ]
+   },
+   "properties": {
+    "id": "F02",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8340277,
+     24.1327084
+    ]
+   },
+   "properties": {
+    "id": "F03",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8268195,
+     24.1329306
+    ]
+   },
+   "properties": {
+    "id": "F04",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8198056,
+     24.1330556
+    ]
+   },
+   "properties": {
+    "id": "F05",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8124027,
+     24.1335833
+    ]
+   },
+   "properties": {
+    "id": "F06",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8052084,
+     24.1336111
+    ]
+   },
+   "properties": {
+    "id": "F07",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7979861,
+     24.1338472
+    ]
+   },
+   "properties": {
+    "id": "F08",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.791,
+     24.1339722
+    ]
+   },
+   "properties": {
+    "id": "F09",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7835972,
+     24.1345
+    ]
+   },
+   "properties": {
+    "id": "F10",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7763888,
+     24.1345139
+    ]
+   },
+   "properties": {
+    "id": "F11",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7691945,
+     24.1347222
+    ]
+   },
+   "properties": {
+    "id": "F12",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7621667,
+     24.1348611
+    ]
+   },
+   "properties": {
+    "id": "F13",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7547777,
+     24.1353889
+    ]
+   },
+   "properties": {
+    "id": "F14",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7475695,
+     24.1354028
+    ]
+   },
+   "properties": {
+    "id": "F15",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7403611,
+     24.1356111
+    ]
+   },
+   "properties": {
+    "id": "F16",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7333611,
+     24.1357222
+    ]
+   },
+   "properties": {
+    "id": "F17",
+    "farm": "大彰化西南",
+    "farm_en": "Greater Changhua 2b",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "第二階段風機：布告沒有逐支座標，由同一份布告陣列海纜（CHW02）接到這支風機的端點推得；編號取自海纜名稱。",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7792917,
+     24.0311945
+    ]
+   },
+   "properties": {
+    "id": "HL3-K01",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7714166,
+     24.0311528
+    ]
+   },
+   "properties": {
+    "id": "HL3-K02",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7648056,
+     24.0310972
+    ]
+   },
+   "properties": {
+    "id": "HL3-K03",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7581944,
+     24.0310277
+    ]
+   },
+   "properties": {
+    "id": "HL3-K04",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.75175,
+     24.0309444
+    ]
+   },
+   "properties": {
+    "id": "HL3-K05",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8127084,
+     24.031125
+    ]
+   },
+   "properties": {
+    "id": "HL3-L01",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8196528,
+     24.0297083
+    ]
+   },
+   "properties": {
+    "id": "HL3-L02",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8263472,
+     24.0286666
+    ]
+   },
+   "properties": {
+    "id": "HL3-L03",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8329444,
+     24.0277362
+    ]
+   },
+   "properties": {
+    "id": "HL3-L04",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8392778,
+     24.0265
+    ]
+   },
+   "properties": {
+    "id": "HL3-L05",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7904444,
+     24.0025834
+    ]
+   },
+   "properties": {
+    "id": "HL3-M01",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 147 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-147(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64634",
+    "notice_date": "2026-08-28"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7985,
+     24.0035139
+    ]
+   },
+   "properties": {
+    "id": "HL3-M02",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.805,
+     24.0008611
+    ]
+   },
+   "properties": {
+    "id": "HL3-M03",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8166389,
+     24.0014584
+    ]
+   },
+   "properties": {
+    "id": "HL3-M04",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8248056,
+     24.0000278
+    ]
+   },
+   "properties": {
+    "id": "HL3-M05",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7833055,
+     23.9837084
+    ]
+   },
+   "properties": {
+    "id": "HL3-N01",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7892222,
+     23.9810556
+    ]
+   },
+   "properties": {
+    "id": "HL3-N02",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7974445,
+     23.9795694
+    ]
+   },
+   "properties": {
+    "id": "HL3-N03",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8025139,
+     23.9751111
+    ]
+   },
+   "properties": {
+    "id": "HL3-N04",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.8093611,
+     23.9739722
+    ]
+   },
+   "properties": {
+    "id": "HL3-N05",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7663472,
+     24.0154861
+    ]
+   },
+   "properties": {
+    "id": "HL3-P01",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7599444,
+     24.013125
+    ]
+   },
+   "properties": {
+    "id": "HL3-P02",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7688056,
+     24.0091944
+    ]
+   },
+   "properties": {
+    "id": "HL3-P03",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.75325,
+     24.0107639
+    ]
+   },
+   "properties": {
+    "id": "HL3-R01",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7466806,
+     24.0100694
+    ]
+   },
+   "properties": {
+    "id": "HL3-R02",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7412778,
+     24.0132778
+    ]
+   },
+   "properties": {
+    "id": "HL3-R03",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7279583,
+     24.0174444
+    ]
+   },
+   "properties": {
+    "id": "HL3-S01",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 147 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-147(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64634",
+    "notice_date": "2026-08-28"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7241111,
+     24.0254305
+    ]
+   },
+   "properties": {
+    "id": "HL3-S02",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7115139,
+     24.0171528
+    ]
+   },
+   "properties": {
+    "id": "HL3-S03",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7039444,
+     24.02575
+    ]
+   },
+   "properties": {
+    "id": "HL3-S04",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.6922222,
+     24.0295833
+    ]
+   },
+   "properties": {
+    "id": "HL3-S05",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7449584,
+     24.0309306
+    ]
+   },
+   "properties": {
+    "id": "HL3-U01",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7383472,
+     24.030875
+    ]
+   },
+   "properties": {
+    "id": "HL3-U02",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7317222,
+     24.0308194
+    ]
+   },
+   "properties": {
+    "id": "HL3-U03",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7188611,
+     24.0307361
+    ]
+   },
+   "properties": {
+    "id": "HL3-U04",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.7123889,
+     24.0306111
+    ]
+   },
+   "properties": {
+    "id": "HL3-U05",
+    "farm": "海龍三號",
+    "farm_en": "Hai Long 3",
+    "status": "施工中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "note": "布告沒有逐支風機座標，由陣列海纜端點推得；編號是本專案依海纜串接順序（由海上變電站往外）所編，不是官方編號。",
+    "source_notice": "115 年第 109 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64537",
+    "notice_date": "2026-06-23"
+   }
   }
  ]
 }
