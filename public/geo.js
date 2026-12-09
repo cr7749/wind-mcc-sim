@@ -58,5 +58,16 @@ const Geo = (() => {
     return [[w, s], [e, n]];
   }
 
-  return { prepareArea, hitArea, distKm, bboxOf };
+  // 點到折線（海岸線）的最短距離，公里；在點所在緯度用等距圓柱投影換成公尺
+  function distToLineKm(coords, lon, lat) {
+    const kx = mPerDegLon(lat);
+    let d = Infinity;
+    for (let i = 0; i < coords.length - 1; i++) {
+      const [ax, ay] = coords[i], [bx, by] = coords[i + 1];
+      d = Math.min(d, segDist(0, 0, (ax - lon) * kx, (ay - lat) * M_PER_DEG_LAT, (bx - lon) * kx, (by - lat) * M_PER_DEG_LAT));
+    }
+    return d / 1000;
+  }
+
+  return { prepareArea, hitArea, distKm, bboxOf, distToLineKm };
 })();
