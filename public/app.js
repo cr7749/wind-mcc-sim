@@ -8,6 +8,7 @@ const cssVar = (n) => CSS.getPropertyValue(n).trim();
 
 // ------------------------------------------------------------------ 船型分類
 // 地圖上的點是「所有配對都要分得開」的情境，依 dataviz 規則最多 3 色，其餘併入灰色「其他」。
+const CABLE_COLOR = cssVar("--cable");
 const SHIP_CATS = {
   merchant: { label: "商船（貨／油輪）", color: cssVar("--ship-merchant") },
   fishing: { label: "漁船", color: cssVar("--ship-fishing") },
@@ -54,7 +55,7 @@ const EVENT_GROUPS = { farm: "進出風場", loiter: "停留／低速", signal: 
 // ------------------------------------------------------------------ 狀態
 const S = {
   cfg: null,
-  farms: null, turbines: null, lanes: null,
+  farms: null, turbines: null, lanes: null, cables: null,
   areas: [],            // 風場的預先計算幾何
   vessels: new Map(),   // mmsi -> vessel
   atons: new Map(),     // 航標（虛擬浮標等）
@@ -77,9 +78,10 @@ const S = {
 
 // ------------------------------------------------------------------ 啟動
 (async function main() {
-  const [cfg, farms, turbines, lanes] = await Promise.all(
-    ["config.json", "data/windfarms.geojson", "data/turbines.geojson", "data/lanes.geojson"].map((u) => fetch(u).then((r) => r.json())));
-  Object.assign(S, { cfg, farms, turbines, lanes });
+  const [cfg, farms, turbines, lanes, cables] = await Promise.all(
+    ["config.json", "data/windfarms.geojson", "data/turbines.geojson", "data/lanes.geojson", "data/cables.geojson"]
+      .map((u) => fetch(u).then((r) => r.json())));
+  Object.assign(S, { cfg, farms, turbines, lanes, cables });
   S.area = cfg.ais.default_area;
   S.areas = farms.features.map((f) => Geo.prepareArea(f, cfg.events.farm_buffer_m));
   buildMap();
@@ -122,7 +124,8 @@ function buildMap() {
           tiles: ["https://wms.gebco.net/mapserv?service=WMS&version=1.3.0&request=GetMap&layers=GEBCO_LATEST&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png"],
           attribution: '水深 © <a href="https://www.gebco.net" target="_blank">GEBCO Compilation Group, GEBCO Grid</a>',
         },
-        farms: { type: "geojson", data: S.farms, attribution: "風場：海軍大氣海洋局航船布告；容量：經濟部能源署" },
+        farms: { type: "geojson", data: S.farms, attribution: "風場：海軍大氣海洋局航船布告、環境部環評書件（大彰化）；容量：經濟部能源署" },
+        cables: { type: "geojson", data: S.cables, attribution: "海纜：海軍大氣海洋局航船布告" },
         turbines: { type: "geojson", data: S.turbines },
         lanes: { type: "geojson", data: S.lanes },
         aoi: { type: "geojson", data: aoiGeojson() },
@@ -154,6 +157,14 @@ function buildMap() {
           paint: { "line-color": "#9c9c9c", "line-width": 1.5, "line-dasharray": [1, 2] } },
         { id: "farms-selected", type: "line", source: "farms", filter: ["==", ["get", "id"], ""],
           paint: { "line-color": "#efefef", "line-width": 2.5 } },
+        { id: "cables-corridor", type: "fill", source: "cables", filter: ["==", ["geometry-type"], "Polygon"],
+          paint: { "fill-color": CABLE_COLOR, "fill-opacity": 0.08 } },
+        { id: "cables-corridor-line", type: "line", source: "cables", filter: ["==", ["geometry-type"], "Polygon"],
+          paint: { "line-color": CABLE_COLOR, "line-width": 1, "line-opacity": 0.7, "line-dasharray": [2, 2] } },
+        { id: "cables-array", type: "line", source: "cables", filter: ["==", ["get", "kind"], "array"],
+          paint: { "line-color": CABLE_COLOR, "line-opacity": 0.6, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 12, 1.2] } },
+        { id: "cables-export", type: "line", source: "cables", filter: ["==", ["get", "kind"], "export"],
+          paint: { "line-color": CABLE_COLOR, "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 2.5] } },
         { id: "turbines", type: "circle", source: "turbines",
           paint: { "circle-color": "#c2c2c2", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 3.5], "circle-opacity": 0.8 } },
         { id: "aoi", type: "line", source: "aoi", paint: { "line-color": "#9c9c9c", "line-width": 1, "line-dasharray": [6, 4] } },
@@ -189,7 +200,8 @@ function buildMap() {
   const groups = [
     ["底圖", ["basemap"], true], ["海事標誌", ["seamark"], true], ["水深", ["gebco"], false],
     ["風場", ["farms-fill", "farms-line-op", "farms-line-uc", "farms-line-pl", "farms-selected"], true],
-    ["風機", ["turbines"], true], ["航道", ["lanes-fill", "lanes-line", "lanes-report"], true],
+    ["風機", ["turbines"], true],
+    ["海纜", ["cables-corridor", "cables-corridor-line", "cables-array", "cables-export"], true], ["航道", ["lanes-fill", "lanes-line", "lanes-report"], true],
     ["AIS", ["vessels-still", "vessels-moving", "vessel-selected", "atons"], true], ["航跡", ["tracks"], true],
     ["訂閱範圍", ["aoi"], true],
   ];
@@ -207,17 +219,20 @@ function buildMap() {
     `<div><i class="sw dot" style="background:#9c9c9c"></i>圓點＝靜止或無航向；箭頭＝依 COG 旋轉</div>
      <div><i class="sw" style="background:${cssVar("--farm")};opacity:.5"></i>風場（實線運轉中／虛線施工中／點線規劃中）</div>
      <div><i class="sw dot" style="background:#c2c2c2"></i>風機</div>
+     <div><i class="sw" style="background:${CABLE_COLOR}"></i>海纜（粗線輸出／細線陣列／虛框為只有公告範圍的海纜路廊）</div>
      <div><i class="sw dot" style="border:1.5px solid #fbb315"></i>AIS 航標（虛擬浮標等）</div>
      <div id="ais-attrib"></div>`;
 
   // 提示框與點選
   const tip = $("#tooltip");
-  const hoverLayers = ["vessels-moving", "vessels-still", "farms-fill", "atons"];
+  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "cables-export", "cables-array", "cables-corridor", "farms-fill"];
   map.on("mousemove", (e) => {
     const f = map.queryRenderedFeatures(e.point, { layers: hoverLayers.filter((l) => map.getLayer(l)) })[0];
     map.getCanvas().style.cursor = f ? "pointer" : "";
     if (!f) return (tip.hidden = true);
-    tip.innerHTML = f.layer.id === "farms-fill" ? farmTip(f.properties) : f.layer.id === "atons" ? atonTip(f.properties) : vesselTip(S.vessels.get(f.properties.mmsi));
+    const id = f.layer.id;
+    tip.innerHTML = id === "farms-fill" ? farmTip(f.properties) : id === "atons" ? atonTip(f.properties)
+      : id.startsWith("cables") ? cableTip(f.properties) : vesselTip(S.vessels.get(f.properties.mmsi));
     tip.style.left = e.originalEvent.clientX + 14 + "px";
     tip.style.top = e.originalEvent.clientY + 14 + "px";
     tip.hidden = false;
@@ -599,6 +614,11 @@ function selectFarm(id, fly) {
 
 function farmTip(p) {
   return `<b>${esc(p.name)}</b><span>${p.status}・${p.capacity_mw ? p.capacity_mw + " MW" : "容量未公開"}<br>來源：${esc(p.source_notice)}</span>`;
+}
+const CABLE_KIND = { export: "輸出海纜", array: "陣列海纜", corridor: "海纜路廊（僅公告範圍）", cable_area: "海纜施工範圍" };
+function cableTip(p) {
+  return `<b>${esc(p.name)}</b><span>${CABLE_KIND[p.kind] || p.kind}・${esc(p.farm || "")}<br>來源：${esc(p.source_notice)}` +
+    (p.quality_note ? `<br>註：${esc(p.quality_note)}` : "") + `</span>`;
 }
 function atonTip(p) {
   return `<b>${esc(p.name || "AIS 航標")}</b><span>MMSI ${p.mmsi}・source：${esc(p.source)}</span>`;

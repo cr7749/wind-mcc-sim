@@ -4,7 +4,8 @@
 
 輸入：data/raw/notices/<西元年後兩碼>-<號>.txt（由 PDF 以 pdftotext -layout 轉出）
       data/raw/notices/index.json（每份布告的日期、標題、網頁與 PDF 網址）
-輸出：data/windfarms.geojson、data/turbines.geojson、data/lanes.geojson
+      data/raw/eia/greater_changhua_boundaries.tsv（大彰化四風場的環說書範圍點位，TWD97）
+輸出：data/windfarms.geojson、data/turbines.geojson、data/lanes.geojson、data/cables.geojson
 
 原則：
 - 只用布告裡寫明的點位；不推測、不補點（例外都寫在 note 欄位）。
@@ -52,30 +53,32 @@ def r7(x):
     return round(x, 7)
 
 
-def lines_of(key):
-    """讀布告文字並去掉重複行（pdftotext 常把中英文版的同一行輸出兩次）。"""
+def lines_of(key, dedup=True):
+    """讀布告文字並去掉重複行（pdftotext 常把中英文版的同一行輸出兩次）。
+    海纜點位表不去重：不同海纜段的點位行可能一字不差（例如 115 年第 109 號的 WB370／WB371）。"""
     seen, out = set(), []
     for l in open(os.path.join(NOTICES, f"{key}.txt"), encoding="utf-8").read().splitlines():
-        if l in seen:
+        if dedup and l in seen:
             continue
         seen.add(l)
         out.append(l)
     return out
 
 
-def sections(key):
-    """切出附件中的各段點位：[{'header': str, 'pts': [{'label','lat','lon','raw'}]}]"""
-    ls = lines_of(key)
+def sections(key, dedup=True):
+    """切出附件中的各段點位：[{'header': str, 'pts': [{'label','lat','lon','raw','row','col'}]}]"""
+    ls = lines_of(key, dedup)
     i = next((k for k, l in enumerate(ls) if l.strip().startswith("附件") or "Attachment" in l), 0)
     secs, cur = [], {"header": "(top)", "pts": []}
-    for l in ls[i:]:
+    for row, l in enumerate(ls[i:]):
         found = DMS.findall(l)
         if found:
-            for g in found:
+            for col, g in enumerate(found):
                 cur["pts"].append({
                     "label": g[0].strip("()"),
                     "lat": r7(dms(*g[1:4])), "lon": r7(dms(*g[4:7])),
                     "raw": f"{g[1]}°{g[2]}'{g[3]}\"N {g[4]}°{g[5]}'{g[6]}\"E",
+                    "row": row, "col": col,
                 })
             continue
         s = l.strip()
@@ -90,8 +93,8 @@ def sections(key):
     return [x for x in secs if x["pts"]]
 
 
-def section(key, header_contains):
-    hits = [s for s in sections(key) if header_contains in s["header"]]
+def section(key, header_contains, dedup=True):
+    hits = [s for s in sections(key, dedup) if header_contains in s["header"]]
     if len(hits) != 1:
         sys.exit(f"{key}: 找到 {len(hits)} 段符合「{header_contains}」，需要人工確認")
     return hits[0]["pts"]
@@ -155,7 +158,7 @@ def convex_hull(points):
 # 只列該頁有寫容量的風場（已完工者）；施工中風場該頁沒有資料，維持 null。
 CAPACITY_URL = "https://ea01.moeaea.gov.tw/d0107/Dynamo"
 CAPACITY = {
-    "formosa1": 128, "tpc1": 109.2, "haineng": 376, "gc_se_sw1": 900,
+    "formosa1": 128, "tpc1": 109.2, "haineng": 376,
     "changfang_xidao": 595.2, "zhongneng": 294.5, "yunneng": 640,
 }
 
@@ -194,6 +197,36 @@ def turbines_trailing_id(key, farm, farm_en):
     if not feats:
         sys.exit(f"{key}: 沒有解析到風機")
     return feats
+
+
+# ---------------------------------------------------------------- 環說書（大彰化）
+EIA_URL = "https://eiadoc.moenv.gov.tw/public/documentDetail/{}"
+
+
+def eia_points():
+    """data/raw/eia/greater_changhua_boundaries.tsv → {farm_id: {'case','document','figure','pts':{點號:(lon,lat)}}}"""
+    from pyproj import Transformer
+    tr = Transformer.from_crs(3826, 4326, always_xy=True)  # TWD97 二度分帶（121 分帶）→ WGS84
+    out = {}
+    with open(os.path.join(ROOT, "data", "raw", "eia", "greater_changhua_boundaries.tsv"), encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            fid, _, case, doc, fig, pt, e, n = line.rstrip("\n").split("\t")
+            lon, lat = tr.transform(float(e), float(n))
+            d = out.setdefault(fid, {"case": case, "document": doc, "figure": fig, "pts": {}})
+            d["pts"][pt] = (r7(lon), r7(lat))
+    return out
+
+
+def eia_src(d):
+    return {"source_notice": f"環境部環評書件 {d['case']}《{d['document']}》{d['figure']}",
+            "source_url": EIA_URL.format(d["case"]), "source_page": EIA_URL.format(d["case"]),
+            "notice_date": None}
+
+
+def eia_ring(d, order):
+    c = [list(d["pts"][k]) for k in order]
+    return c + [c[0]]
 
 
 def build():
@@ -241,23 +274,35 @@ def build():
               "範圍為施工範圍（與海洋示範的風機外框不重疊）。",
          status_note="能源署風力發電單一服務窗口：2023 年完工、47 座。")
 
-    # 3. 大彰化東南＋西南（一階）
-    farm("gc_se_sw1", "大彰化東南及西南（第一階段）", "Greater Changhua 1 & 2a", "運轉中",
-         {"type": "Polygon", "coordinates": [ring(ordered(section("24-145", "A. 風場")))]},
-         "boundary", "farm_boundary", "24-145",
-         note="布告以單一範圍公告大彰化東南（75 座）與西南一階（36 座）。")
+    # 3. 大彰化四個風場：範圍取自各自的環境影響說明書第四章（圖 4.2-1 的 TWD97 坐標表）。
+    #    航船布告的完工範圍是把兩個風場合起來公告的（113 年第 145 號＝東南＋西南一階、
+    #    115 年第 199 號＝西南＋西北），分不出個別風場，所以改用環說書。
+    eia = eia_points()
+    gc_common = ("環說書的範圍點位與航船布告互相吻合：東南的 15-1A、15-2A 即 113 年第 145 號布告的 (A)(B) 點；"
+                 "西北＋西南的外框與 115 年第 199 號布告的 1～7 點一致（差距 ≤ 約 100 公尺）。")
+    farm("gc_se", "大彰化東南", "Greater Changhua 1", "運轉中",
+         {"type": "Polygon", "coordinates": [eia_ring(eia["gc_se"], ["15-1A", "15-2A", "15-3", "15-4"])]},
+         "boundary", "eia_boundary", None, related=["24-145"], source=eia_src(eia["gc_se"]),
+         note="依交通部航港局 106 年公告的預定航道修正後的範圍（15-1A、15-2A），原範圍的 15-1、15-2 已讓給航道。" + gc_common,
+         status_note="113 年第 145 號布告公告完工（與西南第一階段合併公告）；能源署：東南＋西南一階合計 111 座、900 MW。")
+    farm("gc_sw", "大彰化西南", "Greater Changhua 2a/2b", "運轉中",
+         {"type": "Polygon", "coordinates": [eia_ring(eia["gc_sw"], ["14-1", "14-2", "14-3", "14-4"])]},
+         "boundary", "eia_boundary", None, related=["24-145", "26-199"], source=eia_src(eia["gc_sw"]),
+         note="範圍內分兩階段開發：第一階段 36 座（113 年第 145 號布告）、第二階段於 115 年第 199 號布告公告完工"
+              "（該布告未列第二階段風機座標）。" + gc_common,
+         status_note="一階 2024 完工（能源署與東南合計 900 MW）；二階 115 年第 199 號布告公告完工。")
     turbines += turbines_from("24-145", "A. 大彰化東南", "大彰化東南", "Greater Changhua 1")
-    turbines += turbines_from("24-145", "B. 大彰化西南", "大彰化西南（第一階段）", "Greater Changhua 2a")
-
-    # 4. 大彰化西南（一、二階）＋西北（115 年完工布告）
-    farm("gc_sw_nw", "大彰化西南及西北", "Greater Changhua 2a/2b & 4", "運轉中",
-         {"type": "Polygon", "coordinates": [ring(ordered(section("26-199", "A. 風場")))]},
-         "boundary", "farm_boundary", "26-199", related=["25-5"],
-         note="115 年第 199 號完工布告的風場範圍，涵蓋整個西南（一、二階）與西北，"
-              "因此與 113 年第 145 號的「東南及西南一階」範圍在西南一階部分重疊（官方資料本身如此）。"
-              "施工期間 114 年第 5(暫) 號布告曾分別公告西南二階與西北的施工範圍。"
-              "布告只列出西北 42 座風機座標，西南二階風機未列。")
+    turbines += turbines_from("24-145", "B. 大彰化西南", "大彰化西南", "Greater Changhua 2a")
+    farm("gc_nw", "大彰化西北", "Greater Changhua 4", "運轉中",
+         {"type": "Polygon", "coordinates": [eia_ring(eia["gc_nw"], ["12-1", "12-2", "12-3", "12-4"])]},
+         "boundary", "eia_boundary", None, related=["25-5", "26-199"], source=eia_src(eia["gc_nw"]),
+         note=gc_common, status_note="115 年第 199 號布告公告完工，並列出 42 座風機座標。")
     turbines += turbines_from("26-199", "B. 大彰化西北風機位置", "大彰化西北", "Greater Changhua 4")
+    farm("gc_ne", "大彰化東北", "Greater Changhua 3", "規劃中",
+         {"type": "Polygon", "coordinates": [eia_ring(eia["gc_ne"], ["13-1A", "13-2A", "13-3", "13-4"])]},
+         "boundary", "eia_boundary", None, source=eia_src(eia["gc_ne"]),
+         note="依預定航道修正後的範圍（13-1A、13-2A）。" + gc_common,
+         status_note="環說書已通過審查（第一次差異分析報告 113 年 12 月定稿）；航船布告與能源署完工名單都沒有，視為規劃中。")
 
     # 5. 中能
     farm("zhongneng", "中能", "Zhong Neng", "運轉中",
@@ -271,11 +316,16 @@ def build():
          "boundary", "farm_boundary", "25-101")
     turbines += turbines_from("25-101", "C. 風機位置", "允能", "Yunneng")
 
-    # 7. 彰芳西島：只有施工範圍（含海纜廊道到岸邊），沒有完工布告
+    # 7. 彰芳西島：沒有完工布告，也找不到含坐標的環說書；用施工範圍去掉海纜廊道。
+    #    110 年第 97(暫) 號的施工範圍第 6 點＝彰芳 3 號浮標（北方基點）、第 38 點＝彰芳 4 號浮標，
+    #    第 7～36 點是往東延伸到彰化海岸的海纜廊道。風場只保留第 1～6、37～52 點（在 6→37 之間切開）。
+    cf = {int(p["label"]): p for p in section("21-97", "(A) 海上工程")}
+    cf_farm = [cf[i] for i in list(range(1, 7)) + list(range(37, 53))]
     farm("changfang_xidao", "彰芳西島", "Changfang & Xidao", "運轉中",
-         {"type": "Polygon", "coordinates": [ring(ordered(section("21-97", "(A) 海上工程")))]},
-         "boundary", "construction_area", "21-97", related=["24-4"],
-         note="範圍是施工範圍，包含延伸到彰化海岸的海纜廊道，不是風場本體範圍。"
+         {"type": "Polygon", "coordinates": [ring(cf_farm)]},
+         "boundary", "construction_area_trimmed", "21-97", related=["24-4"],
+         note="施工範圍去掉海纜廊道（第 7～36 點）後的風場部分；切線 6→37 是本專案所切，點位都是布告原有的點。"
+              "第 6、38 點與布告的彰芳 3、4 號浮標同一位置。彰芳、西島的環說書（1060631A、1060581A）位置圖只有示意圖，沒有坐標表。"
               "同一份布告的浮標命名為「彰芳」「西島」，據此對應風場名稱。",
          status_note="航船布告只到 113 年第 4(暫) 號（施工展延至 113-06-30），沒有完工布告；"
                      "能源署風力發電單一服務窗口：2024 年完工、62 座（彰芳 57＋西島 5）。")
@@ -329,7 +379,7 @@ def build():
     # 風機繼承風場狀態
     status_by_farm = {
         "海洋示範": "運轉中", "台電離岸風力第一期": "運轉中", "大彰化東南": "運轉中",
-        "大彰化西南（第一階段）": "運轉中", "大彰化西北": "運轉中", "中能": "運轉中",
+        "大彰化西南": "運轉中", "大彰化西北": "運轉中", "中能": "運轉中",
         "允能": "運轉中", "海龍二號": "運轉中",
     }
     for f in turbines:
@@ -373,8 +423,158 @@ def build_lanes():
     return feats
 
 
+
+# ---------------------------------------------------------------- 海纜
+CABLE_HEADER_SKIP = re.compile(r"^(\d+\s*/\s*\d+|[A-Z]\.\s*海纜\s*\(Submarine Cable\))$")
+
+
+def cable_name(header):
+    parts = [x.strip() for x in header.split(" | ")]
+    parts = [x for x in parts if not CABLE_HEADER_SKIP.match(x) and not x.startswith("Amendment")]
+    name = parts[-1] if parts else header
+    name = re.sub(r"^.*附件\s*", "", name)               # 更正布告：「…附件(E) M string – WB370」
+    name = re.sub(r"^\([A-Za-z]\)\s*", "", name)          # 「(a) CHW04-01」
+    return name.replace("–", "-").strip() or header
+
+
+def cable_lines(pts):
+    """依文字順序切成數條線：同一段裡點號重複出現＝另一條（分支）線；每條依點號排序。"""
+    lines, cur = [], []
+    for p in pts:
+        if any(q["label"] == p["label"] for q in cur):
+            lines.append(cur)
+            cur = []
+        cur.append(p)
+    lines.append(cur)
+    return [[[q["lon"], q["lat"]] for q in ordered(l)] for l in lines if len(l) >= 2]
+
+
+def _km(a, b):
+    return ((((a[0] - b[0]) * 101.7) ** 2 + ((a[1] - b[1]) * 110.9) ** 2) ** 0.5)  # 北緯 24° 附近
+
+
+def _length(cs):
+    return sum(_km(cs[i], cs[i + 1]) for i in range(len(cs) - 1))
+
+
+def _nearest_chain(cs):
+    rest, out = cs[1:], [cs[0]]
+    while rest:
+        j = min(range(len(rest)), key=lambda i: _km(out[-1], rest[i]))
+        out.append(rest.pop(j))
+    return out
+
+
+def clean_cable(coords, kind):
+    """布告點位表的明顯錯誤處理（只動連接順序與切段，不新增、不移動任何點）。回傳 [(coords, [說明])]。"""
+    notes = []
+    uniq, far = [], 0
+    for c in coords:
+        if c in uniq:
+            far += c != uniq[-1]          # 連續重複（同一點寫兩次）不算錯誤
+            continue
+        uniq.append(c)
+    if far:
+        notes.append(f"布告點位表有 {far} 點與前面非相鄰的點完全相同（疑似複製錯誤），已略過")
+    coords = uniq
+    chain = _nearest_chain(coords)
+    if len(coords) > 2 and _length(coords) > 1.3 * _length(chain):
+        notes.append(f"依點號連接會來回折返（{_length(coords):.1f} km），點號疑似排版錯置，改依點位遠近串接（{_length(chain):.1f} km）")
+        coords = chain
+    pieces, cur = [], [coords[0]]
+    for a, b in zip(coords, coords[1:]):
+        if kind == "array" and _km(a, b) > 3:
+            pieces.append(cur)
+            cur = []
+        cur.append(b)
+    pieces.append(cur)
+    pieces = [x for x in pieces if len(x) >= 2]
+    if len(pieces) > 1:
+        notes.append(f"陣列海纜相鄰兩點相距超過 3 km（最大 {max(_km(a, b) for a, b in zip(coords, coords[1:])):.1f} km），"
+                     "疑似誤植或混入其他海纜的點，分段呈現")
+    return [(x, notes) for x in pieces]
+
+
+def build_cables():
+    feats = []
+
+    def add_lines(key, farm_id, farm_name, keep, kind_of, note="", replace=None):
+        replace = replace or {}
+        for s in sections(key, dedup=False):
+            if not keep(s["header"]):
+                continue
+            name = cable_name(s["header"])
+            pts, skey = s["pts"], key
+            if name in replace:
+                pts, skey = replace[name], replace["_key"]
+            k = kind_of(name)
+            pieces = [pc for line in cable_lines(pts) for pc in clean_cable(line, k)]
+            for i, (coords, qnotes) in enumerate(pieces):
+                feats.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords},
+                              "properties": {"id": f"{key}:{name}" + (f"#{i + 1}" if i else ""), "name": name,
+                                             "farm_id": farm_id, "farm": farm_name, "kind": k,
+                                             "precision": "official_points", "note": note,
+                                             "quality_note": "；".join(qnotes), **src(skey)}})
+
+    def add_corridor(key, farm_id, farm_name, coords, name, note="", kind="corridor"):
+        feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [coords]},
+                      "properties": {"id": f"{key}:{name}", "name": name, "farm_id": farm_id, "farm": farm_name,
+                                     "kind": kind, "precision": "boundary", "note": note, "quality_note": "",
+                                     **src(key)}})
+
+    def is_array(name):
+        return bool(re.search(r"string|Z0\d|\b[A-Z]\d{2}-[A-Z]\d{2}\b", name))
+
+    kind = lambda n: "array" if is_array(n) else "export"
+    not_farm = lambda h: not re.search(r"風場|風機|海纜廊道|Wind Farm|Wind Turbine", h)
+
+    # 大彰化西北（CHW04）、西南二階（CHW02）：115 年第 199 號
+    add_lines("26-199", "gc_nw", "大彰化西北", lambda h: not_farm(h) and "CHW04" in h, kind,
+              note="CHW04 系列連接的 G／H／J 編號風機即同一份布告 B 段的大彰化西北風機。")
+    add_lines("26-199", "gc_sw", "大彰化西南", lambda h: not_farm(h) and "CHW02" in h, kind,
+              note="CHW02 系列連接的 E／F 編號風機不在西北風機清單內；布告標題為西北暨西南二階完工，據此歸為西南二階。")
+    # 海龍二號：115 年第 102 號
+    add_lines("26-102", "hailong2", "海龍二號", not_farm, kind)
+    # 海龍三號：115 年第 109 號，其中 WB370、WB310 以 115 年第 147 號更正
+    fix = {cable_name(s["header"]): s["pts"] for s in sections("26-147", dedup=False)}
+    fix["_key"] = "26-147"
+    add_lines("26-109", "hailong3", "海龍三號", not_farm, kind, replace=fix)
+    # 中能：113 年第 88(暫) 號（中能發電＝中鋼公司佈放）
+    add_lines("24-88", "zhongneng", "中能", lambda h: True, lambda n: "export",
+              note="布告：「中能發電股份有限公司海纜已佈放完成」（英文版寫 China Steel Corporation）。")
+    # 海洋示範：108 年第 55 號（風機串接後直接上岸，沒有海上變電站）
+    add_lines("19-55", "formosa1", "海洋示範", lambda h: True, lambda n: "export",
+              note="海洋示範沒有海上變電站，各組海纜串接風機後直接上岸；組內點號重新從 1 開始者為支線。")
+
+    # 只有廊道（面）的風場
+    add_corridor("24-145", "gc_se", "大彰化東南＋西南一階", ring(ordered(section("24-145", "B. 海纜廊道"))), "海纜廊道")
+    yn = section("25-101", "B. 海纜廊道")
+    for col, area in ((0, "A"), (1, "B")):
+        pts = ordered([p for p in yn if p["col"] == col])
+        # 另一側的起點＝（第 3 點以後）離第 1 點最近的點
+        d2 = lambda q: (q["lon"] - pts[0]["lon"]) ** 2 + (q["lat"] - pts[0]["lat"]) ** 2
+        n = min(range(2, len(pts)), key=lambda i: d2(pts[i]))
+        side1, side2 = pts[:n], pts[n:]
+        add_corridor("25-101", "yunneng", "允能", ring(side1 + side2[::-1]), f"海纜廊道 {area} 區",
+                     note=f"布告分兩欄列出 (A)(B) 兩區；{area} 區第 1～{n} 點與第 {n + 1}～{len(pts)} 點各是廊道一側的邊"
+                          f"（第 {n + 1} 點緊鄰第 1 點），連接一側再反向連回另一側成面。")
+    add_corridor("22-199", "tpc1", "台電離岸風力第一期", ring(ordered(section("22-199", "(A) 海纜區域"))), "海纜區域",
+                 kind="cable_area")
+    t2 = {int(p["label"]): p for p in section("26-61", "(B) 海纜廊道")}
+    add_corridor("26-61", "tpc2", "台電離岸風力第二期", ring([t2[i] for i in [1, 2, 3, 4, 5, 6, 13, 7, 8, 9, 10, 11, 12]]),
+                 "海纜廊道（施工中）",
+                 note="依點號 1～13 連接會自相交：第 13 點緊鄰第 6 點，是廊道西端的另一角，改以 1～6、13、7～12 的順序連接。")
+    cf = {int(p["label"]): p for p in section("21-97", "(A) 海上工程")}
+    add_corridor("21-97", "changfang_xidao", "彰芳西島", ring([cf[i] for i in range(6, 38)]), "海纜廊道（由施工範圍切出）",
+                 note="110 年第 97(暫) 號施工範圍的第 6～37 點（往東延伸到彰化海岸的部分）；切線 6→37 是本專案所切。")
+    return feats
+
+
 NOT_FOUND = [
-    ("大彰化東北", "航船布告中沒有找到。"),
+    ("大彰化東北", "航船布告中沒有找到（尚未施工）；範圍改用環說書。"),
+    ("大彰化東南、西南一階、允能、台電一期、台電二期、彰芳西島的實際海纜線位", "航船布告只公告海纜廊道或海纜區域（面），沒有逐條海纜座標；"
+     "cables.geojson 以廊道面呈現。海能沒有找到海纜相關布告。"),
+    ("彰芳、西島的環說書坐標", "環說書（1060631A、1060581A）第四章位置圖只有示意圖，沒有坐標表。"),
     ("大彰化競價", "航船布告中沒有找到可對應的名稱。"),
     ("台電〈離岸風力區塊開發共同廊道 GPS 點位座標〉", "www.taipower.com.tw 回應 403（拒絕自動下載），未取得。"),
     ("〈彰化風場航行空間船舶交通服務指南〉（links.taichung.gov.tw）", "連線被重置，未取得；但同一份指南的全文已收錄在"
@@ -382,14 +582,17 @@ NOT_FOUND = [
 ]
 
 
-def sources_md(farms, turbines, lanes):
+def sources_md(farms, turbines, lanes, cables):
     from collections import Counter, OrderedDict
     out = ["# 資料來源（由 tools/build_geojson.py 產生，請勿手動修改）", "",
-           "所有座標都來自海軍大氣海洋局「航船布告」（WGS84，公開資訊），網頁："
+           "座標主要來自海軍大氣海洋局「航船布告」（WGS84，公開資訊），網頁："
            "https://navy.mnd.gov.tw/AboutUs/Partner_List.aspx?ID=30197", "",
+           "大彰化四個風場的範圍來自環境部環評書件查詢系統的各風場環境影響說明書第四章（TWD97 二度分帶坐標表，"
+           "轉成 WGS84），點位與出處存於 `data/raw/eia/`。", "",
            "`precision`：`boundary`＝官方範圍點位、`turbines`＝由逐支風機座標推得、`approximate`＝推估（目前沒有）。",
            "`boundary_kind`：`farm_boundary`＝完工布告的風場範圍、`construction_area`＝施工範圍（可能含海纜廊道）、"
-           "`turbine_hull`＝官方風機座標的外框、`planned_area`＝開發計畫的規劃範圍。", "",
+           "`turbine_hull`＝官方風機座標的外框、`planned_area`＝開發計畫的規劃範圍、"
+           "`eia_boundary`＝環說書的風場範圍、`construction_area_trimmed`＝施工範圍去掉海纜廊道。", "",
            "## windfarms.geojson", "",
            "| 風場 | 狀態 | 容量 MW | 範圍類型 | 來源布告 | 相關布告 | 說明 |", "|---|---|---|---|---|---|---|"]
     for f in farms:
@@ -412,6 +615,27 @@ def sources_md(farms, turbines, lanes):
     for f in lanes:
         if f["properties"]["note"]:
             out.append(f"- {f['properties']['name']}：{f['properties']['note']}")
+    out += ["", "## cables.geojson", "",
+            "`kind`：`export`＝輸出海纜（海上變電站或風機到岸）、`array`＝陣列海纜（風機之間、風機到海上變電站）、"
+            "`corridor`＝海纜廊道（面）、`cable_area`＝海纜區域（面）。線段依布告點號連接。", "",
+            "| 風場 | 輸出海纜 | 陣列海纜 | 廊道／區域 | 來源布告 | 說明 |", "|---|---|---|---|---|---|"]
+    by = OrderedDict()
+    for f in cables:
+        p = f["properties"]
+        g = by.setdefault(p["farm"], {"export": 0, "array": 0, "area": 0, "src": OrderedDict(), "notes": []})
+        g["area" if p["kind"] in ("corridor", "cable_area") else p["kind"]] += 1
+        g["src"][p["source_notice"]] = p["source_url"]
+        if p["note"] and p["note"] not in g["notes"]:
+            g["notes"].append(p["note"])
+    for farm, g in by.items():
+        refs = "、".join(f"[{k}]({v})" for k, v in g["src"].items())
+        out.append(f"| {farm} | {g['export'] or '—'} | {g['array'] or '—'} | {g['area'] or '—'} | {refs} | "
+                   f"{' '.join(g['notes']) or '—'} |")
+    q = [f for f in cables if f["properties"].get("quality_note")]
+    if q:
+        out += ["", "布告點位表的明顯錯誤（只調整連接順序或分段，沒有新增或移動點）：", ""]
+        out += [f"- {f['properties']['farm']} {f['properties']['name']}（{f['properties']['source_notice']}）："
+                f"{f['properties']['quality_note']}" for f in q]
     out += ["", "## 找不到或未採用", ""]
     out += [f"- **{a}**：{b}" for a, b in NOT_FOUND]
     out += ["", "## 原始資料", "",
@@ -430,12 +654,13 @@ def fc(features, name):
 def main():
     farms, turbines = build()
     lanes = build_lanes()
-    for fname, data in (("windfarms", farms), ("turbines", turbines), ("lanes", lanes)):
+    cables = build_cables()
+    for fname, data in (("windfarms", farms), ("turbines", turbines), ("lanes", lanes), ("cables", cables)):
         with open(os.path.join(OUT, f"{fname}.geojson"), "w", encoding="utf-8") as f:
             json.dump(fc(data, fname), f, ensure_ascii=False, indent=1)
         print(f"data/{fname}.geojson: {len(data)} features")
     with open(os.path.join(OUT, "SOURCES.md"), "w", encoding="utf-8") as f:
-        f.write(sources_md(farms, turbines, lanes))
+        f.write(sources_md(farms, turbines, lanes, cables))
     print("data/SOURCES.md")
 
 
