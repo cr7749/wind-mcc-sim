@@ -2,7 +2,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0b">
   <title>台灣離岸風場 MCC</title>
   <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
@@ -10,14 +11,14 @@
 <body>
   <header id="topbar">
     <div class="brand">TW OFFSHORE WIND <span>MCC</span></div>
-    <div class="tile"><label>UTC</label><b id="clock-utc">--:--:--</b></div>
+    <div class="tile t-utc"><label>UTC</label><b id="clock-utc">--:--:--</b></div>
     <div class="tile"><label>台灣</label><b id="clock-tpe">--:--:--</b></div>
     <div class="tile status" id="upstream" data-state="critical">
       <label>AIS 上游</label><b><i class="lamp"></i><span id="upstream-text">未連線</span></b>
     </div>
     <div class="tile"><label>訊息/秒</label><b id="rate">0.0</b></div>
     <div class="tile"><label>船數（範圍內／全部）</label><b id="count">0 / 0</b></div>
-    <div class="tile"><label>最後收到資料</label><b id="last-data">—</b></div>
+    <div class="tile t-last"><label>最後收到資料</label><b id="last-data">—</b></div>
     <div class="tile area">
       <label>訂閱範圍</label>
       <div class="seg" id="area-switch"></div>
@@ -27,6 +28,7 @@
   </header>
 
   <aside id="left" class="panel">
+    <div class="scroll">
     <h2>風場 <small id="farm-count"></small></h2>
     <ul id="farm-list" class="list"></ul>
     <h2>圖層</h2>
@@ -42,6 +44,7 @@
         <li>風場範圍整理自公開的航船布告與開發文件，非官方圖資。</li>
       </ul>
     </section>
+    </div>
   </aside>
 
   <main id="map"></main>
@@ -69,6 +72,13 @@
     </div>
     <ol id="event-list"></ol>
   </footer>
+
+  <nav id="tabs" aria-label="切換面板">
+    <button type="button" data-tab="map" aria-pressed="true">地圖</button>
+    <button type="button" data-tab="left" aria-pressed="false">風場</button>
+    <button type="button" data-tab="right" aria-pressed="false">船舶</button>
+    <button type="button" data-tab="events" aria-pressed="false">事件<span id="tab-ev-badge" hidden></span></button>
+  </nav>
 
   <div id="tooltip" hidden></div>
   <script src="vendor/maplibre-gl/maplibre-gl.js"></script>

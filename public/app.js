@@ -5,6 +5,8 @@
 const $ = (s) => document.querySelector(s);
 const CSS = getComputedStyle(document.documentElement);
 const cssVar = (n) => CSS.getPropertyValue(n).trim();
+const MOBILE = matchMedia("(max-width: 760px)");
+const TOUCH = matchMedia("(hover: none)").matches;
 
 // ------------------------------------------------------------------ 船型分類
 // 地圖上的點是「所有配對都要分得開」的情境，依 dataviz 規則最多 3 色，其餘併入灰色「其他」。
@@ -197,8 +199,13 @@ function buildMap() {
   });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-right");
   map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
-  map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-right");
-  map.on("load", () => { map.addImage("arrow", arrowImage(), { sdf: true }); S.dirtyMap = true; });
+  // 手機版來源聲明收成「i」按鈕（點開才顯示），桌機照常全部顯示
+  map.addControl(new maplibregl.AttributionControl({ compact: MOBILE.matches }), "bottom-right");
+  map.on("load", () => {
+    map.addImage("arrow", arrowImage(), { sdf: true }); S.dirtyMap = true;
+    // 手機版預設收合來源聲明，點「i」才展開
+    if (MOBILE.matches) document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+  });
   map.on("moveend", () => { if ($("#vessel-sort").value === "distance") S.dirtyLists = true; });
 
   // 圖層開關
@@ -231,24 +238,71 @@ function buildMap() {
   // 提示框與點選
   const tip = $("#tooltip");
   const hoverLayers = ["vessels-moving", "vessels-still", "atons", "cables-export", "cables-array", "cables-corridor", "farms-fill"];
+  const tipHtml = (f) => {
+    const id = f.layer.id;
+    return id === "farms-fill" ? farmTip(f.properties) : id === "atons" ? atonTip(f.properties)
+      : id.startsWith("cables") ? cableTip(f.properties) : vesselTip(S.vessels.get(f.properties.mmsi));
+  };
   map.on("mousemove", (e) => {
+    if (TOUCH) return;
     const f = map.queryRenderedFeatures(e.point, { layers: hoverLayers.filter((l) => map.getLayer(l)) })[0];
     map.getCanvas().style.cursor = f ? "pointer" : "";
     if (!f) return (tip.hidden = true);
-    const id = f.layer.id;
-    tip.innerHTML = id === "farms-fill" ? farmTip(f.properties) : id === "atons" ? atonTip(f.properties)
-      : id.startsWith("cables") ? cableTip(f.properties) : vesselTip(S.vessels.get(f.properties.mmsi));
+    tip.innerHTML = tipHtml(f);
     tip.style.left = e.originalEvent.clientX + 14 + "px";
     tip.style.top = e.originalEvent.clientY + 14 + "px";
     tip.hidden = false;
   });
   map.on("mouseout", () => (tip.hidden = true));
   map.on("click", (e) => {
-    const f = map.queryRenderedFeatures(e.point, { layers: ["vessels-moving", "vessels-still", "farms-fill"] })[0];
+    // 觸控沒有滑鼠移過：點一下就顯示提示框，並放寬點選範圍（手指比滑鼠粗）
+    const r = TOUCH ? 14 : 0;
+    const box = [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]];
+    const layers = (TOUCH ? hoverLayers : ["vessels-moving", "vessels-still", "farms-fill"]).filter((l) => map.getLayer(l));
+    const f = map.queryRenderedFeatures(box, { layers })[0];
+    if (TOUCH) {
+      tip.hidden = !f;
+      if (f) {
+        tip.innerHTML = tipHtml(f);
+        const rect = map.getContainer().getBoundingClientRect();
+        const x = Math.min(rect.left + e.point.x + 10, window.innerWidth - tip.offsetWidth - 12);
+        tip.style.left = Math.max(12, x) + "px";
+        tip.style.top = rect.top + e.point.y + 14 + "px";
+      }
+    }
     if (!f) return;
     if (f.layer.id === "farms-fill") selectFarm(f.properties.id, false);
-    else selectVessel(f.properties.mmsi, false);
+    else if (f.layer.id.startsWith("vessels")) selectVessel(f.properties.mmsi, false);
   });
+  map.on("movestart", () => { if (TOUCH) tip.hidden = true; });
+
+  buildTabs();
+}
+
+// ------------------------------------------------------------------ 手機版分頁
+// 手機抽屜蓋住地圖下半部：飛過去時把抽屜高度當成邊距，讓目標落在露出的上半部
+// （不用 map.setPadding，大的常駐邊距在部分手機瀏覽器會讓上半部畫成黑的）
+function sheetPad(p) {
+  const t = document.body.dataset.tab;
+  const h = MOBILE.matches && t && t !== "map" ? document.querySelector(`#${t}`).offsetHeight : 0;
+  return { top: p, left: p, right: p, bottom: p + h };
+}
+function buildTabs() {
+  const setTab = (t) => {
+    document.body.dataset.tab = t;
+    document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === t)));
+    if (t === "events") { S.unseenEvents = 0; renderTabBadge(); }
+    $("#tooltip").hidden = true;
+  };
+  document.querySelectorAll("#tabs button").forEach((b) =>
+    b.addEventListener("click", () => setTab(document.body.dataset.tab === b.dataset.tab && b.dataset.tab !== "map" ? "map" : b.dataset.tab)));
+  setTab("map");
+}
+function renderTabBadge() {
+  const b = $("#tab-ev-badge");
+  if (!b) return;
+  b.hidden = !S.unseenEvents;
+  b.textContent = S.unseenEvents > 99 ? "99+" : S.unseenEvents;
 }
 
 function arrowImage() {
@@ -631,7 +685,7 @@ function selectFarm(id, fly) {
   map.setFilter("farms-selected", ["==", ["get", "id"], id]);
   document.querySelectorAll("#farm-list li").forEach((li) => li.classList.toggle("active", li.dataset.id === id));
   const f = S.farms.features.find((x) => x.properties.id === id);
-  if (fly && f) map.fitBounds(Geo.bboxOf(f.geometry.coordinates[0]), { padding: 60, maxZoom: 12 });
+  if (fly && f) map.fitBounds(Geo.bboxOf(f.geometry.coordinates[0]), { padding: sheetPad(MOBILE.matches ? 24 : 60), maxZoom: 12 });
 }
 
 function farmTip(p) {
@@ -686,7 +740,7 @@ $("#vessel-list").addEventListener("click", (e) => {
 function selectVessel(mmsi, fly) {
   S.selected = mmsi;
   const v = S.vessels.get(mmsi);
-  if (fly && v) map.easeTo({ center: [v.lon, v.lat], zoom: Math.max(map.getZoom(), 11) });
+  if (fly && v) map.easeTo({ center: [v.lon, v.lat], zoom: Math.max(map.getZoom(), 11), offset: [0, -sheetPad(0).bottom / 2] });
   S.dirtyMap = S.dirtyLists = true;
   flush();
 }
@@ -743,6 +797,10 @@ function buildEventFilters() {
 function addEvent(kind, { vessel, farm, text }) {
   S.events.push({ kind, at: Date.now(), mmsi: vessel?.mmsi, farm, text });
   if (S.events.length > 1000) S.events.shift();
+  if (MOBILE.matches && document.body.dataset.tab !== "events" && S.eventFilter[EVENT_KINDS[kind].group]) {
+    S.unseenEvents = (S.unseenEvents || 0) + 1;
+    renderTabBadge();
+  }
   renderEvents();
 }
 
