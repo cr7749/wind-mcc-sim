@@ -173,11 +173,21 @@ const Met = (() => {
       <span class="met-src">Open-Meteo 模式預報，非實測・${fmtTime(st.at)} 更新</span></div>`;
   }
 
+  // 網頁開著（前景）時每 refresh_minutes 分鐘更新；切到背景或關掉就停，回到前景馬上更新一次再重新計時。
+  // Open-Meteo 每個座標算 1 次呼叫：23 座風場 × 2 個 API＝每次 46 次，10 分鐘一次全天開著約 6,600 次（免費上限每天 1 萬）。
+  async function tick() {
+    clearTimeout(st.timer);
+    if (document.hidden) return;
+    await refresh();
+    st.timer = setTimeout(tick, cfg().refresh_minutes * 60000);
+  }
   function start() {
-    refresh();
-    const every = () => cfg().refresh_minutes * 60000;
-    st.timer = setInterval(() => { if (!document.hidden) refresh(); }, every());
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - st.at > every()) refresh(); });
+    tick();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) clearTimeout(st.timer);
+      else if (Date.now() - st.at > 60000) tick(); // 一分鐘內來回切換不重抓
+      else st.timer = setTimeout(tick, Math.max(0, cfg().refresh_minutes * 60000 - (Date.now() - st.at)));
+    });
   }
 
   return { start, tipHtml, setVisible };

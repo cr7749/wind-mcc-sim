@@ -21,7 +21,7 @@
     "upstream_stale_minutes": 8
   },
   "metocean": {
-    "refresh_minutes": 30,
+    "refresh_minutes": 10,
     "wave_height_m": 2.0,
     "wind_speed_ms": 15,
     "gust_ms": 20,
