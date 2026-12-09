@@ -352,6 +352,7 @@ def build():
          {"type": "Polygon", "coordinates": [ring(ordered(section("26-61", "(A) 離岸風場-台電(第二期)")))]},
          "boundary", "construction_area", "26-61", related=["24-68", "25-30", "26-104"],
          status_note="範圍依 115 年第 61(暫) 號更新；工期依 115 年第 104(暫) 號展延至 115-12-31。")
+    turbines += fa_turbines("tpc2_944_turbines.tsv", "944", "台電離岸風力第二期", "Taipower Offshore Wind Phase 2", "TPC2-")
 
     # 11. 渢妙一期（施工範圍）
     farm("fengmiao1", "渢妙一期", "Fengmiao 1", "施工中",
@@ -360,6 +361,7 @@ def build():
          note="布告標題只寫「臺灣西部海域－海上工程」；同一份布告佈放的浮標命名為 FEM1（渢妙第一期），"
               "115 年第 11 號布告的「渢妙第一期」虛擬浮標也落在此範圍邊上，據此對應。",
          status_note="工期依 115 年第 127(暫) 號展延至 116-03-31。")
+    turbines += fa_turbines("fengmiao1_922_foundations.tsv", "922", "渢妙一期", "Fengmiao 1", "FM1-")
 
     # 12. 大肚一號（規劃中）：公開的開發計畫文件附圖（TWD97 二度分帶＋經緯度度分秒，兩者互相吻合 ≤ 0.5 公尺）
     dadu = []
@@ -382,6 +384,7 @@ def build():
         "海洋示範": "運轉中", "台電離岸風力第一期": "運轉中", "大彰化東南": "運轉中",
         "大彰化西南": "運轉中", "大彰化西北": "運轉中", "中能": "運轉中",
         "允能": "運轉中", "海龍二號": "運轉中", "海能": "運轉中",
+        "台電離岸風力第二期": "施工中", "渢妙一期": "施工中",
     }
     for f in turbines:
         f["properties"]["status"] = status_by_farm[f["properties"]["farm"]]
@@ -558,6 +561,26 @@ def build_cables():
                                      "quality_note": "",
                                      **HAINENG_SRC}})
 
+    # 渢妙一期：漁業署轉發的輸出海纜鋪設作業（每 1 公里一點，終點是海上變電站）
+    from collections import OrderedDict
+    fm = OrderedDict()
+    for r in fa_table("fengmiao1_931_export_cables.tsv"):
+        fm.setdefault(r["cable"], []).append([r["lon"], r["lat"]])
+    for name, coords in fm.items():
+        feats.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords},
+                      "properties": {"id": f"fa931:{name}", "name": name, "farm_id": "fengmiao1", "farm": "渢妙一期",
+                                     "kind": "export", "precision": "operator_points",
+                                     "note": "業者的海底電纜路線座標（KP 每 1 公里一點，TWD97），從岸端到海上變電站。",
+                                     "quality_note": "", **fa_src("931")}})
+    # 台電二期：漁業署轉發的海纜鋪設作業，表 3 輸出海纜廊道（A1～A6 一側、A7～A12 另一側）
+    t2c = {r["node"]: r for r in fa_table("tpc2_944_export_corridor.tsv")}
+    feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [
+                      ring([t2c[f"A{i}"] for i in range(1, 13)])]},
+                  "properties": {"id": "fa944:輸出海纜廊道", "name": "輸出海纜廊道（A1～A12）", "farm_id": "tpc2",
+                                 "farm": "台電離岸風力第二期", "kind": "corridor", "precision": "boundary",
+                                 "note": "業者附件表 3 的 TWD97 坐標（同表的 WGS84 欄 A7 以後明顯錯置，未採用）。115 年第 61(暫) 號航船布告的 (B) 海纜廊道有 99% 落在這個廊道內，所以只畫這份。",
+                                 "quality_note": "", **fa_src("944")}})
+
     # 只有廊道（面）的風場
     add_corridor("24-145", "gc_se", "大彰化東南＋西南一階", ring(ordered(section("24-145", "B. 海纜廊道"))), "海纜廊道")
     yn = section("25-101", "B. 海纜廊道")
@@ -572,19 +595,58 @@ def build_cables():
                           f"（第 {n + 1} 點緊鄰第 1 點），連接一側再反向連回另一側成面。")
     add_corridor("22-199", "tpc1", "台電離岸風力第一期", ring(ordered(section("22-199", "(A) 海纜區域"))), "海纜區域",
                  kind="cable_area")
-    t2 = {int(p["label"]): p for p in section("26-61", "(B) 海纜廊道")}
-    add_corridor("26-61", "tpc2", "台電離岸風力第二期", ring([t2[i] for i in [1, 2, 3, 4, 5, 6, 13, 7, 8, 9, 10, 11, 12]]),
-                 "海纜廊道（施工中）",
-                 note="依點號 1～13 連接會自相交：第 13 點緊鄰第 6 點，是廊道西端的另一角，改以 1～6、13、7～12 的順序連接。")
+    # 台電二期的 115 年第 61(暫) 號布告 (B) 海纜廊道有 99% 落在上面漁業署附件的廊道內，只保留範圍較完整的那份。
     cf = {int(p["label"]): p for p in section("21-97", "(A) 海上工程")}
     add_corridor("21-97", "changfang_xidao", "彰芳西島", ring([cf[i] for i in range(6, 38)]), "海纜廊道（由施工範圍切出）",
                  note="110 年第 97(暫) 號施工範圍的第 6～37 點（往東延伸到彰化海岸的部分）；切線 6→37 是本專案所切。")
     return feats
 
 
+FA_PAGE = "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id={}"
+FA_FILE = "https://www.fa.gov.tw/redirect_file.php?theme=Ship_notice&id={}"
+# 農業部漁業署「航船布告」（轉發業者作業通報）：view id → (標題, 附件 id, 作業開始日)
+FA = {
+    "1046": ("海能離岸風力發電廠海纜維護作業案（115 年 8 月 20 日至 9 月 20 日）", "25348", "2026-08-20"),
+    "944": ("台電離岸風力發電第二期計畫風場財物採購帶安裝之海纜鋪設作業案", "23584", "2026-04-01"),
+    "922": ("「台中渢妙離岸風力發電計畫第一期」水下基礎及海上變電站安裝安全區域設置範圍及施工位置", "23036", "2026-02-01"),
+    "931": ("渢妙離岸風力發電公司輸出海纜鋪設作業案", "23308", "2026-03-03"),
+}
+
+
+def fa_src(vid):
+    title, att, date = FA[vid]
+    return {"source_notice": f"農業部漁業署航船布告〈{title}〉附件", "source_url": FA_FILE.format(att),
+            "source_page": FA_PAGE.format(vid), "notice_date": date}
+
+
+def fa_table(name):
+    """data/raw/fa/*.tsv（從漁業署附件只抽出座標表，TWD97 二度分帶）→ [dict]，另加 lon/lat"""
+    from pyproj import Transformer
+    tr = Transformer.from_crs(3826, 4326, always_xy=True)
+    rows = []
+    with open(os.path.join(ROOT, "data", "raw", "fa", name), encoding="utf-8") as f:
+        head = next(f).rstrip("\n").split("\t")
+        for line in f:
+            r = dict(zip(head, line.rstrip("\n").split("\t")))
+            lon, lat = tr.transform(float(r["twd97_e"]), float(r["twd97_n"]))
+            r["lon"], r["lat"] = r7(lon), r7(lat)
+            rows.append(r)
+    return rows
+
+
+def fa_turbines(name, vid, farm, farm_en, prefix):
+    feats = []
+    for r in fa_table(name):
+        if not re.match(r"^(\d+|\d\d[A-Z])$", r["wtg"]):
+            continue  # 海上變電站另外處理
+        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [r["lon"], r["lat"]]},
+                      "properties": {"id": f"{prefix}{r['wtg']}", "farm": farm, "farm_en": farm_en, "status": None,
+                                     "precision": "turbines", "dms": "", **fa_src(vid)}})
+    return feats
+
+
 HAINENG_FILE = os.path.join(ROOT, "data", "raw", "operator", "haineng_cable_inspection_2026-08.txt")
-HAINENG_SRC = {"source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
-               "source_url": "", "source_page": "", "notice_date": "2026-08"}
+HAINENG_SRC = fa_src("1046")
 
 
 def haineng_segments():
@@ -630,8 +692,10 @@ def haineng_turbines():
 
 NOT_FOUND = [
     ("大彰化東北", "航船布告中沒有找到（尚未施工）；範圍改用環說書。"),
-    ("大彰化東南、西南一階、允能、台電一期、台電二期、彰芳西島的實際海纜線位", "航船布告只公告海纜廊道或海纜區域（面），沒有逐條海纜座標；"
-     "cables.geojson 以廊道面呈現。海能沒有海纜相關布告，改用業者的海纜巡查作業前通報。"),
+    ("大彰化東南、西南一階、允能、台電一期、台電二期、彰芳西島的實際海纜線位", "航船布告與漁業署轉發的作業通報都只公告海纜廊道或範圍（面），"
+     "沒有逐條海纜座標；cables.geojson 以廊道面呈現。漁業署的大彰化東南、西南一階海纜維護通報（id 894、975、976）只有風場角點與廊道，"
+     "角點和環說書完全一致。"),
+    ("漁業署航船布告 114 年 7 月以前的通報", "網站只保留約一年半（列表 12 頁、id 852 起），較舊的頁面已無法開啟。"),
     ("彰芳、西島的環說書坐標", "環說書（1060631A、1060581A）第四章位置圖只有示意圖，沒有坐標表。"),
     ("大彰化競價", "航船布告中沒有找到可對應的名稱。"),
     ("台電〈離岸風力區塊開發共同廊道 GPS 點位座標〉", "www.taipower.com.tw 回應 403（拒絕自動下載），未取得。"),
@@ -647,6 +711,9 @@ def sources_md(farms, turbines, lanes, cables):
            "https://navy.mnd.gov.tw/AboutUs/Partner_List.aspx?ID=30197", "",
            "大彰化四個風場的範圍來自環境部環評書件查詢系統的各風場環境影響說明書第四章（TWD97 二度分帶坐標表，"
            "轉成 WGS84），點位與出處存於 `data/raw/eia/`。", "",
+           "海能、台電二期、渢妙一期的海纜與風機位置來自農業部漁業署「航船布告」轉發的業者作業通報附件"
+           "（https://www.fa.gov.tw/list.php?theme=Ship_notice），只抽出座標表存於 `data/raw/fa/`、`data/raw/operator/`"
+           "（附件裡的船員名冊等個資沒有收錄）。", "",
            "`precision`：`boundary`＝官方範圍點位、`turbines`＝由逐支風機座標推得、`approximate`＝推估（目前沒有）。",
            "`boundary_kind`：`farm_boundary`＝完工布告的風場範圍、`construction_area`＝施工範圍（可能含海纜廊道）、"
            "`turbine_hull`＝官方風機座標的外框、`planned_area`＝開發計畫的規劃範圍、"

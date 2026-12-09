@@ -125,7 +125,7 @@ function buildMap() {
           attribution: '水深 © <a href="https://www.gebco.net" target="_blank">GEBCO Compilation Group, GEBCO Grid</a>',
         },
         farms: { type: "geojson", data: S.farms, attribution: "風場：海軍大氣海洋局航船布告、環境部環評書件（大彰化）；容量：經濟部能源署" },
-        cables: { type: "geojson", data: S.cables, attribution: "海纜：海軍大氣海洋局航船布告" },
+        cables: { type: "geojson", data: S.cables, attribution: "海纜：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報" },
         turbines: { type: "geojson", data: S.turbines },
         lanes: { type: "geojson", data: S.lanes },
         aoi: { type: "geojson", data: aoiGeojson() },
