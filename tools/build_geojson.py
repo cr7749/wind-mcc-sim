@@ -273,6 +273,7 @@ def build():
               "而本布告是 109 年 9 月起的風機安裝範圍，時間與能源署公布的海能（2023 年完工、47 座）相符，據此對應為海能。"
               "範圍為施工範圍（與海洋示範的風機外框不重疊）。",
          status_note="能源署風力發電單一服務窗口：2023 年完工、47 座。")
+    turbines += haineng_turbines()
 
     # 3. 大彰化四個風場：範圍取自各自的環境影響說明書第四章（圖 4.2-1 的 TWD97 坐標表）。
     #    航船布告的完工範圍是把兩個風場合起來公告的（113 年第 145 號＝東南＋西南一階、
@@ -380,7 +381,7 @@ def build():
     status_by_farm = {
         "海洋示範": "運轉中", "台電離岸風力第一期": "運轉中", "大彰化東南": "運轉中",
         "大彰化西南": "運轉中", "大彰化西北": "運轉中", "中能": "運轉中",
-        "允能": "運轉中", "海龍二號": "運轉中",
+        "允能": "運轉中", "海龍二號": "運轉中", "海能": "運轉中",
     }
     for f in turbines:
         f["properties"]["status"] = status_by_farm[f["properties"]["farm"]]
@@ -546,6 +547,17 @@ def build_cables():
     add_lines("19-55", "formosa1", "海洋示範", lambda h: True, lambda n: "export",
               note="海洋示範沒有海上變電站，各組海纜串接風機後直接上岸；組內點號重新從 1 開始者為支線。")
 
+    # 海能：業者〈海纜維護／巡查作業前通報〉（115 年 8 月）的逐段端點
+    for name, a, b in haineng_segments():
+        k = "export" if name.startswith("TJB") else "array"
+        feats.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": [a, b]},
+                      "properties": {"id": f"haineng:{name}", "name": name, "farm_id": "haineng", "farm": "海能",
+                                     "kind": k, "precision": "operator_points",
+                                     "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）"
+                                             "因此只是起訖連線，不是實際路由。",
+                                     "quality_note": "",
+                                     **HAINENG_SRC}})
+
     # 只有廊道（面）的風場
     add_corridor("24-145", "gc_se", "大彰化東南＋西南一階", ring(ordered(section("24-145", "B. 海纜廊道"))), "海纜廊道")
     yn = section("25-101", "B. 海纜廊道")
@@ -570,10 +582,56 @@ def build_cables():
     return feats
 
 
+HAINENG_FILE = os.path.join(ROOT, "data", "raw", "operator", "haineng_cable_inspection_2026-08.txt")
+HAINENG_SRC = {"source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+               "source_url": "", "source_page": "", "notice_date": "2026-08"}
+
+
+def haineng_segments():
+    """每段海纜在 PDF 表格裡是「起點／編號／終點」三行，左右兩欄各一組。"""
+    C = re.compile(r"E(\d+)°\s*(\d+)'\s*([\d.]+)\"\s+N(\d+)°\s*(\d+)'\s*([\d.]+)\"")
+    L = re.compile(r"\b(TJB-[A-D]\d\d|[A-D]\d\d-[A-D]\d\d)\b")
+    cols = ([], [])
+    for ln in open(HAINENG_FILE, encoding="utf-8").read().splitlines():
+        for m in C.finditer(ln):
+            g = [float(x) for x in m.groups()]
+            cols[m.start() >= 50].append(("c", [round(g[0] + g[1] / 60 + g[2] / 3600, 7),
+                                                round(g[3] + g[4] / 60 + g[5] / 3600, 7)]))
+        for m in L.finditer(ln):
+            cols[m.start() >= 45].append(("l", m.group(1)))
+    segs = []
+    for t in cols:
+        for i, (k, v) in enumerate(t):
+            if k == "l":
+                assert t[i - 1][0] == "c" and t[i + 1][0] == "c", v
+                segs.append((v, t[i - 1][1], t[i + 1][1]))
+    assert len(segs) == 51, len(segs)
+    return segs
+
+
+def haineng_turbines():
+    """海能沒有公開的逐支風機座標：用海纜巡查通報裡每段海纜接到同一支風機的端點取平均。"""
+    ends = {}
+    for name, a, b in haineng_segments():
+        x, y = name.split("-")
+        for wtg, pt in ((x, a), (y, b)):
+            if wtg != "TJB":
+                ends.setdefault(wtg, []).append(pt)
+    feats = []
+    for wtg in sorted(ends):
+        pts = ends[wtg]
+        lon, lat = (round(sum(p[i] for p in pts) / len(pts), 7) for i in (0, 1))
+        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [lon, lat]},
+                      "properties": {"id": f"F2-{wtg}", "farm": "海能", "farm_en": "Formosa 2", "status": None,
+                                     "precision": "cable_endpoints", "dms": "", **HAINENG_SRC}})
+    assert len(feats) == 47, len(feats)
+    return feats
+
+
 NOT_FOUND = [
     ("大彰化東北", "航船布告中沒有找到（尚未施工）；範圍改用環說書。"),
     ("大彰化東南、西南一階、允能、台電一期、台電二期、彰芳西島的實際海纜線位", "航船布告只公告海纜廊道或海纜區域（面），沒有逐條海纜座標；"
-     "cables.geojson 以廊道面呈現。海能沒有找到海纜相關布告。"),
+     "cables.geojson 以廊道面呈現。海能沒有海纜相關布告，改用業者的海纜巡查作業前通報。"),
     ("彰芳、西島的環說書坐標", "環說書（1060631A、1060581A）第四章位置圖只有示意圖，沒有坐標表。"),
     ("大彰化競價", "航船布告中沒有找到可對應的名稱。"),
     ("台電〈離岸風力區塊開發共同廊道 GPS 點位座標〉", "www.taipower.com.tw 回應 403（拒絕自動下載），未取得。"),
@@ -607,7 +665,7 @@ def sources_md(farms, turbines, lanes, cables):
         groups.setdefault(p["farm"], OrderedDict()).setdefault(p["source_notice"], [0, p["source_url"]])[0] += 1
     for farm, notices in groups.items():
         total = sum(v[0] for v in notices.values())
-        refs = "、".join(f"[{k}]({v[1]})（{v[0]} 支）" for k, v in notices.items())
+        refs = "、".join((f"[{k}]({v[1]})" if v[1] else k) + f"（{v[0]} 支）" for k, v in notices.items())
         out.append(f"| {farm} | {total} | {refs} |")
     out += ["", "## lanes.geojson", "",
             f"彰化風場航行空間（分道通航制）與報告線，全部取自 [{lanes[0]['properties']['source_notice']}]"
@@ -628,7 +686,7 @@ def sources_md(farms, turbines, lanes, cables):
         if p["note"] and p["note"] not in g["notes"]:
             g["notes"].append(p["note"])
     for farm, g in by.items():
-        refs = "、".join(f"[{k}]({v})" for k, v in g["src"].items())
+        refs = "、".join(f"[{k}]({v})" if v else k for k, v in g["src"].items())
         out.append(f"| {farm} | {g['export'] or '—'} | {g['array'] or '—'} | {g['area'] or '—'} | {refs} | "
                    f"{' '.join(g['notes']) or '—'} |")
     q = [f for f in cables if f["properties"].get("quality_note")]

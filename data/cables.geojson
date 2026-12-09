@@ -21119,6 +21119,1536 @@
   {
    "type": "Feature",
    "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8318389,
+      24.6755833
+     ],
+     [
+      120.7807225,
+      24.7043633
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:TJB-A01",
+    "name": "TJB-A01",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "export",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7804728,
+      24.7042208
+     ],
+     [
+      120.772555,
+      24.7187356
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A01-A07",
+    "name": "A01-A07",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7727633,
+      24.7187725
+     ],
+     [
+      120.7840786,
+      24.7230475
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A07-A08",
+    "name": "A07-A08",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7843058,
+      24.7230856
+     ],
+     [
+      120.7860247,
+      24.7374378
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A08-A09",
+    "name": "A08-A09",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.785855,
+      24.7376692
+     ],
+     [
+      120.7947319,
+      24.7440828
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A09-A10",
+    "name": "A09-A10",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7945628,
+      24.7443169
+     ],
+     [
+      120.8024433,
+      24.7539811
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A10-A11",
+    "name": "A10-A11",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8024939,
+      24.7541836
+     ],
+     [
+      120.8120264,
+      24.7554014
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A11-A12",
+    "name": "A11-A12",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8122911,
+      24.7554047
+     ],
+     [
+      120.8276331,
+      24.7567122
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A12-A06",
+    "name": "A12-A06",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8278375,
+      24.7565194
+     ],
+     [
+      120.8159769,
+      24.7468339
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A06-A05",
+    "name": "A06-A05",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8161289,
+      24.7465983
+     ],
+     [
+      120.7990025,
+      24.7341003
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A05-A04",
+    "name": "A05-A04",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7990019,
+      24.7338664
+     ],
+     [
+      120.8060244,
+      24.7268547
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A04-A03",
+    "name": "A04-A03",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8058194,
+      24.7268125
+     ],
+     [
+      120.7935231,
+      24.7199483
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A03-A02",
+    "name": "A03-A02",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7933081,
+      24.7199108
+     ],
+     [
+      120.7805192,
+      24.7044128
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:A02-A01",
+    "name": "A02-A01",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8318158,
+      24.6755067
+     ],
+     [
+      120.7690131,
+      24.6938753
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:TJB-C01",
+    "name": "TJB-C01",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "export",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7689733,
+      24.6936808
+     ],
+     [
+      120.7568336,
+      24.6862072
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C01-C07",
+    "name": "C01-C07",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7565725,
+      24.6863569
+     ],
+     [
+      120.7424419,
+      24.6761411
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C07-C08",
+    "name": "C07-C08",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7423964,
+      24.6759506
+     ],
+     [
+      120.7371897,
+      24.6816006
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C08-C09",
+    "name": "C08-C09",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7372008,
+      24.6818381
+     ],
+     [
+      120.7473464,
+      24.6916428
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C09-C10",
+    "name": "C09-C10",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7471311,
+      24.6916822
+     ],
+     [
+      120.7394403,
+      24.6952047
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C10-C11",
+    "name": "C10-C11",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7392297,
+      24.6952536
+     ],
+     [
+      120.7420283,
+      24.7065533
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C11-C06",
+    "name": "C11-C06",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7420772,
+      24.7067553
+     ],
+     [
+      120.7491992,
+      24.7040919
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C06-C05",
+    "name": "C06-C05",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7492425,
+      24.7042822
+     ],
+     [
+      120.7511736,
+      24.7156931
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C05-C04",
+    "name": "C05-C04",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7513928,
+      24.7157378
+     ],
+     [
+      120.7623264,
+      24.7177206
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C04-C03",
+    "name": "C04-C03",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7625408,
+      24.7175131
+     ],
+     [
+      120.7593867,
+      24.7007858
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C03-C02",
+    "name": "C03-C02",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7593942,
+      24.7005575
+     ],
+     [
+      120.7687692,
+      24.6937225
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:C02-C01",
+    "name": "C02-C01",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8318286,
+      24.6755497
+     ],
+     [
+      120.7710258,
+      24.7094031
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:TJB-B01",
+    "name": "TJB-B01",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "export",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7707661,
+      24.7092528
+     ],
+     [
+      120.7590719,
+      24.7272436
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B01-B07",
+    "name": "B01-B07",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7590644,
+      24.7274808
+     ],
+     [
+      120.7604025,
+      24.7379736
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B07-B08",
+    "name": "B07-B08",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7606219,
+      24.7380181
+     ],
+     [
+      120.7711492,
+      24.7437072
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B08-B09",
+    "name": "B08-B09",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7711561,
+      24.7439428
+     ],
+     [
+      120.7812333,
+      24.7626389
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B09-B10",
+    "name": "B09-B10",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7810714,
+      24.76287
+     ],
+     [
+      120.7922861,
+      24.7740069
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B10-B11",
+    "name": "B10-B11",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7921219,
+      24.7742381
+     ],
+     [
+      120.8006889,
+      24.7828808
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B11-B12",
+    "name": "B11-B12",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8007372,
+      24.7830636
+     ],
+     [
+      120.8076939,
+      24.7777308
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B12-B06",
+    "name": "B12-B06",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8079531,
+      24.7777267
+     ],
+     [
+      120.814705,
+      24.7728619
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B06-B05",
+    "name": "B06-B05",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8147117,
+      24.7726333
+     ],
+     [
+      120.7980756,
+      24.76656
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B05-B04",
+    "name": "B05-B04",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7978161,
+      24.7665575
+     ],
+     [
+      120.7884733,
+      24.7532272
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B04-B03",
+    "name": "B04-B03",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7886533,
+      24.7529867
+     ],
+     [
+      120.7741731,
+      24.7284625
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B03-B02",
+    "name": "B03-B02",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7743439,
+      24.7282233
+     ],
+     [
+      120.7708067,
+      24.7094478
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:B02-B01",
+    "name": "B02-B01",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.8318033,
+      24.6754644
+     ],
+     [
+      120.716905,
+      24.6638425
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:TJB-D01",
+    "name": "TJB-D01",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "export",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7166875,
+      24.6637989
+     ],
+     [
+      120.7316636,
+      24.6553925
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D01-D02",
+    "name": "D01-D02",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7318708,
+      24.6551914
+     ],
+     [
+      120.7229531,
+      24.6473731
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D02-D03",
+    "name": "D02-D03",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.722695,
+      24.6473731
+     ],
+     [
+      120.7053558,
+      24.6451953
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D03-D04",
+    "name": "D03-D04",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.705135,
+      24.6451572
+     ],
+     [
+      120.7076333,
+      24.6378228
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D04-D05",
+    "name": "D04-D05",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7074083,
+      24.6377908
+     ],
+     [
+      120.6911264,
+      24.6255517
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D05-D06",
+    "name": "D05-D06",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.6910808,
+      24.6253647
+     ],
+     [
+      120.6856747,
+      24.6310581
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D06-D12",
+    "name": "D06-D12",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.6858783,
+      24.6310994
+     ],
+     [
+      120.6953275,
+      24.6353281
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D12-D11",
+    "name": "D12-D11",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.695545,
+      24.6353689
+     ],
+     [
+      120.6947522,
+      24.6436883
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D11-D10",
+    "name": "D11-D10",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.694765,
+      24.6439297
+     ],
+     [
+      120.6973697,
+      24.6545786
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D10-D09",
+    "name": "D10-D09",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.6975969,
+      24.6546169
+     ],
+     [
+      120.7068672,
+      24.6566992
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D09-D08",
+    "name": "D09-D08",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.7070919,
+      24.6567328
+     ],
+     [
+      120.7114922,
+      24.6714594
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D08-D07",
+    "name": "D08-D07",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.71153,
+      24.6716475
+     ],
+     [
+      120.7166914,
+      24.6640372
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng:D07-D01",
+    "name": "D07-D01",
+    "farm_id": "haineng",
+    "farm": "海能",
+    "kind": "array",
+    "precision": "operator_points",
+    "note": "文件只列每段海纜的起訖點，這裡用直線連接；輸出海纜（TJB＝陸上接續井）因此只是起訖連線，不是實際路由。",
+    "quality_note": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
     "type": "Polygon",
     "coordinates": [
      [

@@ -953,6 +953,1040 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     120.7805715,
+     24.7043323
+    ]
+   },
+   "properties": {
+    "id": "F2-A01",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7934156,
+     24.7199295
+    ]
+   },
+   "properties": {
+    "id": "F2-A02",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.8059219,
+     24.7268336
+    ]
+   },
+   "properties": {
+    "id": "F2-A03",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7990022,
+     24.7339834
+    ]
+   },
+   "properties": {
+    "id": "F2-A04",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.8160529,
+     24.7467161
+    ]
+   },
+   "properties": {
+    "id": "F2-A05",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.8277353,
+     24.7566158
+    ]
+   },
+   "properties": {
+    "id": "F2-A06",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7726591,
+     24.7187541
+    ]
+   },
+   "properties": {
+    "id": "F2-A07",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7841922,
+     24.7230665
+    ]
+   },
+   "properties": {
+    "id": "F2-A08",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7859399,
+     24.7375535
+    ]
+   },
+   "properties": {
+    "id": "F2-A09",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7946473,
+     24.7441999
+    ]
+   },
+   "properties": {
+    "id": "F2-A10",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.8024686,
+     24.7540824
+    ]
+   },
+   "properties": {
+    "id": "F2-A11",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.8121587,
+     24.755403
+    ]
+   },
+   "properties": {
+    "id": "F2-A12",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7708662,
+     24.7093679
+    ]
+   },
+   "properties": {
+    "id": "F2-B01",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7742585,
+     24.7283429
+    ]
+   },
+   "properties": {
+    "id": "F2-B02",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7885633,
+     24.753107
+    ]
+   },
+   "properties": {
+    "id": "F2-B03",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7979459,
+     24.7665588
+    ]
+   },
+   "properties": {
+    "id": "F2-B04",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.8147084,
+     24.7727476
+    ]
+   },
+   "properties": {
+    "id": "F2-B05",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.8078235,
+     24.7777288
+    ]
+   },
+   "properties": {
+    "id": "F2-B06",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7590681,
+     24.7273622
+    ]
+   },
+   "properties": {
+    "id": "F2-B07",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7605122,
+     24.7379959
+    ]
+   },
+   "properties": {
+    "id": "F2-B08",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7711527,
+     24.743825
+    ]
+   },
+   "properties": {
+    "id": "F2-B09",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7811523,
+     24.7627544
+    ]
+   },
+   "properties": {
+    "id": "F2-B10",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.792204,
+     24.7741225
+    ]
+   },
+   "properties": {
+    "id": "F2-B11",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.800713,
+     24.7829722
+    ]
+   },
+   "properties": {
+    "id": "F2-B12",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7689185,
+     24.6937595
+    ]
+   },
+   "properties": {
+    "id": "F2-C01",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7593904,
+     24.7006716
+    ]
+   },
+   "properties": {
+    "id": "F2-C02",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7624336,
+     24.7176168
+    ]
+   },
+   "properties": {
+    "id": "F2-C03",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7512832,
+     24.7157154
+    ]
+   },
+   "properties": {
+    "id": "F2-C04",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7492209,
+     24.7041871
+    ]
+   },
+   "properties": {
+    "id": "F2-C05",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7420527,
+     24.7066543
+    ]
+   },
+   "properties": {
+    "id": "F2-C06",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.756703,
+     24.686282
+    ]
+   },
+   "properties": {
+    "id": "F2-C07",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7424192,
+     24.6760459
+    ]
+   },
+   "properties": {
+    "id": "F2-C08",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7371952,
+     24.6817194
+    ]
+   },
+   "properties": {
+    "id": "F2-C09",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7472388,
+     24.6916625
+    ]
+   },
+   "properties": {
+    "id": "F2-C10",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.739335,
+     24.6952292
+    ]
+   },
+   "properties": {
+    "id": "F2-C11",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7167613,
+     24.6638929
+    ]
+   },
+   "properties": {
+    "id": "F2-D01",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7317672,
+     24.6552919
+    ]
+   },
+   "properties": {
+    "id": "F2-D02",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.722824,
+     24.6473731
+    ]
+   },
+   "properties": {
+    "id": "F2-D03",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7052454,
+     24.6451762
+    ]
+   },
+   "properties": {
+    "id": "F2-D04",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7075208,
+     24.6378068
+    ]
+   },
+   "properties": {
+    "id": "F2-D05",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.6911036,
+     24.6254582
+    ]
+   },
+   "properties": {
+    "id": "F2-D06",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7115111,
+     24.6715534
+    ]
+   },
+   "properties": {
+    "id": "F2-D07",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.7069795,
+     24.656716
+    ]
+   },
+   "properties": {
+    "id": "F2-D08",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.6974833,
+     24.6545978
+    ]
+   },
+   "properties": {
+    "id": "F2-D09",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.6947586,
+     24.643809
+    ]
+   },
+   "properties": {
+    "id": "F2-D10",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.6954363,
+     24.6353485
+    ]
+   },
+   "properties": {
+    "id": "F2-D11",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.6857765,
+     24.6310788
+    ]
+   },
+   "properties": {
+    "id": "F2-D12",
+    "farm": "海能",
+    "farm_en": "Formosa 2",
+    "status": "運轉中",
+    "precision": "cable_endpoints",
+    "dms": "",
+    "source_notice": "海能風力發電廠〈海纜維護／巡查作業前通報〉（115 年 8 月）",
+    "source_url": "",
+    "source_page": "",
+    "notice_date": "2026-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      120.0302778,
      24.1783056
     ]
