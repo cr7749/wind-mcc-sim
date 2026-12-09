@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOTICES = os.path.join(ROOT, "data", "raw", "notices")
@@ -159,8 +160,71 @@ def convex_hull(points):
 CAPACITY_URL = "https://ea01.moeaea.gov.tw/d0107/Dynamo"
 CAPACITY = {
     "formosa1": 128, "tpc1": 109.2, "haineng": 376,
-    "changfang_xidao": 595.2, "zhongneng": 294.5, "yunneng": 640,
+    "changfang": 547.2, "xidao": 48, "zhongneng": 294.5, "yunneng": 640,
 }
+CAPACITY_NOTE = {
+    "changfang": "能源署公布彰芳西島合計 62 座、595.2 MW（9.6 MW/座，彰芳 57＋西島 5）；此處依座數拆算。",
+    "xidao": "能源署公布彰芳西島合計 62 座、595.2 MW（9.6 MW/座，彰芳 57＋西島 5）；此處依座數拆算。",
+}
+
+# ---------------------------------------------------------------- 能源署許可場址
+# 經濟部能源署〈已取得有效之風力發電離岸系統設置同意證明文件或籌設許可之離岸風電場址座標〉，
+# 從國家海洋資料庫及共享平台（NODASS）下載的 xlsx（檔案修改日 2025-07-16，對應該資料集 20250714 版），
+# 轉存為 data/raw/moeaea/permitted_sites.tsv（TWD97 二度分帶）。
+SITES_SRC = {
+    "source_notice": "經濟部能源署〈已取得有效之風力發電離岸系統設置同意證明文件或籌設許可之離岸風電場址座標〉"
+                     "（國家海洋資料庫及共享平台，20250714 版）",
+    "source_url": "https://nodass.namr.gov.tw/data", "source_page": "https://nodass.namr.gov.tw/data",
+    "notice_date": "2025-07-14",
+}
+
+
+def permitted_sites():
+    from pyproj import Transformer
+    tr = Transformer.from_crs(3826, 4326, always_xy=True)
+    out = {}
+    with open(os.path.join(ROOT, "data", "raw", "moeaea", "permitted_sites.tsv"), encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            # 原檔部分字是 CJK 相容字（例：U+F9EA 離），用 NFKC 正規化
+            plan, _, pt, e, n = unicodedata.normalize("NFKC", line).rstrip("\n").split("\t")
+            lon, lat = tr.transform(float(e), float(n))
+            out.setdefault(plan, []).append((pt, r7(lon), r7(lat)))
+    return out
+
+
+def site_ring(pts, only=None):
+    c = [[lon, lat] for pt, lon, lat in pts if only is None or pt in only]
+    return c + [c[0]]
+
+
+# 本專案風場 id → 能源署場址（計畫名稱, 只取部分點）
+SITE_OF = {
+    "tpc1": ("台電離岸風力第一期計畫", None),
+    "formosa1": ("海洋示範風場計畫", None),
+    "gc_sw": ("大彰化西南離岸風力發電計畫", None),
+    "gc_se": ("大彰化東南離岸風力發電計畫", None),
+    "gc_nw": ("大彰化西北離岸風力發電計畫", None),
+    "hailong2": ("海龍二號離岸風力發電計畫(遴選)", None),
+    "hailong3": ("海龍三號離岸風力發電計畫", None),
+    "yunneng": ("允能雲林離岸風力發電廠興建計畫", None),
+    "haineng": ("海能離岸風力發電計畫", None),
+    "zhongneng": ("中能離岸風力發電開發計畫", None),
+    "changfang": ("彰化彰芳離岸風力發電開發計畫第一期", None),
+    "xidao": ("彰化西島離岸風力發電開發計畫", None),
+    "tpc2": ("台電離岸風力第二期計畫", None),
+    "fengmiao1": ("台中渢妙離岸風力發電計畫第一期", set("GHIJKL")),
+    "gc_ne": ("海廣離岸風力發電計畫", None),
+}
+# 能源署名單裡、本專案原本沒有的計畫：都還沒有完工或施工布告，列為規劃中
+NEW_SITES = [
+    ("haixia", "海峽", "Haixia", "海峽離岸風力發電計畫"),
+    ("haisheng3", "海盛苗栗三", "Haisheng Miaoli 3", "海盛苗栗離岸風力發電計畫三"),
+    ("haiding2", "海鼎二", "Haiding 2", "海鼎二風力發電計畫"),
+    ("huanyang", "環洋", "Huanyang", "環洋離岸風力發電計畫"),
+    ("fengmiao2", "渢妙二號", "Fengmiao 2", "台中渢妙二號離岸風力發電計畫"),
+    ("youde", "又德", "Youde", "彰化又德離岸風力發電廠"),
+]
 
 
 # ---------------------------------------------------------------- 風機
@@ -232,8 +296,22 @@ def eia_ring(d, order):
 def build():
     farms, turbines = [], []
 
+    sites = permitted_sites()
+
     def farm(fid, name, name_en, status, geom, precision, boundary_kind, key, note="",
              related=(), status_note="", source=None):
+        if fid in SITE_OF:
+            # 範圍改用能源署許可場址；原本的來源留作交叉比對
+            from shapely.geometry import shape
+            plan, only = SITE_OF[fid]
+            new = {"type": "Polygon", "coordinates": [site_ring(sites[plan], only)]}
+            a, b = shape(new), shape(geom)
+            old_src = (source or src(key))["source_notice"]
+            ov = a.intersection(b).area
+            note = (f"範圍取自能源署許可場址（{plan}）。原本採用的 {old_src}（{boundary_kind}）與它重疊："
+                    f"占場址 {ov / a.area:.0%}、占原範圍 {ov / b.area:.0%}。" + (" " + note if note else ""))
+            related = [key or old_src, *[r for r in related if r != key]]
+            geom, precision, boundary_kind, source, key = new, "boundary", "permitted_site", SITES_SRC, None
         farms.append({
             "type": "Feature",
             "geometry": geom,
@@ -241,9 +319,10 @@ def build():
                 "id": fid, "name": name, "name_en": name_en, "status": status,
                 "capacity_mw": CAPACITY.get(fid),
                 "capacity_source": CAPACITY_URL if fid in CAPACITY else None,
+                "capacity_note": CAPACITY_NOTE.get(fid, ""),
                 "precision": precision, "boundary_kind": boundary_kind,
                 **(source or src(key)),
-                "related_notices": [notice_name(k) for k in related],
+                "related_notices": [r if not re.match(r"^\d{2}-\d+$", r) else notice_name(r) for r in related],
                 "note": note, "status_note": status_note,
             },
         })
@@ -299,11 +378,13 @@ def build():
          "boundary", "eia_boundary", None, related=["25-5", "26-199"], source=eia_src(eia["gc_nw"]),
          note=gc_common, status_note="115 年第 199 號布告公告完工，並列出 42 座風機座標。")
     turbines += turbines_from("26-199", "B. 大彰化西北風機位置", "大彰化西北", "Greater Changhua 4")
-    farm("gc_ne", "大彰化東北", "Greater Changhua 3", "規劃中",
+    farm("gc_ne", "海廣（大彰化東北場址）", "Haiguang (Greater Changhua 3 site)", "規劃中",
          {"type": "Polygon", "coordinates": [eia_ring(eia["gc_ne"], ["13-1A", "13-2A", "13-3", "13-4"])]},
          "boundary", "eia_boundary", None, source=eia_src(eia["gc_ne"]),
-         note="依預定航道修正後的範圍（13-1A、13-2A）。" + gc_common,
-         status_note="環說書已通過審查（第一次差異分析報告 113 年 12 月定稿）；航船布告與能源署完工名單都沒有，視為規劃中。")
+         note="能源署名單的「海廣離岸風力發電計畫」場址有 98% 落在大彰化東北環說書的範圍內，視為同一塊場址（範圍較小）。"
+              "環說書範圍依預定航道修正（13-1A、13-2A）。" + gc_common,
+         status_note="已取得籌設許可（能源署名單：海廣發電股份有限公司籌備處）；大彰化東北環說書已通過審查"
+                     "（第一次差異分析報告 113 年 12 月定稿）；沒有施工布告，視為規劃中。")
 
     # 5. 中能
     farm("zhongneng", "中能", "Zhong Neng", "運轉中",
@@ -317,19 +398,21 @@ def build():
          "boundary", "farm_boundary", "25-101")
     turbines += turbines_from("25-101", "C. 風機位置", "允能", "Yunneng")
 
-    # 7. 彰芳西島：沒有完工布告，也找不到含坐標的環說書；用施工範圍去掉海纜廊道。
-    #    110 年第 97(暫) 號的施工範圍第 6 點＝彰芳 3 號浮標（北方基點）、第 38 點＝彰芳 4 號浮標，
-    #    第 7～36 點是往東延伸到彰化海岸的海纜廊道。風場只保留第 1～6、37～52 點（在 6→37 之間切開）。
+    # 7. 彰芳、西島：沒有完工布告；範圍用能源署許可場址（彰芳一、二期同一個場址，西島另一塊）。
+    #    原本用 110 年第 97(暫) 號施工範圍去掉海纜廊道（第 7～36 點）的部分，留作比對。
     cf = {int(p["label"]): p for p in section("21-97", "(A) 海上工程")}
-    cf_farm = [cf[i] for i in list(range(1, 7)) + list(range(37, 53))]
-    farm("changfang_xidao", "彰芳西島", "Changfang & Xidao", "運轉中",
-         {"type": "Polygon", "coordinates": [ring(cf_farm)]},
-         "boundary", "construction_area_trimmed", "21-97", related=["24-4"],
-         note="施工範圍去掉海纜廊道（第 7～36 點）後的風場部分；切線 6→37 是本專案所切，點位都是布告原有的點。"
-              "第 6、38 點與布告的彰芳 3、4 號浮標同一位置。彰芳、西島的環說書（1060631A、1060581A）位置圖只有示意圖，沒有坐標表。"
-              "同一份布告的浮標命名為「彰芳」「西島」，據此對應風場名稱。",
-         status_note="航船布告只到 113 年第 4(暫) 號（施工展延至 113-06-30），沒有完工布告；"
-                     "能源署風力發電單一服務窗口：2024 年完工、62 座（彰芳 57＋西島 5）。")
+    cf_old = {"type": "Polygon", "coordinates": [ring([cf[i] for i in list(range(1, 7)) + list(range(37, 53))])]}
+    cf_status = ("航船布告只到 113 年第 4(暫) 號（施工展延至 113-06-30），沒有完工布告；"
+                 "能源署風力發電單一服務窗口：2024 年完工、62 座（彰芳 57＋西島 5）。")
+    farm("changfang", "彰芳", "Changfang", "運轉中", cf_old, "boundary", "construction_area_trimmed", "21-97",
+         related=["24-4"],
+         note="能源署名單的彰芳第一期、第二期是同一組場址座標。航船布告的施工範圍是彰芳＋西島＋海纜廊道合在一起，"
+              "比對時用的是本專案先前切掉廊道後的部分。",
+         status_note=cf_status)
+    farm("xidao", "西島", "Xidao", "運轉中", cf_old, "boundary", "construction_area_trimmed", "21-97",
+         related=["24-4"],
+         note="航船布告的施工範圍是彰芳＋西島＋海纜廊道合在一起，比對時用的是本專案先前切掉廊道後的部分（含彰芳）。",
+         status_note=cf_status)
 
     # 8. 海龍二號
     farm("hailong2", "海龍二號", "Hai Long 2", "運轉中",
@@ -362,6 +445,18 @@ def build():
               "115 年第 11 號布告的「渢妙第一期」虛擬浮標也落在此範圍邊上，據此對應。",
          status_note="工期依 115 年第 127(暫) 號展延至 116-03-31。")
     turbines += fa_turbines("fengmiao1_922_foundations.tsv", "922", "渢妙一期", "Fengmiao 1", "FM1-")
+
+    farm("fengmiao1_north", "渢妙一期（北側場址）", "Fengmiao 1 (north site)", "規劃中",
+         {"type": "Polygon", "coordinates": [site_ring(sites["台中渢妙離岸風力發電計畫第一期"], set("ABCDEF"))]},
+         "boundary", "permitted_site", None, source=SITES_SRC,
+         note="能源署名單的渢妙第一期場址有兩塊：南側 G～L 就是目前施工中的範圍，北側 A～F 沒有任何施工布告或作業通報。")
+
+    # 能源署名單裡本專案原本沒有的計畫
+    for fid, name, name_en, plan in NEW_SITES:
+        farm(fid, name, name_en, "規劃中", {"type": "Polygon", "coordinates": [site_ring(sites[plan])]},
+             "boundary", "permitted_site", None, source=SITES_SRC,
+             note=f"能源署許可場址（{plan}）。",
+             status_note="已取得設置同意證明文件或籌設許可；沒有找到施工或完工的航船布告，實際進度未查證。")
 
     # 12. 大肚一號（規劃中）：公開的開發計畫文件附圖（TWD97 二度分帶＋經緯度度分秒，兩者互相吻合 ≤ 0.5 公尺）
     dadu = []
@@ -597,7 +692,7 @@ def build_cables():
                  kind="cable_area")
     # 台電二期的 115 年第 61(暫) 號布告 (B) 海纜廊道有 99% 落在上面漁業署附件的廊道內，只保留範圍較完整的那份。
     cf = {int(p["label"]): p for p in section("21-97", "(A) 海上工程")}
-    add_corridor("21-97", "changfang_xidao", "彰芳西島", ring([cf[i] for i in range(6, 38)]), "海纜廊道（由施工範圍切出）",
+    add_corridor("21-97", "changfang", "彰芳", ring([cf[i] for i in range(6, 38)]), "海纜廊道（由施工範圍切出）",
                  note="110 年第 97(暫) 號施工範圍的第 6～37 點（往東延伸到彰化海岸的部分）；切線 6→37 是本專案所切。")
     return feats
 
@@ -707,15 +802,19 @@ NOT_FOUND = [
 def sources_md(farms, turbines, lanes, cables):
     from collections import Counter, OrderedDict
     out = ["# 資料來源（由 tools/build_geojson.py 產生，請勿手動修改）", "",
-           "座標主要來自海軍大氣海洋局「航船布告」（WGS84，公開資訊），網頁："
+           "風場範圍以經濟部能源署〈已取得有效之風力發電離岸系統設置同意證明文件或籌設許可之離岸風電場址座標〉為準"
+           "（國家海洋資料庫及共享平台 https://nodass.namr.gov.tw/data 下載，20250714 版，TWD97 轉 WGS84，"
+           "原始點位在 `data/raw/moeaea/permitted_sites.tsv`）；每座風場的 note 記錄了它和原本來源（航船布告、環說書）的重疊比例。"
+           "名單上沒有的大肚一號仍用開發計畫附圖。", "",
+           "風機、海纜、航道主要來自海軍大氣海洋局「航船布告」（WGS84，公開資訊），網頁："
            "https://navy.mnd.gov.tw/AboutUs/Partner_List.aspx?ID=30197", "",
-           "大彰化四個風場的範圍來自環境部環評書件查詢系統的各風場環境影響說明書第四章（TWD97 二度分帶坐標表，"
+           "大彰化四個風場原本的範圍來自環境部環評書件查詢系統的各風場環境影響說明書第四章（TWD97 二度分帶坐標表，"
            "轉成 WGS84），點位與出處存於 `data/raw/eia/`。", "",
            "海能、台電二期、渢妙一期的海纜與風機位置來自農業部漁業署「航船布告」轉發的業者作業通報附件"
            "（https://www.fa.gov.tw/list.php?theme=Ship_notice），只抽出座標表存於 `data/raw/fa/`、`data/raw/operator/`"
            "（附件裡的船員名冊等個資沒有收錄）。", "",
            "`precision`：`boundary`＝官方範圍點位、`turbines`＝由逐支風機座標推得、`approximate`＝推估（目前沒有）。",
-           "`boundary_kind`：`farm_boundary`＝完工布告的風場範圍、`construction_area`＝施工範圍（可能含海纜廊道）、"
+           "`boundary_kind`：`permitted_site`＝能源署許可場址、`farm_boundary`＝完工布告的風場範圍、`construction_area`＝施工範圍（可能含海纜廊道）、"
            "`turbine_hull`＝官方風機座標的外框、`planned_area`＝開發計畫的規劃範圍、"
            "`eia_boundary`＝環說書的風場範圍、`construction_area_trimmed`＝施工範圍去掉海纜廊道。", "",
            "## windfarms.geojson", "",

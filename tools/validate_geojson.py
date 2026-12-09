@@ -138,7 +138,7 @@ def plot(farms, turbines, lanes, cables):
     for f in farms:
         p = f["properties"]
         xs, ys = zip(*f["geometry"]["coordinates"][0])
-        ls = {"farm_boundary": "-", "eia_boundary": "-", "construction_area": "--",
+        ls = {"permitted_site": "-", "farm_boundary": "-", "eia_boundary": "-", "construction_area": "--",
               "construction_area_trimmed": "--", "planned_area": "-."}.get(p["boundary_kind"], ":")
         ax.fill(xs, ys, color=colors[p["status"]], alpha=0.25)
         ax.plot(xs, ys, ls, color=colors[p["status"]], lw=1.4)

@@ -23566,8 +23566,8 @@
    "properties": {
     "id": "21-97:海纜廊道（由施工範圍切出）",
     "name": "海纜廊道（由施工範圍切出）",
-    "farm_id": "changfang_xidao",
-    "farm": "彰芳西島",
+    "farm_id": "changfang",
+    "farm": "彰芳",
     "kind": "corridor",
     "precision": "boundary",
     "note": "110 年第 97(暫) 號施工範圍的第 6～37 點（往東延伸到彰化海岸的部分）；切線 6→37 是本專案所切。",
