@@ -1,0 +1,665 @@
+// 台灣離岸風場 MCC（DEMO）
+// 瀏覽器直接連 Open Waters 匿名串流；風場 GeoJSON 由本機伺服器提供。
+"use strict";
+
+const $ = (s) => document.querySelector(s);
+const CSS = getComputedStyle(document.documentElement);
+const cssVar = (n) => CSS.getPropertyValue(n).trim();
+
+// ------------------------------------------------------------------ 船型分類
+// 地圖上的點是「所有配對都要分得開」的情境，依 dataviz 規則最多 3 色，其餘併入灰色「其他」。
+const SHIP_CATS = {
+  merchant: { label: "商船（貨／油輪）", color: cssVar("--ship-merchant") },
+  fishing: { label: "漁船", color: cssVar("--ship-fishing") },
+  work: { label: "工作船／拖船", color: cssVar("--ship-work") },
+  other: { label: "其他／未知", color: cssVar("--ship-other") },
+};
+function shipCat(t) {
+  if (t == null) return "other";
+  if (t >= 70 && t <= 89) return "merchant";
+  if (t === 30) return "fishing";
+  if ([31, 32, 33, 34, 50, 51, 52, 53, 54, 55, 58].includes(t)) return "work";
+  return "other";
+}
+function shipTypeName(t) {
+  if (t == null) return "未知";
+  const exact = {
+    30: "漁船", 31: "拖帶", 32: "拖帶（大型）", 33: "疏濬／水下作業", 34: "潛水作業", 35: "軍事",
+    36: "帆船", 37: "遊艇", 50: "引水船", 51: "搜救船", 52: "拖船", 53: "港勤船", 54: "防污染船",
+    55: "執法船", 58: "醫療船", 59: "特種船",
+  };
+  if (exact[t]) return `${exact[t]}（${t}）`;
+  const ranges = [[20, 29, "地效翼船"], [40, 49, "高速船"], [60, 69, "客船"], [70, 79, "貨船"], [80, 89, "油輪"], [90, 99, "其他"]];
+  for (const [a, b, n] of ranges) if (t >= a && t <= b) return `${n}（${t}）`;
+  return `代碼 ${t}`;
+}
+const NAV_STATUS = ["航行中（使用引擎）", "錨泊", "失去控制", "操縱受限", "吃水受限", "繫泊", "擱淺",
+  "從事捕魚", "航行中（帆）", "保留", "保留", "拖帶中（後）", "推頂／併帶", "保留", "AIS-SART", "未定義"];
+
+// ------------------------------------------------------------------ 事件
+const EVENT_KINDS = {
+  enter: { label: "進入風場", sev: "info", group: "farm" },
+  exit: { label: "離開風場", sev: "info", group: "farm" },
+  loiter: { label: "風場內低速", sev: "warning", group: "loiter" },
+  lost: { label: "訊號中斷", sev: "serious", group: "signal" },
+  regained: { label: "訊號恢復", sev: "good", group: "signal" },
+  up: { label: "上游連線", sev: "good", group: "upstream" },
+  stale: { label: "上游無資料", sev: "warning", group: "upstream" },
+  down: { label: "上游中斷", sev: "critical", group: "upstream" },
+  error: { label: "上游錯誤", sev: "critical", group: "upstream" },
+};
+const EVENT_GROUPS = { farm: "進出風場", loiter: "停留／低速", signal: "訊號中斷", upstream: "上游資料源" };
+
+// ------------------------------------------------------------------ 狀態
+const S = {
+  cfg: null,
+  farms: null, turbines: null, lanes: null,
+  areas: [],            // 風場的預先計算幾何
+  vessels: new Map(),   // mmsi -> vessel
+  atons: new Map(),     // 航標（虛擬浮標等）
+  area: null,           // 目前訂閱範圍 key
+  subscribedAt: 0,
+  lastDataAt: 0,
+  recvTimes: [],
+  selected: null,
+  selectedFarm: null,
+  events: [],
+  eventFilter: { farm: true, loiter: true, signal: true, upstream: true },
+  attributions: new Set(),
+  limits: null,
+  dirtyMap: true, dirtyLists: true,
+  upstream: "closed",   // closed | connecting | open
+  staleFired: false,
+};
+
+// ------------------------------------------------------------------ 啟動
+(async function main() {
+  const [cfg, farms, turbines, lanes] = await Promise.all(
+    ["config.json", "data/windfarms.geojson", "data/turbines.geojson", "data/lanes.geojson"].map((u) => fetch(u).then((r) => r.json())));
+  Object.assign(S, { cfg, farms, turbines, lanes });
+  S.area = cfg.ais.default_area;
+  S.areas = farms.features.map((f) => Geo.prepareArea(f, cfg.events.farm_buffer_m));
+  buildMap();
+  buildAreaSwitch();
+  buildFarmList();
+  buildEventFilters();
+  buildVesselTools();
+  setInterval(tickClock, 1000);
+  setInterval(tickChecks, 15000);
+  setInterval(flush, 1000);
+  tickClock();
+  Ais.connect();
+})();
+
+// ------------------------------------------------------------------ 地圖
+let map;
+function buildMap() {
+  const ev = S.cfg.events;
+  map = new maplibregl.Map({
+    container: "map",
+    center: S.cfg.map.center,
+    zoom: S.cfg.map.zoom,
+    attributionControl: false,
+    style: {
+      version: 8,
+      sources: {
+        // CARTO 的免費底圖已改為需要 API key（只回「API KEY REQUIRED」圖），改用不需 key 的 Esri 深灰底圖
+        basemap: {
+          type: "raster", tileSize: 256, maxzoom: 16,
+          tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"],
+          attribution: '底圖 © <a href="https://www.esri.com" target="_blank">Esri</a>, HERE, Garmin, © OpenStreetMap contributors',
+        },
+        seamark: {
+          type: "raster", tileSize: 256, minzoom: 6, maxzoom: 18,
+          tiles: ["https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png"],
+          attribution: '海事標誌 © <a href="https://www.openseamap.org" target="_blank">OpenSeaMap</a> contributors',
+        },
+        gebco: {
+          type: "raster", tileSize: 256,
+          tiles: ["https://wms.gebco.net/mapserv?service=WMS&version=1.3.0&request=GetMap&layers=GEBCO_LATEST&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png"],
+          attribution: '水深 © <a href="https://www.gebco.net" target="_blank">GEBCO Compilation Group, GEBCO Grid</a>',
+        },
+        farms: { type: "geojson", data: S.farms, attribution: "風場：海軍大氣海洋局航船布告；容量：經濟部能源署" },
+        turbines: { type: "geojson", data: S.turbines },
+        lanes: { type: "geojson", data: S.lanes },
+        aoi: { type: "geojson", data: aoiGeojson() },
+        tracks: { type: "geojson", data: fc([]) },
+        vessels: { type: "geojson", data: fc([]), attribution: 'AIS：<a href="https://openwaters.io/ais/" target="_blank">Open Waters AIS</a>（各筆來源見 source；僅供個人學習，禁止散布）' },
+        atons: { type: "geojson", data: fc([]) },
+      },
+      layers: [
+        { id: "bg", type: "background", paint: { "background-color": "#0b0b0b" } },
+        { id: "basemap", type: "raster", source: "basemap" },
+        { id: "gebco", type: "raster", source: "gebco", paint: { "raster-opacity": 0.45 }, layout: { visibility: "none" } },
+        { id: "seamark", type: "raster", source: "seamark" },
+        { id: "lanes-fill", type: "fill", source: "lanes", filter: ["==", ["geometry-type"], "Polygon"],
+          paint: { "fill-color": ["match", ["get", "kind"], "lane", "#ffffff", "transparent"], "fill-opacity": 0.04 } },
+        { id: "lanes-line", type: "line", source: "lanes", filter: ["==", ["geometry-type"], "Polygon"],
+          paint: { "line-color": "#8a8a8a", "line-width": 1, "line-dasharray": [4, 3] } },
+        { id: "lanes-report", type: "line", source: "lanes", filter: ["==", ["get", "kind"], "reporting_line"],
+          paint: { "line-color": "#c2c2c2", "line-width": 1, "line-opacity": 0.5, "line-dasharray": [1, 3] } },
+        { id: "farms-fill", type: "fill", source: "farms",
+          paint: {
+            "fill-color": ["match", ["get", "status"], "規劃中", "#9c9c9c", cssVar("--farm")],
+            "fill-opacity": ["match", ["get", "status"], "運轉中", 0.2, "施工中", 0.1, 0.07],
+          } },
+        { id: "farms-line-op", type: "line", source: "farms", filter: ["==", ["get", "status"], "運轉中"],
+          paint: { "line-color": cssVar("--farm"), "line-width": 1.5 } },
+        { id: "farms-line-uc", type: "line", source: "farms", filter: ["==", ["get", "status"], "施工中"],
+          paint: { "line-color": cssVar("--farm"), "line-width": 1.5, "line-dasharray": [3, 2] } },
+        { id: "farms-line-pl", type: "line", source: "farms", filter: ["==", ["get", "status"], "規劃中"],
+          paint: { "line-color": "#9c9c9c", "line-width": 1.5, "line-dasharray": [1, 2] } },
+        { id: "farms-selected", type: "line", source: "farms", filter: ["==", ["get", "id"], ""],
+          paint: { "line-color": "#efefef", "line-width": 2.5 } },
+        { id: "turbines", type: "circle", source: "turbines",
+          paint: { "circle-color": "#c2c2c2", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 3.5], "circle-opacity": 0.8 } },
+        { id: "aoi", type: "line", source: "aoi", paint: { "line-color": "#9c9c9c", "line-width": 1, "line-dasharray": [6, 4] } },
+        { id: "tracks", type: "line", source: "tracks",
+          paint: { "line-color": ["get", "color"], "line-width": 1.5, "line-opacity": 0.45 } },
+        { id: "atons", type: "circle", source: "atons",
+          paint: { "circle-radius": 4, "circle-color": "transparent", "circle-stroke-color": "#fbb315", "circle-stroke-width": 1.5 } },
+        { id: "vessels-still", type: "circle", source: "vessels", filter: ["!", ["get", "moving"]],
+          paint: {
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 3, 13, 5],
+            "circle-color": ["get", "color"], "circle-opacity": ["case", ["get", "stale"], 0.35, 0.95],
+            "circle-stroke-color": "#191919", "circle-stroke-width": 1,
+          } },
+        { id: "vessels-moving", type: "symbol", source: "vessels", filter: ["get", "moving"],
+          layout: {
+            "icon-image": "arrow", "icon-size": ["interpolate", ["linear"], ["zoom"], 8, 0.45, 13, 0.8],
+            "icon-rotate": ["get", "cog"], "icon-rotation-alignment": "map",
+            "icon-allow-overlap": true, "icon-ignore-placement": true,
+          },
+          paint: { "icon-color": ["get", "color"], "icon-opacity": ["case", ["get", "stale"], 0.35, 1], "icon-halo-color": "#191919", "icon-halo-width": 1 } },
+        { id: "vessel-selected", type: "circle", source: "vessels", filter: ["==", ["get", "mmsi"], -1],
+          paint: { "circle-radius": 12, "circle-color": "transparent", "circle-stroke-color": "#efefef", "circle-stroke-width": 2 } },
+      ],
+    },
+  });
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-right");
+  map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
+  map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-right");
+  map.on("load", () => { map.addImage("arrow", arrowImage(), { sdf: true }); S.dirtyMap = true; });
+  map.on("moveend", () => { if ($("#vessel-sort").value === "distance") S.dirtyLists = true; });
+
+  // 圖層開關
+  const groups = [
+    ["底圖", ["basemap"], true], ["海事標誌", ["seamark"], true], ["水深", ["gebco"], false],
+    ["風場", ["farms-fill", "farms-line-op", "farms-line-uc", "farms-line-pl", "farms-selected"], true],
+    ["風機", ["turbines"], true], ["航道", ["lanes-fill", "lanes-line", "lanes-report"], true],
+    ["AIS", ["vessels-still", "vessels-moving", "vessel-selected", "atons"], true], ["航跡", ["tracks"], true],
+    ["訂閱範圍", ["aoi"], true],
+  ];
+  const box = $("#layer-toggles");
+  for (const [label, ids, on] of groups) {
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox" ${on ? "checked" : ""}> ${label}`;
+    l.querySelector("input").addEventListener("change", (e) => {
+      for (const id of ids) map.setLayoutProperty(id, "visibility", e.target.checked ? "visible" : "none");
+    });
+    box.append(l);
+  }
+  $("#legend").innerHTML =
+    Object.values(SHIP_CATS).map((c) => `<div><i class="sw arrow" style="background:${c.color}"></i>${c.label}</div>`).join("") +
+    `<div><i class="sw dot" style="background:#9c9c9c"></i>圓點＝靜止或無航向；箭頭＝依 COG 旋轉</div>
+     <div><i class="sw" style="background:${cssVar("--farm")};opacity:.5"></i>風場（實線運轉中／虛線施工中／點線規劃中）</div>
+     <div><i class="sw dot" style="background:#c2c2c2"></i>風機</div>
+     <div><i class="sw dot" style="border:1.5px solid #fbb315"></i>AIS 航標（虛擬浮標等）</div>
+     <div id="ais-attrib"></div>`;
+
+  // 提示框與點選
+  const tip = $("#tooltip");
+  const hoverLayers = ["vessels-moving", "vessels-still", "farms-fill", "atons"];
+  map.on("mousemove", (e) => {
+    const f = map.queryRenderedFeatures(e.point, { layers: hoverLayers.filter((l) => map.getLayer(l)) })[0];
+    map.getCanvas().style.cursor = f ? "pointer" : "";
+    if (!f) return (tip.hidden = true);
+    tip.innerHTML = f.layer.id === "farms-fill" ? farmTip(f.properties) : f.layer.id === "atons" ? atonTip(f.properties) : vesselTip(S.vessels.get(f.properties.mmsi));
+    tip.style.left = e.originalEvent.clientX + 14 + "px";
+    tip.style.top = e.originalEvent.clientY + 14 + "px";
+    tip.hidden = false;
+  });
+  map.on("mouseout", () => (tip.hidden = true));
+  map.on("click", (e) => {
+    const f = map.queryRenderedFeatures(e.point, { layers: ["vessels-moving", "vessels-still", "farms-fill"] })[0];
+    if (!f) return;
+    if (f.layer.id === "farms-fill") selectFarm(f.properties.id, false);
+    else selectVessel(f.properties.mmsi, false);
+  });
+}
+
+function arrowImage() {
+  const n = 40, c = document.createElement("canvas");
+  c.width = c.height = n;
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff";
+  g.beginPath();
+  g.moveTo(n / 2, 3); g.lineTo(n - 8, n - 5); g.lineTo(n / 2, n - 13); g.lineTo(8, n - 5);
+  g.closePath(); g.fill();
+  return g.getImageData(0, 0, n, n);
+}
+
+const fc = (features) => ({ type: "FeatureCollection", features });
+function aoiGeojson() {
+  const [s, w, n, e] = S.cfg.ais.areas[S.area].bbox;
+  return fc([{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[w, s], [e, s], [e, n], [w, n], [w, s]] } }]);
+}
+
+// ------------------------------------------------------------------ Open Waters 連線
+const Ais = (() => {
+  let ws = null, attempt = 0, timer = null;
+  const connects = [];
+
+  function connect() {
+    clearTimeout(timer);
+    // 遵守每分鐘連線次數上限
+    const now = Date.now();
+    while (connects.length && now - connects[0] > 60000) connects.shift();
+    if (connects.length >= S.cfg.ais.max_connects_per_minute) {
+      timer = setTimeout(connect, 60000 - (now - connects[0]) + 500);
+      return;
+    }
+    connects.push(now);
+    setUpstream("connecting");
+    ws = new WebSocket(S.cfg.ais.url);
+    ws.onopen = () => {
+      attempt = 0;
+      setUpstream("open");
+      addEvent("up", { text: "已連上 Open Waters" });
+      subscribe();
+    };
+    ws.onmessage = (m) => {
+      let d;
+      try { d = JSON.parse(m.data); } catch { return; }
+      if (d.type === "event") return onAis(d);
+      if (d.type === "welcome") { S.limits = d.limits; renderLimits(); return; }
+      if (d.type === "error" || d.error) addEvent("error", { text: String(d.message || d.error || JSON.stringify(d)) });
+    };
+    ws.onclose = (e) => {
+      const wasOpen = S.upstream === "open";
+      setUpstream("closed");
+      if (wasOpen) addEvent("down", { text: `連線中斷（代碼 ${e.code}${e.reason ? "，" + e.reason : ""}），稍後重連` });
+      const base = S.cfg.ais.reconnect_min_seconds * 2 ** attempt++;
+      const delay = Math.min(S.cfg.ais.reconnect_max_seconds, base) * (0.8 + Math.random() * 0.4);
+      timer = setTimeout(connect, delay * 1000);
+    };
+    ws.onerror = () => {}; // onclose 會接手
+  }
+
+  function subscribe() {
+    if (!ws || ws.readyState !== WebSocket.OPEN) return;
+    const [s, w, n, e] = S.cfg.ais.areas[S.area].bbox;
+    S.subscribedAt = Date.now();
+    S.staleFired = false;
+    ws.send(JSON.stringify({ type: "subscribe", bbox: [[s, w, n, e]], snapshot: true }));
+  }
+
+  return { connect, subscribe };
+})();
+
+function setUpstream(state) {
+  S.upstream = state;
+  renderUpstream();
+}
+
+// ------------------------------------------------------------------ AIS 訊息處理
+const POSITION_TYPES = new Set(["PositionReport", "StandardClassBPositionReport", "ExtendedClassBPositionReport", "LongRangeAisBroadcastMessage"]);
+
+function onAis(d) {
+  const now = Date.now();
+  S.lastDataAt = now;
+  S.recvTimes.push(now);
+  if (d.attribution) S.attributions.add(d.attribution);
+  const msg = d.message || {};
+  const t = Date.parse(d.time) || now;
+  // 訂閱時重播的快照不觸發事件（只建立初始狀態）
+  const live = t >= S.subscribedAt - 60000;
+
+  if (d.msg_type === "AidsToNavigationReport") {
+    if (validPos(d.lat, d.lon)) S.atons.set(d.mmsi, { mmsi: d.mmsi, name: (msg.Name || "").trim(), lat: d.lat, lon: d.lon, source: d.source, time: t });
+    S.dirtyMap = true;
+    return;
+  }
+  if (d.msg_type === "BaseStationReport" || d.mmsi == null) return;
+
+  let v = S.vessels.get(d.mmsi);
+  if (!v) {
+    v = { mmsi: d.mmsi, name: "", type: null, track: [], farms: new Map(), live: false, sources: new Set() };
+    S.vessels.set(d.mmsi, v);
+  }
+  v.source = d.source;
+  v.station = d.station;
+  v.attribution = d.attribution;
+  v.sources.add(d.source);
+  v.recvAt = now;
+
+  // 靜態資料
+  const name = msg.Name || (msg.ReportA && msg.ReportA.Name);
+  if (name && name.trim()) v.name = name.trim();
+  const type = msg.Type ?? (msg.ReportB && msg.ReportB.ShipType);
+  if (type) v.type = type;
+  if (msg.CallSign || (msg.ReportB && msg.ReportB.CallSign)) v.callsign = (msg.CallSign || msg.ReportB.CallSign).trim();
+  if (msg.ImoNumber) v.imo = msg.ImoNumber;
+  if (msg.Destination) v.dest = msg.Destination.trim();
+  if (msg.Dimension) v.length = (msg.Dimension.A || 0) + (msg.Dimension.B || 0);
+
+  if (POSITION_TYPES.has(d.msg_type) && validPos(d.lat, d.lon)) {
+    if (v.time && t < v.time) return; // 比現有資料舊，略過
+    v.lat = d.lat; v.lon = d.lon; v.time = t;
+    v.sog = msg.Sog != null && msg.Sog < 102.2 ? msg.Sog : null;
+    v.cog = msg.Cog != null && msg.Cog < 360 ? msg.Cog : null;
+    v.hdg = msg.TrueHeading != null && msg.TrueHeading < 360 ? msg.TrueHeading : null;
+    if (msg.NavigationalStatus != null) v.nav = msg.NavigationalStatus;
+    const last = v.track[v.track.length - 1];
+    if (!last || last[0] !== d.lon || last[1] !== d.lat) {
+      v.track.push([d.lon, d.lat]);
+      if (v.track.length > S.cfg.map.track_points) v.track.shift();
+    }
+    if (live) {
+      if (v.lostFired) { addEvent("regained", { vessel: v, text: `${label(v)} 重新收到訊號` }); v.lostFired = false; }
+      v.live = true;
+    }
+    updateFarms(v, live);
+  }
+  S.dirtyMap = S.dirtyLists = true;
+}
+
+const validPos = (lat, lon) => typeof lat === "number" && typeof lon === "number" && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
+
+function updateFarms(v, live) {
+  const now = new Map();
+  for (const a of S.areas) {
+    const hit = Geo.hitArea(a, v.lon, v.lat);
+    if (hit) now.set(a.feature.properties.id, hit);
+  }
+  if (live) {
+    for (const [id, hit] of now) if (!v.farms.has(id)) addEvent("enter", { vessel: v, farm: id, text: `${label(v)} 進入 ${farmName(id)}${hit.inside ? "" : `（緩衝區，距邊界 ${Math.round(hit.distM)} m）`}` });
+    for (const id of v.farms.keys()) if (!now.has(id)) addEvent("exit", { vessel: v, farm: id, text: `${label(v)} 離開 ${farmName(id)}` });
+  }
+  v.farms = now;
+
+  // 風場內低速停留
+  const slow = v.sog != null && v.sog < S.cfg.events.loiter_sog_kn;
+  if (now.size && slow) {
+    if (!v.loiterStart) v.loiterStart = v.time;
+    const mins = (v.time - v.loiterStart) / 60000;
+    if (live && !v.loiterFired && mins >= S.cfg.events.loiter_minutes) {
+      v.loiterFired = true;
+      addEvent("loiter", { vessel: v, farm: [...now.keys()][0], text: `${label(v)} 在 ${farmName([...now.keys()][0])} 內低速（${v.sog} 節）已 ${Math.round(mins)} 分鐘` });
+    }
+  } else {
+    v.loiterStart = null;
+    v.loiterFired = false;
+  }
+}
+
+// 週期檢查：訊號中斷、上游無資料
+function tickChecks() {
+  const now = Date.now();
+  const lostMs = S.cfg.events.signal_lost_minutes * 60000;
+  for (const v of S.vessels.values()) {
+    if (!v.live || v.lostFired || !v.time || now - v.time < lostMs) continue;
+    const inScope = S.cfg.events.signal_lost_scope === "aoi" ? inAoi(v) : v.farms.size > 0;
+    if (!inScope) continue;
+    v.lostFired = true;
+    addEvent("lost", { vessel: v, text: `${label(v)} 已 ${Math.round((now - v.time) / 60000)} 分鐘沒有更新${v.farms.size ? `（最後在 ${farmName([...v.farms.keys()][0])}）` : ""}` });
+  }
+  if (S.upstream === "open" && !S.staleFired && now - Math.max(S.lastDataAt, S.subscribedAt) > S.cfg.events.upstream_stale_minutes * 60000) {
+    S.staleFired = true;
+    addEvent("stale", { text: `已 ${S.cfg.events.upstream_stale_minutes} 分鐘沒有收到任何 AIS 資料` });
+  }
+  if (S.staleFired && now - S.lastDataAt < 60000) S.staleFired = false;
+  renderUpstream();
+  S.dirtyMap = S.dirtyLists = true;
+}
+
+function inAoi(v) {
+  const [s, w, n, e] = S.cfg.ais.areas[S.area].bbox;
+  return v.lat >= s && v.lat <= n && v.lon >= w && v.lon <= e;
+}
+const isStale = (v) => Date.now() - v.time > S.cfg.events.signal_lost_minutes * 60000;
+const label = (v) => (v.name ? `${v.name}（${v.mmsi}）` : `MMSI ${v.mmsi}`);
+const farmName = (id) => S.farms.features.find((f) => f.properties.id === id)?.properties.name || id;
+
+// ------------------------------------------------------------------ 畫面更新（每秒最多一次）
+function flush() {
+  const now = Date.now();
+  S.recvTimes = S.recvTimes.filter((t) => now - t < 10000);
+  $("#rate").textContent = (S.recvTimes.length / 10).toFixed(1);
+  $("#last-data").textContent = S.lastDataAt ? `${fmtTime(S.lastDataAt)}（${ago(S.lastDataAt)}）` : "—";
+  if (S.dirtyMap && map && map.isStyleLoaded() && map.hasImage("arrow")) { S.dirtyMap = false; renderMap(); }
+  if (S.dirtyLists) { S.dirtyLists = false; renderCounts(); renderFarmCounts(); renderVesselList(); renderDetail(); }
+}
+
+function renderMap() {
+  const vs = [], ts = [];
+  for (const v of S.vessels.values()) {
+    if (v.lat == null) continue;
+    const color = SHIP_CATS[shipCat(v.type)].color;
+    const moving = v.sog != null && v.sog >= 0.5 && v.cog != null;
+    vs.push({ type: "Feature", geometry: { type: "Point", coordinates: [v.lon, v.lat] },
+      properties: { mmsi: v.mmsi, color, moving, cog: v.cog ?? 0, stale: isStale(v) } });
+    if (v.track.length > 1) ts.push({ type: "Feature", geometry: { type: "LineString", coordinates: v.track }, properties: { color } });
+  }
+  map.getSource("vessels").setData(fc(vs));
+  map.getSource("tracks").setData(fc(ts));
+  map.getSource("atons").setData(fc([...S.atons.values()].map((a) => ({
+    type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { mmsi: a.mmsi, name: a.name, source: a.source } }))));
+  map.setFilter("vessel-selected", ["==", ["get", "mmsi"], S.selected ?? -1]);
+}
+
+function renderCounts() {
+  let inside = 0, all = 0;
+  for (const v of S.vessels.values()) if (v.lat != null) { all++; if (inAoi(v)) inside++; }
+  $("#count").textContent = `${inside} / ${all}`;
+  $("#ais-attrib").innerHTML = S.attributions.size ? `<br>AIS 資料來源聲明：<br>${[...S.attributions].map(esc).join("<br>")}` : "";
+}
+
+function renderUpstream() {
+  const el = $("#upstream");
+  const now = Date.now();
+  let state = "critical", text = "未連線";
+  if (S.upstream === "connecting") { state = "warning"; text = "連線中…"; }
+  if (S.upstream === "open") {
+    const quiet = now - Math.max(S.lastDataAt, S.subscribedAt) > S.cfg.events.upstream_stale_minutes * 60000;
+    state = quiet ? "warning" : "good";
+    text = quiet ? "已連線，無資料" : "正常";
+  }
+  el.dataset.state = state;
+  $("#upstream-text").textContent = text;
+}
+
+function renderLimits() {
+  const l = S.limits;
+  if (!l) return;
+  $("#limits").innerHTML = `匿名限制：連線 ${l.conns}・${l.rate} 則/秒<br>面積 ${l.area} 平方度・${l.connects_per_min} 次連線/分`;
+}
+
+// ------------------------------------------------------------------ 時鐘
+function tickClock() {
+  const d = new Date();
+  $("#clock-utc").textContent = d.toISOString().slice(11, 19);
+  $("#clock-tpe").textContent = d.toLocaleTimeString("zh-TW", { hour12: false, timeZone: "Asia/Taipei" });
+}
+const fmtTime = (ms) => new Date(ms).toLocaleTimeString("zh-TW", { hour12: false, timeZone: "Asia/Taipei" });
+function ago(ms) {
+  const s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+  if (s < 60) return `${s} 秒前`;
+  if (s < 3600) return `${Math.round(s / 60)} 分前`;
+  return `${(s / 3600).toFixed(1)} 小時前`;
+}
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ------------------------------------------------------------------ 訂閱範圍切換
+function buildAreaSwitch() {
+  const box = $("#area-switch");
+  for (const [key, a] of Object.entries(S.cfg.ais.areas)) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = a.label;
+    b.setAttribute("aria-pressed", key === S.area);
+    b.addEventListener("click", () => {
+      if (key === S.area) return;
+      S.area = key;
+      box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      S.vessels.clear(); S.atons.clear(); S.selected = null;
+      map.getSource("aoi").setData(aoiGeojson());
+      const [s, w, n, e] = a.bbox;
+      map.fitBounds([[w, s], [e, n]], { padding: 30 });
+      Ais.subscribe(); // 再送一次 subscribe 會取代前一個訂閱
+      S.dirtyMap = S.dirtyLists = true;
+    });
+    box.append(b);
+  }
+}
+
+// ------------------------------------------------------------------ 風場清單
+function buildFarmList() {
+  const order = { 運轉中: 0, 施工中: 1, 規劃中: 2 };
+  const feats = [...S.farms.features].sort((a, b) => order[a.properties.status] - order[b.properties.status] || b.geometry.coordinates[0][0][1] - a.geometry.coordinates[0][0][1]);
+  $("#farm-count").textContent = `${feats.length} 座・含 ${S.cfg.events.farm_buffer_m} m 緩衝`;
+  const ul = $("#farm-list");
+  for (const f of feats) {
+    const p = f.properties;
+    const li = document.createElement("li");
+    li.dataset.id = p.id;
+    const cls = { 運轉中: "op", 施工中: "uc", 規劃中: "pl" }[p.status];
+    li.innerHTML = `<div class="farm-row">
+      <span class="name">${esc(p.name)}<span class="badge ${cls}">${p.status}</span></span>
+      <span class="ships"><b data-n>0</b><small>艘</small></span>
+      <span class="meta">${p.capacity_mw ? p.capacity_mw + " MW" : "容量未公開"}・${esc(p.name_en)}</span></div>`;
+    li.addEventListener("click", () => selectFarm(p.id, true));
+    ul.append(li);
+  }
+}
+
+function renderFarmCounts() {
+  const n = {};
+  for (const v of S.vessels.values()) for (const id of v.farms.keys()) n[id] = (n[id] || 0) + 1;
+  for (const li of document.querySelectorAll("#farm-list li")) li.querySelector("[data-n]").textContent = n[li.dataset.id] || 0;
+}
+
+function selectFarm(id, fly) {
+  S.selectedFarm = id;
+  map.setFilter("farms-selected", ["==", ["get", "id"], id]);
+  document.querySelectorAll("#farm-list li").forEach((li) => li.classList.toggle("active", li.dataset.id === id));
+  const f = S.farms.features.find((x) => x.properties.id === id);
+  if (fly && f) map.fitBounds(Geo.bboxOf(f.geometry.coordinates[0]), { padding: 60, maxZoom: 12 });
+}
+
+function farmTip(p) {
+  return `<b>${esc(p.name)}</b><span>${p.status}・${p.capacity_mw ? p.capacity_mw + " MW" : "容量未公開"}<br>來源：${esc(p.source_notice)}</span>`;
+}
+function atonTip(p) {
+  return `<b>${esc(p.name || "AIS 航標")}</b><span>MMSI ${p.mmsi}・source：${esc(p.source)}</span>`;
+}
+
+// ------------------------------------------------------------------ 船舶清單與詳細資料
+function buildVesselTools() {
+  $("#vessel-search").addEventListener("input", () => renderVesselList());
+  $("#vessel-sort").addEventListener("change", () => renderVesselList());
+}
+
+function renderVesselList() {
+  const q = $("#vessel-search").value.trim().toLowerCase();
+  const sort = $("#vessel-sort").value;
+  const c = map ? map.getCenter() : { lng: 0, lat: 0 };
+  let list = [...S.vessels.values()].filter((v) => v.lat != null && inAoi(v));
+  $("#vessel-count").textContent = `${list.length} 艘`;
+  if (q) list = list.filter((v) => String(v.mmsi).includes(q) || v.name.toLowerCase().includes(q));
+  const dist = (v) => Geo.distKm(c.lng, c.lat, v.lon, v.lat);
+  const cmp = {
+    recent: (a, b) => b.time - a.time,
+    distance: (a, b) => dist(a) - dist(b),
+    type: (a, b) => shipCat(a.type).localeCompare(shipCat(b.type)) || (a.type ?? 999) - (b.type ?? 999) || b.time - a.time,
+    name: (a, b) => (a.name || "~").localeCompare(b.name || "~"),
+  }[sort];
+  list.sort(cmp);
+  const shown = list.slice(0, 300);
+  $("#vessel-list").innerHTML = shown.map((v) => {
+    const cat = SHIP_CATS[shipCat(v.type)];
+    const extra = sort === "distance" ? `${dist(v).toFixed(1)} km` : ago(v.time);
+    return `<li data-mmsi="${v.mmsi}" class="${v.mmsi === S.selected ? "active" : ""} ${isStale(v) ? "stale" : ""}">
+      <i class="sw" style="background:${cat.color}" title="${cat.label}"></i>
+      <span class="nm">${esc(v.name || "（未知船名）")}<small>${v.mmsi}</small></span>
+      <span class="sp">${v.sog != null ? v.sog.toFixed(1) + " kn" : "—"}</span>
+      <span class="sub"><span>${cat.label}・source：${esc(v.source)}</span><span>${extra}</span></span></li>`;
+  }).join("") + (list.length > shown.length ? `<li class="more">…另有 ${list.length - shown.length} 艘，請用搜尋縮小範圍</li>` : "");
+}
+$("#vessel-list").addEventListener("click", (e) => {
+  const li = e.target.closest("li[data-mmsi]");
+  if (li) selectVessel(Number(li.dataset.mmsi), true);
+});
+
+function selectVessel(mmsi, fly) {
+  S.selected = mmsi;
+  const v = S.vessels.get(mmsi);
+  if (fly && v) map.easeTo({ center: [v.lon, v.lat], zoom: Math.max(map.getZoom(), 11) });
+  S.dirtyMap = S.dirtyLists = true;
+  flush();
+}
+
+function renderDetail() {
+  const box = $("#vessel-detail");
+  const v = S.selected != null && S.vessels.get(S.selected);
+  if (!v) { box.hidden = true; return; }
+  box.hidden = false;
+  const farms = [...v.farms.entries()].map(([id, h]) => farmName(id) + (h.inside ? "" : `（緩衝 ${Math.round(h.distM)} m）`)).join("、");
+  const rows = [
+    ["MMSI", v.mmsi], ["船名", v.name || "—"], ["呼號", v.callsign || "—"], ["IMO", v.imo || "—"],
+    ["船型", shipTypeName(v.type)], ["航速 SOG", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—"],
+    ["航向 COG", v.cog != null ? `${v.cog.toFixed(1)}°` : "—"], ["船艏向", v.hdg != null ? `${v.hdg}°` : "—"],
+    ["航行狀態", v.nav != null ? NAV_STATUS[v.nav] || v.nav : "—"], ["目的地", v.dest || "—"],
+    ["船長", v.length ? `${v.length} m` : "—"],
+    ["位置", `${v.lat.toFixed(5)}, ${v.lon.toFixed(5)}`],
+    ["最後更新", `${fmtTime(v.time)}（${ago(v.time)}）`],
+    ["所在風場", farms || "—"],
+    ["資料來源", [...v.sources].join("、")], ["接收站", v.station || "—"],
+  ];
+  box.innerHTML = `<h3><span>${esc(v.name || "（未知船名）")}</span><button type="button" id="detail-close">關閉</button></h3>
+    <dl>${rows.map(([k, val]) => `<dt>${k}</dt><dd>${esc(val)}</dd>`).join("")}</dl>
+    ${v.attribution ? `<div class="attr">${esc(v.attribution)}</div>` : ""}`;
+  $("#detail-close").onclick = () => { S.selected = null; S.dirtyMap = S.dirtyLists = true; };
+}
+
+function vesselTip(v) {
+  if (!v) return "";
+  return `<b>${esc(v.name || "（未知船名）")}</b><span>MMSI ${v.mmsi}・${SHIP_CATS[shipCat(v.type)].label}<br>
+    ${v.sog != null ? v.sog.toFixed(1) + " 節" : "—"}・COG ${v.cog != null ? v.cog.toFixed(0) + "°" : "—"}・${ago(v.time)}<br>source：${esc(v.source)}</span>`;
+}
+
+// ------------------------------------------------------------------ 事件記錄
+function buildEventFilters() {
+  const box = $("#event-filters");
+  for (const [g, name] of Object.entries(EVENT_GROUPS)) {
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox" checked> ${name}`;
+    l.querySelector("input").addEventListener("change", (e) => { S.eventFilter[g] = e.target.checked; renderEvents(); });
+    box.append(l);
+  }
+  $("#event-clear").addEventListener("click", () => { S.events = []; renderEvents(); });
+  $("#event-list").addEventListener("click", (e) => {
+    const li = e.target.closest("li[data-i]");
+    if (!li) return;
+    const ev = S.events[Number(li.dataset.i)];
+    if (ev.mmsi != null && S.vessels.has(ev.mmsi)) selectVessel(ev.mmsi, true);
+    else if (ev.farm) selectFarm(ev.farm, true);
+  });
+  renderEvents();
+}
+
+function addEvent(kind, { vessel, farm, text }) {
+  S.events.push({ kind, at: Date.now(), mmsi: vessel?.mmsi, farm, text });
+  if (S.events.length > 1000) S.events.shift();
+  renderEvents();
+}
+
+function renderEvents() {
+  const items = [];
+  for (let i = S.events.length - 1; i >= 0 && items.length < 300; i--) {
+    const e = S.events[i], k = EVENT_KINDS[e.kind];
+    if (!S.eventFilter[k.group]) continue;
+    items.push(`<li data-i="${i}" data-sev="${k.sev}"><time>${fmtTime(e.at)}</time><span class="kind"><i></i>${k.label}</span><span>${esc(e.text)}</span></li>`);
+  }
+  $("#event-list").innerHTML = items.join("") || `<li class="empty">尚無事件。進出風場、風場內低速停留、訊號中斷與上游狀態會記在這裡（只計連線後的即時資料）。</li>`;
+}

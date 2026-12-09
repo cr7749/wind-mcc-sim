@@ -1,0 +1,51 @@
+                                      海軍大氣海洋局航船布告
+                                                                                       中華民國109年7月20日
+ 45 (暫)          臺灣西部海域 － 海上工程
+
+依         據      台灣電力股份有限公司海域風電施工處109年7月10日海工字第1093925346號函。
+說         明      為配合離岸風電新建工程，即日起至109年12月31日進行海上工程，航經該水域船隻，
+                 請注意避讓。
+位         置      詳如附件。
+海     圖          04508 - 0356
+
+                                                                                    海軍大氣海洋局局長
+                                                                                    海軍上校 孫 永 大
+
+
+
+                                         NOTICE to MARINERS
+                      Published by Naval Meteorological & Oceanographic Office, R.O.C.
+
+                                                                                                   Jul-20-2020
+ 45 (T)          Taiwan West Waters – Maritime Project
+
+Source           Taiwan Power Company, letter No. 1093925346 dated July 10, 2020.
+Details          Due to offshore wind power construction, maritime work is being undertaken until
+                 December 31, 2020. Mariners are advised to navigate with caution in the area.
+Position         See attachment.
+Chart affected         04508 - 0356
+
+                                                                            CAPT. Yung-Da Sun
+                                                                            Commanding Officer, NMOO
+
+
+
+附件
+Attachment                                                                                             NM 45
+                             21 座風機安裝作業 (21 wind-power generators installation)：
+              點位                                               點位
+              Point                   WGS84                    Point             WGS84
+               1         23°58'19.4"N., 120°13'31.0"E.          12     23°58'38.3"N., 120°14'20.6"E.
+               2         23°58'56.6"N., 120°13'45.8"E.          13     23°59'12.3"N., 120°14'41.5"E.
+               3         23°59'30.5"N., 120°14'06.6"E.          14     23°59'46.2"N., 120°15'02.4"E.
+               4         24°00'04.4"N., 120°14'27.5"E.          15     24°00'20.1"N., 120°15'23.3"E.
+               5         24°00'38.3"N., 120°14'48.4"E.          16     23°57'32.7"N., 120°14'03.2"E.
+               6         23°58'11.4"N., 120°13'46.4"E.          17     23°57'55.3"N., 120°14'17.1"E.
+               7         23°58'47.5"N., 120°14'03.2"E.          18     23°58'29.2"N., 120°14'38.0"E.
+               8         23°59'21.4"N., 120°14'24.1"E.          19     23°59'03.2"N., 120°14'58.9"E.
+               9         23°59'55.3"N., 120°14'45.0"E.          20     23°59'37.1"N., 120°15'19.9"E.
+               10        24°00'23.3"N., 120°15'02.2"E.          21     24°00'05.1"N., 120°15'37.1"E.
+               11        23°57'40.7"N., 120°13'47.8"E.
+
+                                                         1/1
+

@@ -1,0 +1,53 @@
+                                      海軍大氣海洋局航船布告
+                                                                                      中華民國111年12月12日
+ 199               臺灣西部海域 － 離岸風場工程竣工
+
+依         據        經濟部能源局111年11月11日能電字第11100248670號函。
+說         明        台灣電力公司第一期離岸風場已竣工，航經該水域船隻請注意避讓。
+位         置        詳如附件。
+海       圖          04508 - 0356
+
+                                                                                    海軍大氣海洋局局長
+                                                                                    海軍上校 孫 永 大
+
+
+
+                                         NOTICE to MARINERS
+                      Published by Naval Meteorological & Oceanographic Office, R.O.C.
+
+                                                                                                  Dec-12-2022
+ 199               Taiwan West Waters – Maritime Work Completed
+Source             Bureau of Energy, Ministry of Economic Affairs, letter No. 11100248670 dated November
+                   11, 2022.
+Details            Maritime work of offshore wind farm phase 1 project is completed by Taiwan Power
+                   Company. Mariners are advised to navigate with caution in the area.
+Position           See attachment.
+Chart affected         04508 - 0356
+
+                                                                            CAPT. Yung-Da Sun
+                                                                            Commanding Officer, NMOO
+
+
+附件
+Attachment                                                                                             NM 199
+
+       (A) 海纜區域 (Cable area)：
+           連接下列各點(Joining the following points)：
+              點位                                               點位
+              Point                   WGS84                    Point              WGS84
+               1         23°57'32.7"N., 120°14'03.2"E.          5      23°57'33.7"N., 120°12'57.3"E.
+               2         23°57'40.7"N., 120°13'47.8"E.          6      23°57'11.8"N., 120°13'08.5"E.
+               3         23°58'11.4"N., 120°13'46.4"E.          7      23°56'19.1"N., 120°18'19.7"E.
+               4         23°58'19.4"N., 120°13'31.0"E.          8      23°56'34.7"N., 120°18'19.1"E.
+
+       (B) 離岸風場區域 (OWF area)：
+           連接下列各點(Joining the following points)：
+              點位                                               點位
+                                      WGS84                                       WGS84
+              Point                                            Point
+               1         23°57'32.7"N., 120°14'03.2"E.          5      23°58'42.1"N., 120°13'45.0"E.
+               2         23°57'40.7"N., 120°13'47.8"E.          6      23°58'56.4"N., 120°13'45.6"E.
+               3         23°58'11.4"N., 120°13'46.4"E.          7      24°00'38.3"N., 120°14'48.4"E.
+               4         23°58'19.4"N., 120°13'31.0"E.          8      24°00'11.0"N., 120°15'40.8"E.
+                                                         1/1
+

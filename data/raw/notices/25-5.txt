@@ -1,0 +1,72 @@
+                                海軍大氣海洋局航船布告
+                                                                             中華民國114年1月10日
+5 (暫)         臺灣西部海域 － 海上工程
+
+依         據   交通部航港局中部航務中心113年12月27日中技字第1133202065A號函。
+說         明   自即日起至114年12月31日止，在下列位置連線範圍內進行海上工程，航經該水域船
+              隻請注意避讓。
+位         置   詳如附件。
+關係圖書          0356 - 04508 - 04509
+
+                                                                          海軍大氣海洋局局長
+                                                                          海軍上校 林 倉 玉
+
+
+
+                                     NOTICE to MARINERS
+                 Published by Naval Meteorological & Oceanographic Office, R.O.C.
+
+                                                                                       Jan-10-2025
+5 (T)         Taiwan West Waters – Maritime Work
+
+Source        Central Taiwan Maritime Affairs Center, Maritime and Port Bureau, MOTC, letter No.
+              1133202065A dated December 27, 2024.
+Details       Maritime work is being undertaken at the following position until December 31, 2025.
+              Mariners are advised to navigate with caution in the area.
+Position      See attachment.
+Chart affected    0356 - 04508 - 04509
+
+                                                                        CAPT. Tsang Yu, Lin
+                                                                        Director, NMOO
+
+
+
+
+                                                1/2
+附件
+Attachment                                                                                  NM 5
+
+
+
+
+      (A) 離岸風場-大彰化西南(二階) (Offshore Wind Farm)
+        點位                                         點位
+        Point               WGS84                  Point               WGS84
+             1   24°08'26.9"N., 119°52'15.2"E.         4    24°11'38.2"N., 119°45'23.3"E.
+             2   24°07'08.8"N., 119°51'22.3"E.         5    24°08'34.0"N., 119°49'49.8"E.
+             3   24°07'25.4"N., 119°42'28.9"E.
+
+      (B) 離岸風場-大彰化西北 (Offshore Wind Farm)
+        點位                  WGS84                  點位                  WGS84
+        Point                                      Point
+             1   24°16'07.2"N., 119°48'33.0"E.         3    24°11'33.7"N., 119°54'21.8"E.
+             2   24°15'43.3"N., 119°57'11.2"E.         4    24°11'55.7"N., 119°45'39.3"E.
+
+      (C) 海纜廊道 (Cable corridor)
+        點位                                         點位
+        Point               WGS84                  Point               WGS84
+             1   24°12'34.3"N., 120°03'19.8"E.         10   24°07'12.2"N., 120°22'48.2"E.
+             2   24°11'02.4"N., 120°04'42.7"E.         11   24°07'14.6"N., 120°20'38.9"E.
+             3   24°08'34.6"N., 120°16'16.1"E.         12   24°07'50.0"N., 120°17'55.7"E.
+             4   24°08'30.8"N., 120°16'49.8"E.         13   24°08'02.2"N., 120°16'46.8"E.
+             5   24°08'17.9"N., 120°18'02.5"E.         14   24°08'02.8"N., 120°16'38.5"E.
+             6   24°07'34.2"N., 120°20'45.4"E.         15   24°08'01.6"N., 120°16'12.4"E.
+             7   24°07'31.7"N., 120°22'49.5"E.         16   24°08'01.0"N., 120°16'01.6"E.
+             8   24°07'21.2"N., 120°24'05.8"E.         17   24°10'29.7"N., 120°04'24.2"E.
+             9   24°07'00.8"N., 120°23'50.0"E.         18   24°09'34.0"N., 120°01'00.1"E.
+
+
+
+
+                                                 2/2
+

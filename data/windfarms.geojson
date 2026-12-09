@@ -1,0 +1,1033 @@
+{
+ "type": "FeatureCollection",
+ "name": "windfarms",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.7894722,
+       24.6985833
+      ],
+      [
+       120.7929444,
+       24.6957222
+      ],
+      [
+       120.7979722,
+       24.6918611
+      ],
+      [
+       120.8066944,
+       24.691
+      ],
+      [
+       120.8170833,
+       24.6932778
+      ],
+      [
+       120.8266389,
+       24.6995
+      ],
+      [
+       120.8348611,
+       24.71275
+      ],
+      [
+       120.8316944,
+       24.7251111
+      ],
+      [
+       120.8283056,
+       24.72775
+      ],
+      [
+       120.8248333,
+       24.7304444
+      ],
+      [
+       120.81825,
+       24.7255833
+      ],
+      [
+       120.7996667,
+       24.7098611
+      ],
+      [
+       120.7894722,
+       24.6985833
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "formosa1",
+    "name": "海洋示範",
+    "name_en": "Formosa 1",
+    "status": "運轉中",
+    "capacity_mw": 128,
+    "capacity_source": "https://ea01.moeaea.gov.tw/d0107/Dynamo",
+    "precision": "turbines",
+    "boundary_kind": "turbine_hull",
+    "source_notice": "108 年第 62 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/19-62(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=31481",
+    "notice_date": "2019-12-20",
+    "related_notices": [],
+    "note": "布告沒有風場範圍點位；多邊形是 22 支官方風機座標的凸包（外框），不是官方範圍。",
+    "status_note": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.2342222,
+       23.9590833
+      ],
+      [
+       120.2299444,
+       23.9613056
+      ],
+      [
+       120.2295556,
+       23.9698333
+      ],
+      [
+       120.2252778,
+       23.9720556
+      ],
+      [
+       120.2291667,
+       23.9783611
+      ],
+      [
+       120.2293333,
+       23.9823333
+      ],
+      [
+       120.2467778,
+       24.0106389
+      ],
+      [
+       120.2613333,
+       24.0030556
+      ],
+      [
+       120.2342222,
+       23.9590833
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "tpc1",
+    "name": "台電離岸風力第一期",
+    "name_en": "Taipower Offshore Wind Phase 1",
+    "status": "運轉中",
+    "capacity_mw": 109.2,
+    "capacity_source": "https://ea01.moeaea.gov.tw/d0107/Dynamo",
+    "precision": "boundary",
+    "boundary_kind": "farm_boundary",
+    "source_notice": "111 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/22-199(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=42826",
+    "notice_date": "2022-12-12",
+    "related_notices": [
+     "109 年第 45(暫) 號航船布告"
+    ],
+    "note": "風機座標取自 109 年第 45(暫) 號布告（台電海域風電施工處函）公告的 21 座風機安裝位置。",
+    "status_note": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.6826667,
+       24.6282778
+      ],
+      [
+       120.6916111,
+       24.6234722
+      ],
+      [
+       120.7337778,
+       24.6542778
+      ],
+      [
+       120.7275,
+       24.6615
+      ],
+      [
+       120.7423056,
+       24.6721944
+      ],
+      [
+       120.7427778,
+       24.6749444
+      ],
+      [
+       120.7446667,
+       24.6775
+      ],
+      [
+       120.7602778,
+       24.6876389
+      ],
+      [
+       120.7826389,
+       24.7005556
+      ],
+      [
+       120.8125,
+       24.72475
+      ],
+      [
+       120.8026111,
+       24.7310833
+      ],
+      [
+       120.8108056,
+       24.74175
+      ],
+      [
+       120.8191944,
+       24.7430833
+      ],
+      [
+       120.8305,
+       24.7555833
+      ],
+      [
+       120.8132778,
+       24.7684722
+      ],
+      [
+       120.8219722,
+       24.7789722
+      ],
+      [
+       120.8066667,
+       24.7903889
+      ],
+      [
+       120.759,
+       24.7413611
+      ],
+      [
+       120.7554722,
+       24.7202778
+      ],
+      [
+       120.7359167,
+       24.7044444
+      ],
+      [
+       120.7300833,
+       24.6903611
+      ],
+      [
+       120.7103333,
+       24.67275
+      ],
+      [
+       120.6941389,
+       24.6517778
+      ],
+      [
+       120.69,
+       24.6396667
+      ],
+      [
+       120.6826667,
+       24.6282778
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "haineng",
+    "name": "海能",
+    "name_en": "Formosa 2",
+    "status": "運轉中",
+    "capacity_mw": 376,
+    "capacity_source": "https://ea01.moeaea.gov.tw/d0107/Dynamo",
+    "precision": "boundary",
+    "boundary_kind": "construction_area",
+    "source_notice": "109 年第 65(暫) 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/20-65(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=31676",
+    "notice_date": "2020-09-26",
+    "related_notices": [
+     "110 年第 29(暫) 號航船布告"
+    ],
+    "note": "布告標題只寫「臺灣西部海域－海上工程」、附件為「風機安裝作業」範圍，沒寫風場名稱。苗栗外海的離岸風場只有海洋示範與海能；海洋示範的 22 座風機已在 108 年第 62 號布告公告完工，而本布告是 109 年 9 月起的風機安裝範圍，時間與能源署公布的海能（2023 年完工、47 座）相符，據此對應為海能。範圍為施工範圍（與海洋示範的風機外框不重疊）。",
+    "status_note": "能源署風力發電單一服務窗口：2023 年完工、47 座。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.0380556,
+       24.1870278
+      ],
+      [
+       119.9823611,
+       24.1150556
+      ],
+      [
+       119.8056667,
+       24.1161667
+      ],
+      [
+       119.7541944,
+       24.1990833
+      ],
+      [
+       120.0380556,
+       24.1870278
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_sw1",
+    "name": "大彰化東南及西南（第一階段）",
+    "name_en": "Greater Changhua 1 & 2a",
+    "status": "運轉中",
+    "capacity_mw": 900,
+    "capacity_source": "https://ea01.moeaea.gov.tw/d0107/Dynamo",
+    "precision": "boundary",
+    "boundary_kind": "farm_boundary",
+    "source_notice": "113 年第 145 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/24-145(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=63619",
+    "notice_date": "2024-09-27",
+    "related_notices": [],
+    "note": "布告以單一範圍公告大彰化東南（75 座）與西南一階（36 座）。",
+    "status_note": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       119.8091667,
+       24.2686667
+      ],
+      [
+       119.9531111,
+       24.2620556
+      ],
+      [
+       119.9060556,
+       24.1926944
+      ],
+      [
+       119.8561944,
+       24.1191111
+      ],
+      [
+       119.7080278,
+       24.1237222
+      ],
+      [
+       119.7598611,
+       24.1988611
+      ],
+      [
+       119.7609167,
+       24.1988056
+      ],
+      [
+       119.8091667,
+       24.2686667
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_sw_nw",
+    "name": "大彰化西南及西北",
+    "name_en": "Greater Changhua 2a/2b & 4",
+    "status": "運轉中",
+    "capacity_mw": null,
+    "capacity_source": null,
+    "precision": "boundary",
+    "boundary_kind": "farm_boundary",
+    "source_notice": "115 年第 199 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64749",
+    "notice_date": "2026-11-20",
+    "related_notices": [
+     "114 年第 5(暫) 號航船布告"
+    ],
+    "note": "115 年第 199 號完工布告的風場範圍，涵蓋整個西南（一、二階）與西北，因此與 113 年第 145 號的「東南及西南一階」範圍在西南一階部分重疊（官方資料本身如此）。施工期間 114 年第 5(暫) 號布告曾分別公告西南二階與西北的施工範圍。布告只列出西北 42 座風機座標，西南二階風機未列。",
+    "status_note": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.1869444,
+       23.9280556
+      ],
+      [
+       120.13825,
+       23.8603333
+      ],
+      [
+       120.0923889,
+       23.8675833
+      ],
+      [
+       120.1470833,
+       23.9345
+      ],
+      [
+       120.1869444,
+       23.9280556
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "zhongneng",
+    "name": "中能",
+    "name_en": "Zhong Neng",
+    "status": "運轉中",
+    "capacity_mw": 294.5,
+    "capacity_source": "https://ea01.moeaea.gov.tw/d0107/Dynamo",
+    "precision": "boundary",
+    "boundary_kind": "farm_boundary",
+    "source_notice": "114 年第 68 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-68(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=63923",
+    "notice_date": "2025-05-08",
+    "related_notices": [],
+    "note": "",
+    "status_note": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.0302778,
+       23.6572222
+      ],
+      [
+       120.0711111,
+       23.6577778
+      ],
+      [
+       120.0716667,
+       23.6427778
+      ],
+      [
+       120.0611111,
+       23.5691667
+      ],
+      [
+       120.0563889,
+       23.5544444
+      ],
+      [
+       120.0372222,
+       23.5308333
+      ],
+      [
+       120.0275,
+       23.5275
+      ],
+      [
+       119.9919444,
+       23.5211111
+      ],
+      [
+       119.9863889,
+       23.5316667
+      ],
+      [
+       119.9861111,
+       23.5541667
+      ],
+      [
+       119.9958333,
+       23.615
+      ],
+      [
+       120.0005556,
+       23.6294444
+      ],
+      [
+       120.0302778,
+       23.6572222
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "yunneng",
+    "name": "允能",
+    "name_en": "Yunneng",
+    "status": "運轉中",
+    "capacity_mw": 640,
+    "capacity_source": "https://ea01.moeaea.gov.tw/d0107/Dynamo",
+    "precision": "boundary",
+    "boundary_kind": "farm_boundary",
+    "source_notice": "114 年第 101 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-101%20(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64006",
+    "notice_date": "2025-07-03",
+    "related_notices": [],
+    "note": "",
+    "status_note": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.0753056,
+       23.9713611
+      ],
+      [
+       120.0716667,
+       23.9784722
+      ],
+      [
+       120.1171111,
+       24.0371667
+      ],
+      [
+       120.1210833,
+       24.0390556
+      ],
+      [
+       120.1888333,
+       24.0394167
+      ],
+      [
+       120.1920833,
+       24.0383333
+      ],
+      [
+       120.2004722,
+       24.0406944
+      ],
+      [
+       120.2054722,
+       24.0473889
+      ],
+      [
+       120.2095556,
+       24.0549167
+      ],
+      [
+       120.2139722,
+       24.0573889
+      ],
+      [
+       120.2285833,
+       24.0574444
+      ],
+      [
+       120.2362222,
+       24.0598333
+      ],
+      [
+       120.2432222,
+       24.0599167
+      ],
+      [
+       120.2497778,
+       24.0618889
+      ],
+      [
+       120.2520556,
+       24.0621944
+      ],
+      [
+       120.2601111,
+       24.0619167
+      ],
+      [
+       120.27275,
+       24.0866667
+      ],
+      [
+       120.2747778,
+       24.0898611
+      ],
+      [
+       120.2788333,
+       24.0945833
+      ],
+      [
+       120.2815556,
+       24.0967778
+      ],
+      [
+       120.2848889,
+       24.0983056
+      ],
+      [
+       120.2886389,
+       24.0989444
+      ],
+      [
+       120.3160556,
+       24.1046667
+      ],
+      [
+       120.3796667,
+       24.1144167
+      ],
+      [
+       120.3849444,
+       24.1136389
+      ],
+      [
+       120.3914722,
+       24.1099722
+      ],
+      [
+       120.3855556,
+       24.0986944
+      ],
+      [
+       120.3773333,
+       24.0988889
+      ],
+      [
+       120.2914167,
+       24.0835278
+      ],
+      [
+       120.2752222,
+       24.0535556
+      ],
+      [
+       120.2650278,
+       24.0474722
+      ],
+      [
+       120.2530556,
+       24.0479722
+      ],
+      [
+       120.2353611,
+       24.0422778
+      ],
+      [
+       120.2323889,
+       24.0411944
+      ],
+      [
+       120.2240833,
+       24.0411111
+      ],
+      [
+       120.2143889,
+       24.0278056
+      ],
+      [
+       120.1962222,
+       24.0207222
+      ],
+      [
+       120.1795,
+       23.9978333
+      ],
+      [
+       120.1906667,
+       23.99125
+      ],
+      [
+       120.1955278,
+       23.9875
+      ],
+      [
+       120.2065278,
+       23.98575
+      ],
+      [
+       120.2098611,
+       23.9789167
+      ],
+      [
+       120.2079167,
+       23.9760833
+      ],
+      [
+       120.19925,
+       23.9645
+      ],
+      [
+       120.1848333,
+       23.9483611
+      ],
+      [
+       120.1803056,
+       23.9468889
+      ],
+      [
+       120.1621111,
+       23.9498333
+      ],
+      [
+       120.1588611,
+       23.9567778
+      ],
+      [
+       120.1750556,
+       23.979
+      ],
+      [
+       120.1685556,
+       23.9827778
+      ],
+      [
+       120.1576667,
+       23.9678611
+      ],
+      [
+       120.1532222,
+       23.9658889
+      ],
+      [
+       120.0753056,
+       23.9713611
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "changfang_xidao",
+    "name": "彰芳西島",
+    "name_en": "Changfang & Xidao",
+    "status": "運轉中",
+    "capacity_mw": 595.2,
+    "capacity_source": "https://ea01.moeaea.gov.tw/d0107/Dynamo",
+    "precision": "boundary",
+    "boundary_kind": "construction_area",
+    "source_notice": "110 年第 97(暫) 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/21-97(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=42073",
+    "notice_date": "2021-05-27",
+    "related_notices": [
+     "113 年第 4(暫) 號航船布告"
+    ],
+    "note": "範圍是施工範圍，包含延伸到彰化海岸的海纜廊道，不是風場本體範圍。同一份布告的浮標命名為「彰芳」「西島」，據此對應風場名稱。",
+    "status_note": "航船布告只到 113 年第 4(暫) 號（施工展延至 113-06-30），沒有完工布告；能源署風力發電單一服務窗口：2024 年完工、62 座（彰芳 57＋西島 5）。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       119.8138056,
+       23.969
+      ],
+      [
+       119.8573056,
+       24.044
+      ],
+      [
+       119.9278056,
+       24.0445
+      ],
+      [
+       119.8551944,
+       23.9503889
+      ],
+      [
+       119.8138056,
+       23.969
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "hailong2",
+    "name": "海龍二號",
+    "name_en": "Hai Long 2",
+    "status": "運轉中",
+    "capacity_mw": null,
+    "capacity_source": null,
+    "precision": "boundary",
+    "boundary_kind": "farm_boundary",
+    "source_notice": "115 年第 102 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-102(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64569",
+    "notice_date": "2026-06-15",
+    "related_notices": [
+     "115 年第 122 號航船布告",
+     "115 年第 137 號航船布告",
+     "115 年第 156 號航船布告",
+     "115 年第 198 號航船布告"
+    ],
+    "note": "",
+    "status_note": "115 年第 102 號公告風場完工，之後仍陸續公告新增風機（至 115 年第 198 號）。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       119.6815,
+       24.0425
+      ],
+      [
+       119.6763056,
+       24.0303889
+      ],
+      [
+       119.8138056,
+       23.969
+      ],
+      [
+       119.8573056,
+       24.044
+      ],
+      [
+       119.6815,
+       24.0425
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "hailong3",
+    "name": "海龍三號",
+    "name_en": "Hai Long 3",
+    "status": "施工中",
+    "capacity_mw": null,
+    "capacity_source": null,
+    "precision": "boundary",
+    "boundary_kind": "construction_area",
+    "source_notice": "113 年第 34(暫) 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/24-34(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=63343",
+    "notice_date": "2024-03-19",
+    "related_notices": [
+     "114 年第 189(暫) 號航船布告",
+     "115 年第 47(暫) 號航船布告"
+    ],
+    "note": "",
+    "status_note": "施工期依 115 年第 47(暫) 號布告展延至 115-12-31。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.1880833,
+       24.1209167
+      ],
+      [
+       120.2490833,
+       24.1112222
+      ],
+      [
+       120.2061389,
+       24.0524444
+      ],
+      [
+       120.1346667,
+       24.0520556
+      ],
+      [
+       120.1880833,
+       24.1209167
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "tpc2",
+    "name": "台電離岸風力第二期",
+    "name_en": "Taipower Offshore Wind Phase 2",
+    "status": "施工中",
+    "capacity_mw": null,
+    "capacity_source": null,
+    "precision": "boundary",
+    "boundary_kind": "construction_area",
+    "source_notice": "115 年第 61(暫) 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-61(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64427",
+    "notice_date": "2026-03-26",
+    "related_notices": [
+     "113 年第 68(暫) 號航船布告",
+     "114 年第 30(暫) 號航船布告",
+     "115 年第 104(暫) 號航船布告"
+    ],
+    "note": "",
+    "status_note": "範圍依 115 年第 61(暫) 號更新；工期依 115 年第 104(暫) 號展延至 115-12-31。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.1593889,
+       24.4130278
+      ],
+      [
+       120.1520833,
+       24.4154722
+      ],
+      [
+       120.0794167,
+       24.41575
+      ],
+      [
+       120.0067778,
+       24.4159444
+      ],
+      [
+       120.0055278,
+       24.4111389
+      ],
+      [
+       120.0681389,
+       24.3827222
+      ],
+      [
+       120.1308056,
+       24.3544444
+      ],
+      [
+       120.1422222,
+       24.35375
+      ],
+      [
+       120.1446389,
+       24.3621111
+      ],
+      [
+       120.1508056,
+       24.3833889
+      ],
+      [
+       120.1557222,
+       24.4003611
+      ],
+      [
+       120.1593889,
+       24.4130278
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "fengmiao1",
+    "name": "渢妙一期",
+    "name_en": "Fengmiao 1",
+    "status": "施工中",
+    "capacity_mw": null,
+    "capacity_source": null,
+    "precision": "boundary",
+    "boundary_kind": "construction_area",
+    "source_notice": "115 年第 24(暫) 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/26-24(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64330",
+    "notice_date": "2026-02-11",
+    "related_notices": [
+     "115 年第 11(暫) 號航船布告",
+     "115 年第 57(暫) 號航船布告",
+     "115 年第 127(暫) 號航船布告"
+    ],
+    "note": "布告標題只寫「臺灣西部海域－海上工程」；同一份布告佈放的浮標命名為 FEM1（渢妙第一期），115 年第 11 號布告的「渢妙第一期」虛擬浮標也落在此範圍邊上，據此對應。",
+    "status_note": "工期依 115 年第 127(暫) 號展延至 116-03-31。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       119.906725,
+       24.3678972
+      ],
+      [
+       119.9564861,
+       24.4097611
+      ],
+      [
+       119.9923667,
+       24.409675
+      ],
+      [
+       120.1115611,
+       24.3560667
+      ],
+      [
+       119.906725,
+       24.3678972
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dadu1",
+    "name": "大肚一號",
+    "name_en": "Dadu 1",
+    "status": "規劃中",
+    "capacity_mw": null,
+    "capacity_source": null,
+    "precision": "boundary",
+    "boundary_kind": "planned_area",
+    "source_notice": "大肚一號開發計畫公開文件附圖",
+    "source_url": null,
+    "source_page": null,
+    "notice_date": null,
+    "related_notices": [],
+    "note": "開發計畫附圖的「本計畫風場」範圍 4 點；圖註說明第二階段初審時可能依實際設計調整。",
+    "status_note": ""
+   }
+  }
+ ]
+}

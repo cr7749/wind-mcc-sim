@@ -1,0 +1,63 @@
+                                 海軍大氣海洋局航船布告
+                                                                                  中華民國114年5月8日
+68            雲林外海 － 風場完工
+
+依         據   經濟部114年4月28日經授能字第11400575890號函。
+說         明   中能離岸風場已完工，航經該水域船隻請注意避讓。
+位         置   詳如附件。
+關係圖書          0336 - 0356 - 04508
+
+                                                                              海軍大氣海洋局局長
+                                                                              海軍上校 林 倉 玉
+
+
+
+                                    NOTICE to MARINERS
+                 Published by Naval Meteorological & Oceanographic Office, R.O.C.
+
+                                                                                           May-8-2025
+68            Yunlin Offshore – Offshore Wind Farm Completed
+
+Source        Ministry of Economic Affairs, letter No. 11400575890 dated April 28, 2025.
+Details       Zhong Neng Offshore Wind Farm has been Completed. Mariners are advised to navigate
+              with caution in the area.
+Position      See attachment.
+Chart affected    0336 - 0356 - 04508
+
+                                                                            CAPT. Tsang Yu, Lin
+                                                                            Director, NMOO
+
+
+
+
+                                                  1/2
+附件
+Attachment                                                                                       NM 68
+
+A. 風場 (Wind Farm)
+連接下列各點(Joining the following points)：
+點位             WGS84           點位                        WGS84                          符 號
+Point                          Point                                                    Symbol
+ (A)    23°55'41.0"N., 120°11'13.0"E.   (C)   23°52'03.3"N., 120°05'32.6"E.
+ (B)    23°51'37.2"N., 120°08'17.7"E.   (D)   23°56'04.2"N., 120°08'49.5"E.
+
+B. 風機位置 (Wind Turbine)
+點位                WGS84             點位               WGS84                點位             WGS84
+Point                               Point                                 Point
+ZN01A 23°55'56.7"N., 120°08'49.5"E. ZN12B 23°54'24.8"N., 120°09'33.8"E. ZN23D 23°52'31.9"N., 120°08'51.4"E.
+ZN02A 23°55'51.3"N., 120°09'17.3"E. ZN13C 23°54'05.5"N., 120°09'58.2"E. ZN24C 23°52'49.7"N., 120°06'16.8"E.
+ZN03A 23°55'50.4"N., 120°09'46.3"E. ZN14B 23°54'03.4"N., 120°07'16.7"E. ZN25C 23°52'12.2"N., 120°05'49.4"E.
+ZN04B 23°54'49.8"N., 120°10'30.5"E. ZN15B 23°53'56.2"N., 120°07'48.6"E. ZN26C 23°52'03.3"N., 120°06'12.4"E.
+ZN05A 23°55'43.4"N., 120°10'11.0"E. ZN16B 23°53'49.8"N., 120°08'28.0"E. ZN27D 23°51'57.9"N., 120°06'36.7"E.
+ZN06A 23°55'41.2"N., 120°10'39.3"E. ZN17C 23°53'39.1"N., 120°09'01.8"E. ZN28D 23°51'55.1"N., 120°07'01.4"E.
+ZN07A 23°55'38.1"N., 120°11'05.2"E. ZN18D 23°53'17.5"N., 120°09'23.7"E. ZN29D 23°51'49.3"N., 120°07'26.0"E.
+ZN08A 23°55'22.0"N., 120°08'20.9"E. ZN19B 23°53'29.8"N., 120°06'49.1"E. ZN30D 23°51'46.0"N., 120°07'51.3"E.
+ZN09B 23°54'44.8"N., 120°07'51.6"E. ZN20C 23°53'17.4"N., 120°07'20.5"E. ZN31D 23°51'44.0"N., 120°08'16.3"E.
+ZN10A 23°54'38.2"N., 120°08'23.1"E. ZN21C 23°53'12.6"N., 120°07'56.3"E.
+ZN11B 23°54'30.7"N., 120°09'01.2"E. ZN22C 23°53'06.3"N., 120°08'33.6"E.
+
+
+
+
+                                                  2/2
+

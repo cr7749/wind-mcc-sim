@@ -1,0 +1,45 @@
+name: AIS 台中外海覆蓋率測試
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "測試幾分鐘"
+        required: true
+        default: "10"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安裝套件
+        run: pip install websockets
+
+      - name: 執行測試
+        run: python -u ais_test_taichung.py --minutes "${{ inputs.minutes }}" | tee report.txt
+
+      - name: 把報告放到執行結果頁
+        if: always()
+        run: |
+          {
+            echo '## 台中外海 AIS 測試結果'
+            echo '```'
+            sed -n '/測試結束/,$p' report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # 只上傳統計報告。ais_vessels.csv、ais_raw.jsonl 是原始 AIS 資料，
+      # repo 公開時任何人都能下載 artifact，依來源授權不可散布，所以不上傳。
+      - name: 上傳統計報告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ais-report
+          path: report.txt

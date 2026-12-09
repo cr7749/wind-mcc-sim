@@ -1,0 +1,27 @@
+{
+  "port": 3000,
+  "ais": {
+    "url": "wss://ais.openwaters.io/v1/stream",
+    "default_area": "taichung",
+    "areas": {
+      "taichung": { "label": "台中外海", "bbox": [24.0, 119.9, 24.5, 120.6] },
+      "west_tw": { "label": "台灣西部", "bbox": [22.0, 118.5, 25.5, 121.0] }
+    },
+    "reconnect_min_seconds": 2,
+    "reconnect_max_seconds": 60,
+    "max_connects_per_minute": 8
+  },
+  "events": {
+    "farm_buffer_m": 500,
+    "loiter_sog_kn": 1,
+    "loiter_minutes": 15,
+    "signal_lost_minutes": 20,
+    "signal_lost_scope": "farms",
+    "upstream_stale_minutes": 8
+  },
+  "map": {
+    "center": [120.15, 24.15],
+    "zoom": 9,
+    "track_points": 30
+  }
+}

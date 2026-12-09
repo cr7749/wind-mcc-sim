@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>台灣離岸風場 MCC</title>
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">TW OFFSHORE WIND <span>MCC</span></div>
+    <div class="tile"><label>UTC</label><b id="clock-utc">--:--:--</b></div>
+    <div class="tile"><label>台灣</label><b id="clock-tpe">--:--:--</b></div>
+    <div class="tile status" id="upstream" data-state="critical">
+      <label>AIS 上游</label><b><i class="lamp"></i><span id="upstream-text">未連線</span></b>
+    </div>
+    <div class="tile"><label>訊息/秒</label><b id="rate">0.0</b></div>
+    <div class="tile"><label>船數（範圍內／全部）</label><b id="count">0 / 0</b></div>
+    <div class="tile"><label>最後收到資料</label><b id="last-data">—</b></div>
+    <div class="tile area">
+      <label>訂閱範圍</label>
+      <div class="seg" id="area-switch"></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="tile limits" id="limits" title="Open Waters 匿名連線限制"></div>
+  </header>
+
+  <aside id="left" class="panel">
+    <h2>風場 <small id="farm-count"></small></h2>
+    <ul id="farm-list" class="list"></ul>
+    <h2>圖層</h2>
+    <div id="layer-toggles" class="toggles"></div>
+    <div class="legend" id="legend"></div>
+    <section class="notice" aria-labelledby="notice-title">
+      <h2 id="notice-title">使用聲明</h2>
+      <ul>
+        <li><b>僅供個人學習</b>，非商業用途。</li>
+        <li>AIS 由瀏覽器即時向 Open Waters AIS 取得（台灣附近多為 AISHub 來源），依各來源授權使用。<b>禁止擷取、轉載或散布</b>；本站不儲存、不提供下載。</li>
+        <li>每筆資料的 source 與來源聲明照原樣顯示。</li>
+        <li>資料可能延遲、缺漏或錯誤，<b>不可作為航行或安全決策依據</b>。</li>
+        <li>風場範圍整理自公開的航船布告與開發文件，非官方圖資。</li>
+      </ul>
+    </section>
+  </aside>
+
+  <main id="map"></main>
+
+  <aside id="right" class="panel">
+    <h2>船舶 <small id="vessel-count"></small></h2>
+    <div class="vessel-tools">
+      <input id="vessel-search" type="search" placeholder="搜尋 MMSI 或船名">
+      <select id="vessel-sort">
+        <option value="recent">最近更新</option>
+        <option value="distance">距地圖中心</option>
+        <option value="type">船型</option>
+        <option value="name">船名</option>
+      </select>
+    </div>
+    <ul id="vessel-list" class="list vessels"></ul>
+    <section id="vessel-detail" hidden></section>
+  </aside>
+
+  <footer id="events" class="panel">
+    <div class="events-head">
+      <h2>事件記錄</h2>
+      <div id="event-filters" class="filters"></div>
+      <button id="event-clear" type="button">清除</button>
+    </div>
+    <ol id="event-list"></ol>
+  </footer>
+
+  <div id="tooltip" hidden></div>
+  <script src="vendor/maplibre-gl/maplibre-gl.js"></script>
+  <script src="geo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

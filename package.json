@@ -1,0 +1,15 @@
+{
+  "name": "tw-offshore-wind-mcc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "台灣離岸風場 MCC 監控網站（個人 DEMO，本機執行）",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "maplibre-gl": "^5.0.0"
+  }
+}

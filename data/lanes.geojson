@@ -1,0 +1,439 @@
+{
+ "type": "FeatureCollection",
+ "name": "lanes",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.207,
+       24.166
+      ],
+      [
+       120.15,
+       24.142
+      ],
+      [
+       120.006,
+       23.957
+      ],
+      [
+       119.987,
+       23.883
+      ],
+      [
+       119.927,
+       23.913
+      ],
+      [
+       120.154,
+       24.207
+      ],
+      [
+       120.207,
+       24.166
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "northbound",
+    "name": "北向巷道",
+    "name_en": "Northbound traffic lane",
+    "kind": "lane",
+    "point_ids": [
+     1,
+     5,
+     6,
+     7,
+     8,
+     2
+    ],
+    "precision": "boundary",
+    "note": "",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.14,
+       24.218
+      ],
+      [
+       119.911,
+       23.922
+      ],
+      [
+       119.879,
+       23.938
+      ],
+      [
+       120.112,
+       24.239
+      ],
+      [
+       120.14,
+       24.218
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "southbound",
+    "name": "南向巷道",
+    "name_en": "Southbound traffic lane",
+    "kind": "lane",
+    "point_ids": [
+     3,
+     9,
+     10,
+     4
+    ],
+    "precision": "boundary",
+    "note": "",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.154,
+       24.207
+      ],
+      [
+       119.927,
+       23.913
+      ],
+      [
+       119.911,
+       23.922
+      ],
+      [
+       120.14,
+       24.218
+      ],
+      [
+       120.154,
+       24.207
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "separation",
+    "name": "分隔區",
+    "name_en": "Separation zone",
+    "kind": "separation_zone",
+    "point_ids": [
+     2,
+     8,
+     9,
+     3
+    ],
+    "precision": "boundary",
+    "note": "指南只列出 (2)(8)(3) 三點；補上南向巷道東界的 (9) 以閉合分隔區（同一份指南的共用點位）。",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.1881667,
+       24.121
+      ],
+      [
+       120.048,
+       23.94
+      ],
+      [
+       120.0308333,
+       23.8725
+      ],
+      [
+       119.987,
+       23.883
+      ],
+      [
+       120.006,
+       23.957
+      ],
+      [
+       120.15,
+       24.142
+      ],
+      [
+       120.207,
+       24.166
+      ],
+      [
+       120.1881667,
+       24.121
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "east_buffer",
+    "name": "東側緩衝區",
+    "name_en": "East traffic buffer zone",
+    "kind": "buffer_zone",
+    "point_ids": [
+     12,
+     13,
+     14,
+     7,
+     6,
+     5,
+     1
+    ],
+    "precision": "boundary",
+    "note": "",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.112,
+       24.239
+      ],
+      [
+       119.879,
+       23.938
+      ],
+      [
+       119.8551667,
+       23.9505
+      ],
+      [
+       120.0911667,
+       24.2555
+      ],
+      [
+       120.112,
+       24.239
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "west_buffer",
+    "name": "西側緩衝區",
+    "name_en": "West traffic buffer zone",
+    "kind": "buffer_zone",
+    "point_ids": [
+     4,
+     10,
+     15,
+     11
+    ],
+    "precision": "boundary",
+    "note": "指南只列出 (4)(15)(11) 三點；補上南向巷道西界的 (10) 以閉合緩衝區（同一份指南的共用點位）。",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0911667,
+      24.3333333
+     ],
+     [
+      120.0911667,
+      24.2555
+     ]
+    ]
+   },
+   "properties": {
+    "id": "report_T",
+    "name": "T 報告線",
+    "name_en": "Reporting line T",
+    "kind": "reporting_line",
+    "precision": "boundary",
+    "note": "",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0911667,
+      24.3333333
+     ],
+     [
+      120.3833333,
+      24.3333333
+     ]
+    ]
+   },
+   "properties": {
+    "id": "report_N",
+    "name": "N 報告線",
+    "name_en": "Reporting line N",
+    "kind": "reporting_line",
+    "precision": "boundary",
+    "note": "",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.3833333,
+      24.3333333
+     ],
+     [
+      120.3833333,
+      24.0995
+     ]
+    ]
+   },
+   "properties": {
+    "id": "report_C",
+    "name": "C 報告線",
+    "name_en": "Reporting line C",
+    "kind": "reporting_line",
+    "precision": "boundary",
+    "note": "",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.75,
+      23.8
+     ],
+     [
+      119.75,
+      23.9971667
+     ]
+    ]
+   },
+   "properties": {
+    "id": "report_P",
+    "name": "P 報告線",
+    "name_en": "Reporting line P",
+    "kind": "reporting_line",
+    "precision": "boundary",
+    "note": "",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.75,
+      23.8
+     ],
+     [
+      120.0945,
+      23.8
+     ]
+    ]
+   },
+   "properties": {
+    "id": "report_S",
+    "name": "S 報告線",
+    "name_en": "Reporting line S",
+    "kind": "reporting_line",
+    "precision": "boundary",
+    "note": "",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0945,
+      23.8
+     ],
+     [
+      120.0945,
+      23.8671667
+     ]
+    ]
+   },
+   "properties": {
+    "id": "report_M",
+    "name": "M 報告線",
+    "name_en": "Reporting line M",
+    "kind": "reporting_line",
+    "precision": "boundary",
+    "note": "",
+    "source_notice": "114 年第 142 號航船布告",
+    "source_url": "https://navy.mnd.gov.tw/Files/Others/25-142(%E6%B0%91).pdf",
+    "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=64100",
+    "notice_date": "2025-08-29"
+   }
+  }
+ ]
+}

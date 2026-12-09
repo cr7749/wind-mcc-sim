@@ -1,0 +1,50 @@
+name: 部署網站到 GitHub Pages
+
+# 推到 main 時自動部署；也可在 Actions 頁手動執行。
+# 第一次使用前：Settings → Pages → Source 選「GitHub Actions」。
+# 只有公開 repo（GitHub Free）能用 Pages；repo 改成私人時網站會下線。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 安裝 MapLibre
+        run: npm ci
+
+      - name: 組出網站檔案
+        run: |
+          mkdir -p _site/data _site/vendor/maplibre-gl
+          cp -r public/. _site/
+          cp config.json _site/
+          cp data/windfarms.geojson data/turbines.geojson data/lanes.geojson _site/data/
+          cp node_modules/maplibre-gl/dist/maplibre-gl.js node_modules/maplibre-gl/dist/maplibre-gl.css _site/vendor/maplibre-gl/
+          ls -R _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

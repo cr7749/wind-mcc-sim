@@ -1,0 +1,95 @@
+                                       無（本件屬一般公開資訊）
+                                          UNCLASSIFIED
+
+
+
+
+                                 海軍大氣海洋局航船布告
+                                                                                   中華民國115年1月20日
+11 (暫)        臺灣西部海域 －新增虛擬浮標
+
+依         據   交通部航港局中部航務中心115年1月12日中安字第1153210083A號函。
+說         明   1. 下列位置新增虛擬浮標。
+              2. 佈放時間：115年1月20日起至116年12月31日。
+位         置   詳如附件。
+關係圖書          0356
+
+                                                                                海軍大氣海洋局局長
+                                                                                海軍上校 劉 得 凰
+
+
+
+                                     NOTICE to MARINERS
+                 Published by Naval Meteorological & Oceanographic Office, R.O.C.
+
+                                                                                           Jan-20-2026
+11 (T)        Taiwan West Waters – Virtual Buoy Established
+
+Source        Central Taiwan Maritime Affairs Center, Maritime and Port Bureau, MOTC, letter No.
+              1153210083A dated January 12, 2026.
+Details       1. Eleven virtual buoys have been established at the following positions.
+              2. Deployment date：From January 20, 2026 to December 31, 2027.
+Position      See attachment.
+Chart affected    0356
+
+                                                                             CAPT. Te Huang, Liu
+                                                                             Director, NMOO
+
+
+
+
+                                                   1/2
+                              無（本件屬一般公開資訊）
+                                 UNCLASSIFIED
+
+附件
+Attachment                                                                          NM 11
+
+
+新增虛擬浮標 (Virtual Buoys Established)：
+點位           名 稱                     位置                        類型              符號
+Point        Name             Position (WGS84)                 Type           Symbol
+        渢妙第一期 1 號浮標                                        東基點浮標
+ 1                       24°24'46.9"N.,120°09'33.8"E.                             V-AIS
+        FEM1 Buoy #1                                    East Cardinal Buoy
+
+        渢妙第一期 2 號浮標                                         特殊浮標                   V-AIS
+ 2                       24°24'55.7"N.,120°09'07.5"E.                          
+
+        FEM1 Buoy #2                                    Special Mark Buoy
+        渢妙第一期 3 號浮標                                        北基點浮標
+ 3                       24°24'56.7"N.,120°04'45.9"E                              V-AIS
+        FEM1 Buoy #3                                    North Cardinal Buoy
+        渢妙第一期 4 號浮標                                         特殊浮標
+ 4                       24°24'57.4"N.,120°00'24.4"E.                             V-AIS
+        FEM1 Buoy #4                                    Special Mark Buoy
+        渢妙第一期 5 號浮標                                       西基點浮標
+ 5                       24°24'40.1"N.,120°00'19.9"E.                             V-AIS
+        FEM1 Buoy #5                                    West Cardinal Buoy
+        渢妙第一期 6 號浮標
+ 6                       24°22'57.8"N.,120°04'05.3"E.
+        FEM1 Buoy #6                                        特殊浮標
+                                                                                  V-AIS
+
+        渢妙第一期 7 號浮標                                     Special Mark Buoy
+ 7                       24°21'16.0"N.,120°07'50.9"E.
+        FEM1 Buoy #7
+        渢妙第一期 8 號浮標                                        南基點浮標
+ 8                       24°21'13.5"N.,120°08'32.0"E.                             V-AIS
+        FEM1 Buoy #8                                    South Cardinal Buoy
+        渢妙第一期 9 號浮標
+ 9                       24°21'43.6"N.,120°08'40.7"E.
+        FEM1 Buoy #9
+        渢妙第一期 10 號浮標                                        特殊浮標                   V-AIS
+ 10                      24°23'00.2"N.,120°09'02.9"E.                          
+
+        FEM1 Buoy #10                                   Special Mark Buoy
+        渢妙第一期 11 號浮標
+ 11                      24°24'01.3"N.,120°09'20.6"E.
+        FEM1 Buoy #11
+
+
+
+
+                                         2/2
+
