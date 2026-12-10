@@ -41,7 +41,7 @@ jobs:
           mkdir -p _site/data _site/vendor/maplibre-gl
           cp -r public/. _site/
           cp config.json _site/
-          cp data/windfarms.geojson data/turbines.geojson data/lanes.geojson data/cables.geojson _site/data/
+          cp data/windfarms.geojson data/turbines.geojson data/lanes.geojson data/cables.geojson data/grid.geojson data/power.json data/potential.geojson _site/data/
           cp node_modules/maplibre-gl/dist/maplibre-gl.js node_modules/maplibre-gl/dist/maplibre-gl.css _site/vendor/maplibre-gl/
           ls -R _site
 

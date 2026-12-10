@@ -6,7 +6,7 @@ const Met = (() => {
   const MARINE = "https://marine-api.open-meteo.com/v1/marine";
   const THUNDER = new Set([95, 96, 99]); // WMO 天氣代碼：雷雨
   const DIRS = ["北", "東北", "東", "東南", "南", "西南", "西", "西北"];
-  const st = { at: 0, by: {}, err: "", timer: null, markers: [], flags: {}, first: true };
+  const st = { at: 0, by: {}, err: "", timer: null, markers: [], flags: {}, first: true, listeners: [] };
 
   const cfg = () => ({ refresh_minutes: 30, wave_height_m: 2, wind_speed_ms: 15, gust_ms: 20, thunder_hours: 3, current_kn: 2, ...(S.cfg.metocean || {}) });
   const KN = 1.943844; // m/s → 節
@@ -59,6 +59,7 @@ const Met = (() => {
       st.at = Date.now(); st.err = "";
       checkThresholds();
       renderMarkers();
+      for (const fn of st.listeners) fn();
     } catch (e) {
       st.err = String(e.message || e);
       if (st.first) addEvent("met_err", { text: `抓不到 Open-Meteo 海氣象（${st.err}），2 分鐘後自動再試` });
@@ -197,5 +198,9 @@ const Met = (() => {
     });
   }
 
-  return { start, tipHtml, setVisible };
+  // 給電力流向用：逐時預報（t 為台灣時間、ws100 為 100 m 風速），以及更新時通知
+  const series = (id) => st.by[id]?.h || null;
+  const onUpdate = (fn) => st.listeners.push(fn);
+
+  return { start, tipHtml, setVisible, series, onUpdate };
 })();

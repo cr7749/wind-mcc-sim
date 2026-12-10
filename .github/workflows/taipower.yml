@@ -1,0 +1,68 @@
+name: 抓台電風力即時發電量
+
+# 每 30 分鐘抓一次台電「各機組發電量即時資訊」的風力機組，覆蓋推到 data 分支的 taipower_wind.json。
+# 網站（GitHub Pages）從 raw.githubusercontent.com 讀這個檔，不必重新部署網站。
+# - data 分支每次都是單一 commit（強制覆蓋），不留歷史，也不影響 main。
+# - GitHub 排程常晚 5–20 分鐘，忙的時候偶爾整次跳過；網頁資料超過 75 分鐘就改用推估。
+# - 公開 repo 60 天沒有任何 commit，GitHub 會自動停用排程，到 Actions 頁按「Enable workflow」即可恢復。
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: taipower
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            lib
+            tools
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 抓台電資料
+        run: |
+          mkdir -p out
+          URL=$(node -p 'require("./lib/taipower").TAIPOWER_URL')
+          # 連線逾時 30 秒、最多重試 3 次；失敗時印出連線細節，方便判斷是不是台電擋了 GitHub 的機器
+          if ! curl -sS --fail --connect-timeout 30 --max-time 60 --retry 3 --retry-delay 10 --retry-all-errors \
+                 -A "Mozilla/5.0 (wind-mcc-sim)" -o out/raw.json "$URL"; then
+            echo "::group::連線診斷"
+            getent hosts service.taipower.com.tw || echo "DNS 查不到"
+            curl -v --connect-timeout 30 --max-time 40 -o /dev/null "$URL" 2>&1 | grep -E "Trying|Connected|connect|SSL|HTTP/|timed out|reset|refused" || true
+            echo "::endgroup::"
+            echo "::error::連不上台電（多次重試仍失敗）。若診斷顯示連線逾時或被重設，代表台電擋了 GitHub Actions 的機器。"
+            exit 1
+          fi
+          node tools/fetch_taipower.js out/taipower_wind.json --from out/raw.json
+          rm out/raw.json
+
+      - name: 覆蓋推到 data 分支
+        working-directory: out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cat > README.md <<'EOF'
+          # 台電風力即時發電量（自動產生）
+
+          由 main 分支的 `.github/workflows/taipower.yml` 每 30 分鐘覆蓋一次，不要手動修改。
+          來源：台灣電力公司「各機組發電量即時資訊」（政府資料開放平台）。
+          EOF
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add taipower_wind.json README.md
+          git commit -q -m "台電風力即時發電量 $(node -p 'require("./taipower_wind.json").time')"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" data

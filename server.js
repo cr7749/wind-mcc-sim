@@ -1,4 +1,4 @@
-// 本機靜態伺服器：只提供網頁、GeoJSON、設定檔與 MapLibre。
+// 本機靜態伺服器：提供網頁、GeoJSON、設定檔與 MapLibre，另外代抓台電即時發電量（/api/taipower-wind）。
 // AIS 資料由瀏覽器直接連 Open Waters，不經過這裡。只綁 127.0.0.1，不對外。
 const http = require("http");
 const fs = require("fs");
@@ -20,9 +20,32 @@ const TYPES = {
   ".svg": "image/svg+xml", ".map": "application/json",
 };
 
+// 台電即時發電量：台電沒開 CORS，瀏覽器不能直接抓，所以由本機伺服器代抓，只回風力機組，快取 5 分鐘。
+// GitHub Pages 沒有這個路徑，網頁改讀排程抓到 data 分支的檔案（.github/workflows/taipower.yml）。
+const { fetchWind } = require("./lib/taipower");
+const tp = { at: 0, body: null, pending: null };
+async function taipowerWind() {
+  if (tp.body && Date.now() - tp.at < 5 * 60000) return tp.body;
+  if (!tp.pending) {
+    tp.pending = fetchWind().then((d) => {
+      tp.body = JSON.stringify(d);
+      tp.at = Date.now();
+      return tp.body;
+    }).finally(() => { tp.pending = null; });
+  }
+  return tp.pending;
+}
+
 http.createServer((req, res) => {
   const url = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
   if (url === "/config.json") return send(res, path.join(ROOT, "config.json"));
+  if (url === "/api/taipower-wind") {
+    taipowerWind().then(
+      (body) => res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache" }).end(body),
+      (e) => res.writeHead(502, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify({ error: String(e.message || e) })),
+    );
+    return;
+  }
   for (const [prefix, dir] of ROUTES) {
     if (!url.startsWith(prefix)) continue;
     const rel = url.slice(prefix.length) || "index.html";
