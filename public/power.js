@@ -31,13 +31,23 @@ const Power = (() => {
     }
     return s / w;
   }
+  // 台數 × 型錄額定 和登記裝置容量常有 1–3% 落差（例如彰芳、西島每台登記 9.6 MW；大彰化東南 75 台 605.2 MW），
+  // 以登記容量（台電、能源署）為準，整條功率曲線等比例調整
+  function nameplateMw(fid) {
+    const c = st.power.farms[fid];
+    return c.units.reduce((s, [m, n]) => s + n * st.power.models[m].rated_kw, 0) / 1000;
+  }
+  function capScale(fid) {
+    const cap = farmProp(fid)?.capacity_mw, np = nameplateMw(fid);
+    return cap && np ? cap / np : 1;
+  }
   function estimate(fid, v100) {
     const c = st.power.farms[fid];
     if (!c || v100 == null) return null;
     let kw = 0;
     for (const [model, n] of c.units) kw += n * turbineKw(st.power.models[model], v100);
     const cap = farmProp(fid)?.capacity_mw;
-    return Math.min((kw / 1000) * (1 - LOSS), cap || Infinity);
+    return Math.min((kw / 1000) * capScale(fid) * (1 - LOSS), cap || Infinity);
   }
 
   // 100 m 風速：Met 的逐時預報（第 0 筆是目前這個整點），在相鄰兩小時之間內插
@@ -194,6 +204,8 @@ const Power = (() => {
       const s = st.power.models[m];
       return `${k} × ${esc(m)}（${num(s.rated_kw / 1000, s.rated_kw % 1000 ? 1 : 0)} MW、轉子 ${s.rotor_m} m）`;
     }).join("<br>");
+    const np = nameplateMw(fid), adj = cap && Math.abs(cap / np - 1) > 0.002
+      ? `<br><small>台數 × 額定 ${num(np, 1)} MW，登記容量 ${num(cap, 1)} MW；推估依登記容量等比例調整</small>` : "";
     const pct = (mw) => (cap ? `（${num((mw / cap) * 100)}%）` : "");
     let line;
     if (n.src === "taipower") {
@@ -208,7 +220,7 @@ const Power = (() => {
     const g = st.grid.features.find((f) => f.properties.kind === "grid_point" && f.properties.id === c.grid)?.properties;
     return `<div class="met-tip pw-tip">
       <div>${line}</div>
-      <div>機型：${models}</div>
+      <div>機型：${models}${adj}</div>
       <div>併網點：${esc(c.grid)}${g ? `（${g.kv} kV）` : ""}・${BASIS[c.grid_basis] || ""}</div>
       ${spark(fid)}
       <span class="met-src">${c.taipower?.length ? `台電機組：${esc(c.taipower.join("、"))}${c.taipower_share_with ? "（與" + esc(farmProp(c.taipower_share_with)?.name || "") + "合計，依風機數拆分）" : ""}・` : ""}${st.rtErr ? esc(st.rtErr) + "・" : ""}推估＝Open-Meteo 100 m 風速 × 機型功率曲線，非實測</span></div>`;
