@@ -169,6 +169,8 @@ def main():
     ap.add_argument("farms", nargs="+")
     ap.add_argument("--validate", action="store_true", help="和官方座標比對，不寫檔")
     a = ap.parse_args()
+    # build_sat 只裁運轉中、施工中的風場；偵測時連規劃中、暫停開發的也要能查（確認場址上是否已有結構物）
+    B.STATUSES = ("運轉中", "施工中", "開發中", "規劃中", "暫停開發")
     farms = B.load_farms()
     geoms = farm_geoms()
     tbs = json.load(open(os.path.join(ROOT, "data", "turbines.geojson"), encoding="utf-8"))["features"]

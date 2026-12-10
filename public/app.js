@@ -779,7 +779,22 @@ function farmTip(p) {
   return `<b>${esc(p.name)}</b><span>${p.status}・${esc(capText(p))}` +
     (p.capacity_source_name ? `<br>容量來源：${esc(p.capacity_source_name)}` : "") +
     (p.capacity_note ? `<br>${esc(p.capacity_note)}` : "") +
-    `<br>範圍來源：${esc(p.source_notice)}` + Sat.tipHtml(p.id) + `</span>` + Met.tipHtml(p.id);
+    `<br>範圍來源：${esc(p.source_notice)}` + cableLine(p) + Sat.tipHtml(p.id) + `</span>` + Met.tipHtml(p.id);
+}
+// 風場提示框的海纜摘要：沒有陣列海纜的風場說明原因（不是漏畫，是沒有公開座標）
+function cableLine(p) {
+  if (!["運轉中", "施工中"].includes(p.status)) return "";
+  if (p.id === "formosa1") return "<br>海纜：各組串接風機後直接上岸（沒有海上變電站，不分陣列／輸出）";
+  const n = { export: 0, array: 0, area: 0 };
+  for (const f of S.cables.features) {
+    const q = f.properties;
+    if (q.farm_id !== p.id && !(p.id === "xidao" && q.farm_id === "changfang")) continue;
+    n[q.kind === "corridor" || q.kind === "cable_area" ? "area" : q.kind]++;
+  }
+  const parts = [n.export && `輸出 ${n.export} 條`, n.area && "公告路廊／範圍", n.array && `陣列 ${n.array} 段`].filter(Boolean);
+  return `<br>海纜：${parts.join("、") || "—"}` +
+    (n.array ? (p.id === "gc_sw" ? "（只有二階；一階只公告路廊）" : "")
+      : "<br><small>陣列海纜在航船布告與業者通報裡都沒有逐條座標，所以地圖上沒畫</small>");
 }
 const CABLE_KIND = { export: "輸出海纜", array: "陣列海纜", corridor: "海纜路廊（僅公告範圍）", cable_area: "海纜施工範圍" };
 function cableTip(p) {
