@@ -1,19 +1,25 @@
 // 電力流向：風場 → 輸出海纜 → 上岸點 → 併網點，線越粗、光點越多＝發電量越大。
-// 發電量優先用台電「各機組發電量即時資訊」（本機伺服器代抓，/api/taipower-wind；GitHub Pages 沒有這個路徑），
+// 發電量優先用台電「各機組發電量即時資訊」：本機版由伺服器代抓（/api/taipower-wind，約 10 分鐘新）；
+// GitHub Pages 沒有這個路徑，改讀排程每 30 分鐘抓到 data 分支的檔案（.github/workflows/taipower.yml）。
 // 沒有的風場用 Open-Meteo 100 m 風速 × 各機型功率曲線推估（非實測）。
 // 功率曲線：P = ½ρAC_pv³，最高到額定功率，切入以下、切出以上為 0；A 由各機型轉子直徑算，所以不同機型（比功率不同）
 // 在中等風速下差很多。風速從 100 m 依輪轂高度以 1/9 次方修正，再對 ±3.5%×k 的風速分散取平均（亂流、尾流、場內差異），
 // 最後扣 8% 損失（尾流、電氣）。係數用 2026-12-10 一個時間點和台電即時值粗略比對過，只能看大概。
 const Power = (() => {
   const RHO = 1.225, CP = 0.45, SHEAR = 0.11, SPREAD = 0.035, LOSS = 0.08;
-  const TP_URL = "api/taipower-wind", TP_REFRESH_MIN = 5, TP_STALE_MIN = 40;
+  // 依序試：本機代抓 → data 分支排程檔；stale＝資料時間超過幾分鐘就不用、改推估
+  const TP_SOURCES = [
+    { url: "api/taipower-wind", stale: 40, label: "本機代抓" },
+    { url: "https://raw.githubusercontent.com/cr7749/wind-mcc-sim/data/taipower_wind.json", stale: 75, label: "排程每 30 分鐘抓", bust: true },
+  ];
+  const TP_REFRESH_MIN = 5;
   const COLOR = "#ffe08a";
   const BASIS = {
     official: "官方資料",
     landing: "推估（輸出海纜上岸處最近的併網點）",
     estimate: "推估（未查證）",
   };
-  const st = { power: null, grid: null, farms: {}, rt: null, rtErr: "", rtAt: 0, now: {}, on: true, raf: 0, canvas: null, ctx: null, routes: [] };
+  const st = { power: null, grid: null, farms: {}, rt: null, rtErr: "", rtAt: 0, rtSrc: null, noLocal: false, now: {}, on: true, raf: 0, canvas: null, ctx: null, routes: [] };
 
   const num = (x, d = 0) => (x == null || Number.isNaN(x) ? "—" : x.toLocaleString("zh-TW", { maximumFractionDigits: d, minimumFractionDigits: d }));
   const unitName = (s) => s.replace(/[（(].*?[)）]/g, "").trim();
@@ -63,7 +69,7 @@ const Power = (() => {
   function realMw(fid) {
     const c = st.power.farms[fid], rt = st.rt;
     if (!rt || !c.taipower?.length) return null;
-    if (Date.now() - Date.parse(rt.time + "+08:00") > TP_STALE_MIN * 60000) return null;
+    if (rtAge() > st.rtSrc.stale) return null;
     let mw = 0, found = false;
     const notes = [];
     for (const name of c.taipower) {
@@ -81,16 +87,27 @@ const Power = (() => {
     }
     return { mw, notes };
   }
+  const rtAge = () => (st.rt ? (Date.now() - Date.parse(st.rt.time + "+08:00")) / 60000 : Infinity);
   async function loadTaipower() {
-    try {
-      const r = await fetch(TP_URL, { cache: "no-store" });
-      if (r.status === 404) throw new Error("這個網站沒有台電即時資料（只有本機版 npm start 有）");
-      const d = await r.json();
-      if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
-      st.rt = d; st.rtErr = ""; st.rtAt = Date.now();
-    } catch (e) {
-      st.rtErr = String(e.message || e);
+    const errs = [];
+    for (const src of TP_SOURCES) {
+      if (src === TP_SOURCES[0] && st.noLocal) continue;
+      try {
+        const url = src.bust ? `${src.url}?t=${Math.floor(Date.now() / 300000)}` : src.url;
+        const r = await fetch(url, { cache: "no-store" });
+        if (r.status === 404 && src === TP_SOURCES[0]) { st.noLocal = true; continue; } // GitHub Pages：沒有本機代抓
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+        if (!d.time || !Array.isArray(d.units)) throw new Error("格式不對");
+        st.rt = d; st.rtSrc = src; st.rtAt = Date.now();
+        st.rtErr = rtAge() > src.stale ? `台電資料 ${d.time.slice(11, 16)} 已超過 ${src.stale} 分鐘沒更新，改用推估` : "";
+        update();
+        return;
+      } catch (e) {
+        errs.push(`${src.label}：${e.message || e}`);
+      }
     }
+    st.rtErr = `抓不到台電即時資料（${errs.join("；")}），改用推估`;
     update();
   }
 
@@ -209,7 +226,7 @@ const Power = (() => {
     const pct = (mw) => (cap ? `（${num((mw / cap) * 100)}%）` : "");
     let line;
     if (n.src === "taipower") {
-      line = `發電 <strong>${num(n.mw, 1)}</strong> MW${pct(n.mw)}・台電即時 ${esc(st.rt.time.slice(11, 16))}` +
+      line = `發電 <strong>${num(n.mw, 1)}</strong> MW${pct(n.mw)}・台電 ${esc(st.rt.time.slice(11, 16))}（${num(rtAge())} 分鐘前，${esc(st.rtSrc.label)}）` +
         (n.est != null ? `<br><small>同時間推估 ${num(n.est)} MW</small>` : "") +
         (n.real.notes.length ? `<br><em>${esc(n.real.notes.join("；"))}</em>` : "");
     } else if (n.src === "estimate") {
