@@ -231,8 +231,16 @@ const Power = (() => {
     return `<b>${esc(p.farm)} → ${esc(p.grid)}</b><span>${n.src === "none" ? "施工中，尚未發電" : `${num(n.mw)} MW・${n.src === "taipower" ? "台電即時" : "推估"}`}` +
       `<br>路線：${via}，上岸後直線接到併網點（陸上路徑示意）<br>併網點：${BASIS[p.grid_basis] || ""}</span>`;
   }
+  // 廊道外圍與案場範圍的提示；案場範圍的屬性少，從同一條廊道的外圍補
   function corridorTip(p) {
-    return `<b>${esc(p.name)}${p.zone ? " " + esc(p.zone) : ""}</b><span>共同上岸廊道（規劃）<br>來源：${esc(p.source)}</span>`;
+    const outer = p.kind === "corridor" ? p : st.grid.features.find((f) => f.properties.kind === "corridor" && f.properties.name === p.name && f.properties.zone === p.zone)?.properties || p;
+    const br = (a, b) => (a || b ? `<br>彩虹橋：實際可用 ${esc(String(a || "—"))}・台電規劃 ${esc(String(b || "—"))}（每座約可上岸 500–600 MW）` : "");
+    return `<b>${esc(p.name)}${p.zone ? " " + esc(p.zone) : ""}${p.kind === "corridor_lane" ? `・案場 ${p.lane}` : ""}</b><span>共同上岸廊道（台電規劃）` +
+      `<br>可供 ${outer.lanes} 家案場、上岸端寬約 ${num(outer.shore_m)} m、20 m 等深線寬約 ${num(outer.isobath_m)} m、長約 ${outer.length_km} km` +
+      (outer.grid_points ? `<br>對應併網點：${esc(outer.grid_points)}` : "") + br(outer.bridges_actual, outer.bridges_planned) +
+      (outer.extra_landing ? `<br>${esc(outer.extra_landing)}` : "") +
+      `<br><small>範圍：上岸端到 20 m 等深線，海纜間距加大到 3 倍水深，所以呈扇形</small>` +
+      `<br><small>來源：${esc(p.source)}</small></span>`;
   }
 
   // ---------------------------------------------------------------- 開關、啟動
@@ -260,10 +268,15 @@ const Power = (() => {
   // 地圖圖層（加在海纜下面、風機上面的位置由 app.js 決定）
   const MW = ["coalesce", ["get", "mw"], 0];
   const layers = () => [
+    // 共同廊道：外圍淡色、各案場（一家開發商一條）較深、竹南的分區邊界用虛線
     { id: "corridors-fill", type: "fill", source: "grid", filter: ["==", ["get", "kind"], "corridor"],
-      paint: { "fill-color": COLOR, "fill-opacity": 0.12 }, layout: { visibility: "none" } },
+      paint: { "fill-color": COLOR, "fill-opacity": 0.07 }, layout: { visibility: "none" } },
+    { id: "corridors-lane", type: "fill", source: "grid", filter: ["==", ["get", "kind"], "corridor_lane"],
+      paint: { "fill-color": COLOR, "fill-opacity": 0.3 }, layout: { visibility: "none" } },
     { id: "corridors-line", type: "line", source: "grid", filter: ["==", ["get", "kind"], "corridor"],
-      paint: { "line-color": COLOR, "line-width": 1.2, "line-dasharray": [3, 2] }, layout: { visibility: "none" } },
+      paint: { "line-color": COLOR, "line-width": 1.2 }, layout: { visibility: "none" } },
+    { id: "corridors-boundary", type: "line", source: "grid", filter: ["==", ["get", "kind"], "corridor_boundary"],
+      paint: { "line-color": COLOR, "line-width": 1, "line-opacity": 0.6, "line-dasharray": [3, 2] }, layout: { visibility: "none" } },
     { id: "power-routes", type: "line", source: "grid", filter: ["all", ["==", ["get", "kind"], "route"], ["!=", ["get", "grid_basis"], "estimate"]],
       paint: { "line-color": COLOR, "line-opacity": 0.35, "line-width": ["interpolate", ["linear"], MW, 0, 0.8, 300, 2.5, 900, 5] },
       layout: { "line-join": "round", "line-cap": "round" } },
