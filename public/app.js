@@ -14,6 +14,7 @@ const TOUCH = matchMedia("(hover: none)").matches;
 // ------------------------------------------------------------------ 船型分類
 // 地圖上的點是「所有配對都要分得開」的情境，依 dataviz 規則最多 3 色，其餘併入灰色「其他」。
 const CABLE_COLOR = cssVar("--cable");
+const SAT_TURBINE = "#d9b98c"; // 衛星影像偵測的風機（非官方座標）
 const SHIP_CATS = {
   merchant: { label: "商船（貨／油輪）", color: cssVar("--ship-merchant") },
   fishing: { label: "漁船", color: cssVar("--ship-fishing") },
@@ -143,7 +144,7 @@ function buildMap() {
         },
         farms: { type: "geojson", data: S.farms, attribution: "風場：經濟部能源署許可場址座標（國家海洋資料庫及共享平台）；容量：經濟部能源署" },
         cables: { type: "geojson", data: S.cables, attribution: "海纜：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報" },
-        turbines: { type: "geojson", data: S.turbines, attribution: "風機：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報" },
+        turbines: { type: "geojson", data: S.turbines, attribution: "風機：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報；彰芳、西島為 Sentinel-2 影像偵測（非官方，Contains modified Copernicus Sentinel data）" },
         lanes: { type: "geojson", data: S.lanes },
         tracks: { type: "geojson", data: fc([]) },
         vessels: { type: "geojson", data: fc([]), attribution: 'AIS：<a href="https://openwaters.io/ais/" target="_blank">Open Waters AIS</a>；Data: <a href="https://www.aishub.net" target="_blank">AISHub contributors</a>（各筆來源見 source；僅供個人學習，禁止散布）' },
@@ -186,7 +187,8 @@ function buildMap() {
         { id: "cables-export", type: "line", source: "cables", filter: ["==", ["get", "kind"], "export"],
           paint: { "line-color": CABLE_COLOR, "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 2.5] } },
         { id: "turbines", type: "circle", source: "turbines",
-          paint: { "circle-color": "#c2c2c2", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 3.5], "circle-opacity": 0.8 } },
+          paint: { "circle-color": ["match", ["get", "precision"], "satellite_detected", SAT_TURBINE, "#c2c2c2"],
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 3.5], "circle-opacity": 0.8 } },
         { id: "tracks", type: "line", source: "tracks",
           paint: { "line-color": ["get", "color"], "line-width": 1.5, "line-opacity": 0.45 } },
         { id: "atons", type: "circle", source: "atons",
@@ -275,7 +277,8 @@ function buildMap() {
     Object.values(SHIP_CATS).map((c) => `<div><i class="sw arrow" style="background:${c.color}"></i>${c.label}</div>`).join("") +
     `<div><i class="sw dot" style="background:#9c9c9c"></i>圓點＝靜止或無航向；箭頭＝依 COG 旋轉</div>
      <div><i class="sw" style="background:${cssVar("--farm")};opacity:.5"></i>風場（實線運轉中／虛線施工中／紫點線開發中／灰點線規劃中／深灰疏點線暫停開發）</div>
-     <div><i class="sw dot" style="background:#c2c2c2"></i>風機</div>
+     <div><i class="sw dot" style="background:#c2c2c2"></i>風機（官方座標，或由海纜端點推得）</div>
+     <div><i class="sw dot" style="background:${SAT_TURBINE}"></i>風機（衛星影像偵測，非官方座標；彰芳、西島，誤差約 10～15 m）</div>
      <div><i class="sw" style="background:${CABLE_COLOR}"></i>海纜（粗線輸出／細線陣列／虛框為只有公告範圍的海纜路廊）</div>
      <div><i class="sw dot" style="border:1.5px solid #fbb315"></i>AIS 航標（虛擬浮標等）</div>
      <div><i class="sw met"></i>海氣象：風場中心的風速（m/s，箭頭為順風方向）與波高（m），黃框＝超過門檻，≋＝海流超過門檻（節），⚡＝模式預報雷雨；資料為 Open-Meteo 模式預報，非實測</div>
@@ -286,10 +289,10 @@ function buildMap() {
 
   // 提示框與點選
   const tip = $("#tooltip");
-  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "cables-export", "cables-array", "cables-corridor", Cur.layer, "farms-fill"];
+  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "turbines", "cables-export", "cables-array", "cables-corridor", Cur.layer, "farms-fill"];
   const tipHtml = (f) => {
     const id = f.layer.id;
-    return id === "farms-fill" ? farmTip(f.properties) : id === "atons" ? atonTip(f.properties) : id === Cur.layer ? Cur.tipHtml(f.properties)
+    return id === "farms-fill" ? farmTip(f.properties) : id === "atons" ? atonTip(f.properties) : id === "turbines" ? turbineTip(f.properties) : id === Cur.layer ? Cur.tipHtml(f.properties)
       : id.startsWith("cables") ? cableTip(f.properties) : vesselTip(S.vessels.get(f.properties.mmsi));
   };
   map.on("mousemove", (e) => {
@@ -782,6 +785,17 @@ const CABLE_KIND = { export: "輸出海纜", array: "陣列海纜", corridor: "�
 function cableTip(p) {
   return `<b>${esc(p.name)}</b><span>${CABLE_KIND[p.kind] || p.kind}・${esc(p.farm || "")}<br>來源：${esc(p.source_notice)}` +
     (p.quality_note ? `<br>註：${esc(p.quality_note)}` : "") + `</span>`;
+}
+const TURBINE_PREC = {
+  turbines: "官方逐支座標",
+  cable_endpoints: "由陣列海纜端點推得（非逐支公告座標）",
+  satellite_detected: "⚠ 衛星影像偵測，非官方座標",
+};
+function turbineTip(p) {
+  const sat = p.precision === "satellite_detected";
+  return `<b>${esc(p.farm)} ${esc(p.id)}</b><span>${TURBINE_PREC[p.precision] || esc(p.precision)}` +
+    (sat ? `<br>Sentinel-2 影像 ${esc(p.image_dates)}，${esc(p.detect_hits)} 個日期偵測到<br>位置誤差約 10～15 m；編號為本站自編` +
+      `<br>Contains modified Copernicus Sentinel data` : `<br>來源：${esc(p.source_notice)}`) + `</span>`;
 }
 function atonTip(p) {
   return `<b>${esc(p.name || "AIS 航標")}</b><span>MMSI ${p.mmsi}・source：${esc(p.source)}</span>`;

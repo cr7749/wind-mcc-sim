@@ -94,6 +94,9 @@ def detect(img):
     z[~ndi.binary_erosion(sea, iterations=8)] = 0  # 離陸地、圖邊太近的不要
     peak = (z == ndi.maximum_filter(z, NMS_PX)) & (z > Z_MIN)
     rows, cols = np.nonzero(peak)
+    # 亮塊面積（z > 3 且和亮點相連的像素數）：風機約 1～4 個像素，海上變電站平台比較大
+    lab, _ = ndi.label(z > 3)
+    sizes = np.bincount(lab.ravel())
     pts = []
     for r, c in zip(rows, cols):
         r0, r1, c0, c1 = max(r - 1, 0), r + 2, max(c - 1, 0), c + 2
@@ -101,7 +104,7 @@ def detect(img):
         rr, cc = np.mgrid[r0:r1, c0:c1]
         cy, cx = (float((w * rr).sum() / w.sum()), float((w * cc).sum() / w.sum())) if w.sum() > 0 else (r, c)
         x, y = img["T"] * (cx + 0.5, cy + 0.5)
-        pts.append((x, y, float(z[r, c])))
+        pts.append((x, y, float(z[r, c]), int(sizes[lab[r, c]])))
     return pts
 
 
@@ -109,7 +112,7 @@ def consensus(per_date):
     n = len(per_date)
     clusters = []  # [sum_x, sum_y, xs, ys, zs, dates]
     for k, pts in enumerate(per_date):
-        for x, y, z in pts:
+        for x, y, z, area in pts:
             best, bd = None, MATCH_M
             for cl in clusters:
                 cx, cy = np.median(cl[2]), np.median(cl[3])
@@ -117,16 +120,17 @@ def consensus(per_date):
                 if d < bd and k not in cl[5]:
                     best, bd = cl, d
             if best is None:
-                clusters.append([0, 0, [x], [y], [z], {k}])
+                clusters.append([[area], 0, [x], [y], [z], {k}])
             else:
-                best[2].append(x); best[3].append(y); best[4].append(z); best[5].add(k)
+                best[0].append(area); best[2].append(x); best[3].append(y); best[4].append(z); best[5].add(k)
     need = max(2, math.ceil(MIN_HITS * n))
     keep = [cl for cl in clusters if len(cl[5]) >= need]
     out = []
     for cl in keep:
         x, y = float(np.median(cl[2])), float(np.median(cl[3]))
         spread = float(np.median([math.hypot(a - x, b - y) for a, b in zip(cl[2], cl[3])]))
-        out.append({"x": x, "y": y, "hits": len(cl[5]), "of": n, "z": round(float(np.median(cl[4])), 1), "spread_m": round(spread, 1)})
+        out.append({"x": x, "y": y, "hits": len(cl[5]), "of": n, "z": round(float(np.median(cl[4])), 1), "spread_m": round(spread, 1),
+                    "area_px": float(np.median(cl[0]))})
     return out
 
 
@@ -156,8 +160,8 @@ def run(fid, farms, geoms, known):
 
 
 def B_poly_merc(geom):
-    from shapely.ops import transform as stransform
-    return stransform(lambda xs, ys, z=None: B.wtrans("EPSG:4326", B.MERC, list(np.atleast_1d(xs)), list(np.atleast_1d(ys))), geom)
+    import shapely
+    return shapely.transform(geom, lambda c: np.column_stack(B.wtrans("EPSG:4326", B.MERC, list(c[:, 0]), list(c[:, 1]))))
 
 
 def main():
@@ -184,12 +188,14 @@ def main():
             dist = [min(math.hypot(p["x"] - ox, p["y"] - oy) for p in res) if res else 1e9 for ox, oy in offi]
             found = [d for d in dist if d <= 60]
             extra = [p for p in res if min(math.hypot(p["x"] - ox, p["y"] - oy) for ox, oy in offi) > 150]
+            areas = [p["area_px"] for p in res if p not in extra]
+            B.log(f"  風機亮塊面積：中位數 {np.median(areas) if areas else 0:.1f} px、最大 {max(areas) if areas else 0:.1f} px；多抓點面積 {[p['area_px'] for p in extra]}")
             B.log(f"驗證 {name}：官方 {len(offi)} 支，找到 {len(found)} 支（{len(found) / max(len(offi), 1):.0%}），"
                   f"位置差中位數 {np.median(found) if found else float('nan'):.1f} m、最大 {max(found) if found else float('nan'):.1f} m；"
                   f"多抓 {len(extra)} 點 {[(p['lon'], p['lat'], p['hits'], p['z']) for p in extra]}")
             continue
         out["farms"][fid] = {"name": name, "dates": dates, "points": [
-            {k: p[k] for k in ("lon", "lat", "hits", "of", "z", "spread_m")} for p in sorted(res, key=lambda p: (-p["lat"], p["lon"]))]}
+            {k: p[k] for k in ("lon", "lat", "hits", "of", "z", "spread_m", "area_px")} for p in sorted(res, key=lambda p: (-p["lat"], p["lon"]))]}
     if not a.validate:
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {"farms": {}}

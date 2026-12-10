@@ -7795,6 +7795,1618 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     120.120521,
+     24.032295
+    ]
+   },
+   "properties": {
+    "id": "CF-S01",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.129865,
+     24.032342
+    ]
+   },
+   "properties": {
+    "id": "CF-S02",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.1392,
+     24.032394
+    ]
+   },
+   "properties": {
+    "id": "CF-S03",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.148541,
+     24.032461
+    ]
+   },
+   "properties": {
+    "id": "CF-S04",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "7/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.157881,
+     24.032477
+    ]
+   },
+   "properties": {
+    "id": "CF-S05",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.167193,
+     24.032542
+    ]
+   },
+   "properties": {
+    "id": "CF-S06",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.176564,
+     24.032559
+    ]
+   },
+   "properties": {
+    "id": "CF-S07",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "7/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.185835,
+     24.032628
+    ]
+   },
+   "properties": {
+    "id": "CF-S08",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.114338,
+     24.024342
+    ]
+   },
+   "properties": {
+    "id": "CF-S09",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.12367,
+     24.024274
+    ]
+   },
+   "properties": {
+    "id": "CF-S10",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.133006,
+     24.024256
+    ]
+   },
+   "properties": {
+    "id": "CF-S11",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.142338,
+     24.024192
+    ]
+   },
+   "properties": {
+    "id": "CF-S12",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.151602,
+     24.024161
+    ]
+   },
+   "properties": {
+    "id": "CF-S13",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.160939,
+     24.024099
+    ]
+   },
+   "properties": {
+    "id": "CF-S14",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.170214,
+     24.024024
+    ]
+   },
+   "properties": {
+    "id": "CF-S15",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.179546,
+     24.024006
+    ]
+   },
+   "properties": {
+    "id": "CF-S16",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.10821,
+     24.016389
+    ]
+   },
+   "properties": {
+    "id": "CF-S17",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.117482,
+     24.016233
+    ]
+   },
+   "properties": {
+    "id": "CF-S18",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.126808,
+     24.016131
+    ]
+   },
+   "properties": {
+    "id": "CF-S19",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.136065,
+     24.01597
+    ]
+   },
+   "properties": {
+    "id": "CF-S20",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.1454,
+     24.015804
+    ]
+   },
+   "properties": {
+    "id": "CF-S21",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.154661,
+     24.015657
+    ]
+   },
+   "properties": {
+    "id": "CF-S22",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.16399,
+     24.015491
+    ]
+   },
+   "properties": {
+    "id": "CF-S23",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.173252,
+     24.015383
+    ]
+   },
+   "properties": {
+    "id": "CF-S24",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.10203,
+     24.008432
+    ]
+   },
+   "properties": {
+    "id": "CF-S25",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.111348,
+     24.008187
+    ]
+   },
+   "properties": {
+    "id": "CF-S26",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.120608,
+     24.008001
+    ]
+   },
+   "properties": {
+    "id": "CF-S27",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.12987,
+     24.007729
+    ]
+   },
+   "properties": {
+    "id": "CF-S28",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.139126,
+     24.007451
+    ]
+   },
+   "properties": {
+    "id": "CF-S29",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.148391,
+     24.00723
+    ]
+   },
+   "properties": {
+    "id": "CF-S30",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.157706,
+     24.006958
+    ]
+   },
+   "properties": {
+    "id": "CF-S31",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.166959,
+     24.006714
+    ]
+   },
+   "properties": {
+    "id": "CF-S32",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.095903,
+     24.000477
+    ]
+   },
+   "properties": {
+    "id": "CF-S33",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.105158,
+     24.000153
+    ]
+   },
+   "properties": {
+    "id": "CF-S34",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.114414,
+     23.999815
+    ]
+   },
+   "properties": {
+    "id": "CF-S35",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.151419,
+     23.998419
+    ]
+   },
+   "properties": {
+    "id": "CF-S36",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.160665,
+     23.998084
+    ]
+   },
+   "properties": {
+    "id": "CF-S37",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.098963,
+     23.992096
+    ]
+   },
+   "properties": {
+    "id": "CF-S38",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.108206,
+     23.991693
+    ]
+   },
+   "properties": {
+    "id": "CF-S39",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.11746,
+     23.991257
+    ]
+   },
+   "properties": {
+    "id": "CF-S40",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.126711,
+     23.990792
+    ]
+   },
+   "properties": {
+    "id": "CF-S41",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.135885,
+     23.990359
+    ]
+   },
+   "properties": {
+    "id": "CF-S42",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.145138,
+     23.98989
+    ]
+   },
+   "properties": {
+    "id": "CF-S43",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.154302,
+     23.989464
+    ]
+   },
+   "properties": {
+    "id": "CF-S44",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.093297,
+     23.984093
+    ]
+   },
+   "properties": {
+    "id": "CF-S45",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.10201,
+     23.983543
+    ]
+   },
+   "properties": {
+    "id": "CF-S46",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.111194,
+     23.982989
+    ]
+   },
+   "properties": {
+    "id": "CF-S47",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.120431,
+     23.982479
+    ]
+   },
+   "properties": {
+    "id": "CF-S48",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.12961,
+     23.981913
+    ]
+   },
+   "properties": {
+    "id": "CF-S49",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.138847,
+     23.981356
+    ]
+   },
+   "properties": {
+    "id": "CF-S50",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.148056,
+     23.980812
+    ]
+   },
+   "properties": {
+    "id": "CF-S51",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.095818,
+     23.975366
+    ]
+   },
+   "properties": {
+    "id": "CF-S52",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.104987,
+     23.974773
+    ]
+   },
+   "properties": {
+    "id": "CF-S53",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.114223,
+     23.974119
+    ]
+   },
+   "properties": {
+    "id": "CF-S54",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.123388,
+     23.97346
+    ]
+   },
+   "properties": {
+    "id": "CF-S55",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.132558,
+     23.972815
+    ]
+   },
+   "properties": {
+    "id": "CF-S56",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.141727,
+     23.972171
+    ]
+   },
+   "properties": {
+    "id": "CF-S57",
+    "farm": "彰芳",
+    "farm_en": "Changfang",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-06-20～2026-11-17（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.179636,
+     23.972248
+    ]
+   },
+   "properties": {
+    "id": "XD-S01",
+    "farm": "西島",
+    "farm_en": "Xidao",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-09-26～2026-12-05（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.192305,
+     23.966234
+    ]
+   },
+   "properties": {
+    "id": "XD-S02",
+    "farm": "西島",
+    "farm_en": "Xidao",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-09-26～2026-12-05（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.181417,
+     23.963022
+    ]
+   },
+   "properties": {
+    "id": "XD-S03",
+    "farm": "西島",
+    "farm_en": "Xidao",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-09-26～2026-12-05（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.170786,
+     23.960339
+    ]
+   },
+   "properties": {
+    "id": "XD-S04",
+    "farm": "西島",
+    "farm_en": "Xidao",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-09-26～2026-12-05（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.181238,
+     23.953754
+    ]
+   },
+   "properties": {
+    "id": "XD-S05",
+    "farm": "西島",
+    "farm_en": "Xidao",
+    "status": "運轉中",
+    "precision": "satellite_detected",
+    "dms": "",
+    "note": "Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。編號是本專案依位置自編，不是官方編號。",
+    "detect_hits": "8/8",
+    "image_dates": "2026-09-26～2026-12-05（8 個日期）",
+    "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+    "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "source_page": null,
+    "notice_date": "2026-12-10",
+    "attribution": "Contains modified Copernicus Sentinel data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      119.8418333,
      23.9575556
     ]

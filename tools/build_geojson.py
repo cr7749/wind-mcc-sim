@@ -444,6 +444,7 @@ def build():
          {"type": "Polygon", "coordinates": [ring(ordered(section("25-101", "A. 風場")))]},
          "boundary", "farm_boundary", "25-101")
     turbines += turbines_from("25-101", "C. 風機位置", "允能", "Yunneng")
+    turbines += satellite_turbines()
 
     # 7. 彰芳、西島：沒有完工布告；範圍用能源署許可場址（彰芳一、二期同一個場址，西島另一塊）。
     #    原本用 110 年第 97(暫) 號施工範圍去掉海纜廊道（第 7～36 點）的部分，留作比對。
@@ -527,7 +528,7 @@ def build():
         "海洋示範": "運轉中", "台電離岸風力第一期": "運轉中", "大彰化東南": "運轉中",
         "大彰化西南": "運轉中", "大彰化西北": "運轉中", "中能": "運轉中",
         "允能": "運轉中", "海龍二號": "運轉中", "海能": "運轉中",
-        "台電離岸風力第二期": "施工中", "渢妙一期": "施工中",
+        "台電離岸風力第二期": "施工中", "渢妙一期": "施工中", "彰芳": "運轉中", "西島": "運轉中",
     }
     for f in turbines:
         f["properties"]["status"] = status_by_farm[f["properties"]["farm"]]
@@ -953,7 +954,8 @@ NOT_FOUND = [
      "沒有逐條海纜座標；cables.geojson 以廊道面呈現。漁業署的大彰化東南、西南一階海纜維護通報（id 894、975、976）只有風場角點與廊道，"
      "角點和環說書完全一致。"),
     ("漁業署航船布告 114 年 7 月以前的通報", "網站只保留約一年半（列表 12 頁、id 852 起），較舊的頁面已無法開啟。"),
-    ("彰芳、西島的環說書坐標", "環說書（1060631A、1060581A）第四章位置圖只有示意圖，沒有坐標表。"),
+    ("彰芳、西島的官方風機座標", "沒有完工布告；環說書（1060631A、1060581A）第四章位置圖只有示意圖，沒有坐標表。"
+     "turbines.geojson 裡這兩場的風機改用 Sentinel-2 衛星影像偵測（precision: satellite_detected，非官方座標）。"),
     ("大彰化競價", "航船布告中沒有找到可對應的名稱。"),
     ("台電〈離岸風力區塊開發共同廊道 GPS 點位座標〉", "www.taipower.com.tw 回應 403（拒絕自動下載），未取得。"),
     ("〈彰化風場航行空間船舶交通服務指南〉（links.taichung.gov.tw）", "連線被重置，未取得；但同一份指南的全文已收錄在"
@@ -975,7 +977,8 @@ def sources_md(farms, turbines, lanes, cables):
            "海能、台電二期、渢妙一期的海纜與風機位置來自農業部漁業署「航船布告」轉發的業者作業通報附件"
            "（https://www.fa.gov.tw/list.php?theme=Ship_notice），只抽出座標表存於 `data/raw/fa/`、`data/raw/operator/`"
            "（附件裡的船員名冊等個資沒有收錄）。", "",
-           "`precision`：`boundary`＝官方範圍點位、`turbines`＝由逐支風機座標推得、`approximate`＝推估（目前沒有）。",
+           "`precision`：`boundary`＝官方範圍點位、`turbines`＝由逐支風機座標推得、`cable_endpoints`＝由陣列海纜端點推得、"
+           "`satellite_detected`＝Sentinel-2 衛星影像偵測（非官方座標）、`approximate`＝推估（目前沒有）。",
            "`boundary_kind`：`permitted_site`＝能源署許可場址、`farm_boundary`＝完工布告的風場範圍、`construction_area`＝施工範圍（可能含海纜廊道）、"
            "`turbine_hull`＝官方風機座標的外框、`planned_area`＝開發計畫的規劃範圍、"
            "`eia_boundary`＝環說書的風場範圍、`construction_area_trimmed`＝施工範圍去掉海纜廊道。", "",
@@ -1005,6 +1008,20 @@ def sources_md(farms, turbines, lanes, cables):
             + "、".join(f"{k} {v} 支" for k, v in derived.items()) + "。"
             "這個方法先用有官方座標的風場驗證過（大彰化西北端點與官方座標差 ≤ 約 35 m；海龍二號中位數 9 m、最大 21 m），"
             "推得的位置也和 Sentinel-2 衛星影像（2026-10-01）上的風機一致。海龍三號的編號是本專案依海纜串接順序自編，不是官方編號。"]
+    sat = OrderedDict()
+    for f in turbines:
+        if f["properties"]["precision"] == "satellite_detected":
+            sat[f["properties"]["farm"]] = sat.get(f["properties"]["farm"], 0) + 1
+    if sat:
+        any_sat = next(f for f in turbines if f["properties"]["precision"] == "satellite_detected")["properties"]
+        out += ["", "`precision: satellite_detected` 的風機**不是官方座標**：彰芳、西島沒有完工布告，環說書也只有示意圖，"
+                "所以用 `tools/detect_turbines_s2.py` 在 Sentinel-2 L2A 影像（Element84 Earth Search，AWS 公開資料）"
+                f"上偵測風機亮點（{'、'.join(f'{k} {v} 支' for k, v in sat.items())}，影像 {any_sat['image_dates']}）。"
+                "做法：近紅外波段找比周圍海面亮很多的點，多個日期都出現在同一處（50 m 內）才採用，"
+                "並排除風場範圍外與鄰近風場的風機。先用有官方座標的中能（31/31）與大彰化東南（75/75）驗證，"
+                "位置差中位數約 10 m、最大約 15 m。數量與能源署公布的彰芳 57＋西島 5＝62 座一致。"
+                "編號是本專案依位置自編。原始結果在 `data/raw/satellite/s2_turbines.json`。"
+                "Contains modified Copernicus Sentinel data。"]
     out += ["", "## lanes.geojson", "",
             f"彰化風場航行空間（分道通航制）與報告線，全部取自 [{lanes[0]['properties']['source_notice']}]"
             f"({lanes[0]['properties']['source_url']}) 附錄的〈彰化風場航行空間船舶交通服務指南〉。", ""]
@@ -1042,6 +1059,41 @@ def sources_md(farms, turbines, lanes, cables):
             "取自新聞報導，各風場的出處見上表「容量來源」；新聞數字不是官方公告，未來可能調整。",
             "- 大肚一號範圍：公開的開發計畫文件附圖（TWD97 二度分帶與經緯度兩欄互相吻合），點位存於 `data/raw/public/dadu1_boundary.tsv`。", ""]
     return "\n".join(out)
+
+
+# ---------------------------------------------------------------- 衛星影像偵測（彰芳、西島）
+SAT_DET = os.path.join(ROOT, "data", "raw", "satellite", "s2_turbines.json")
+SAT_PREFIX = {"changfang": ("彰芳", "Changfang", "CF-S"), "xidao": ("西島", "Xidao", "XD-S")}
+SAT_NOTE = ("Sentinel-2 衛星影像偵測，非官方座標。多個日期的影像裡同一處都出現風機亮點才採用；"
+            "位置誤差約 10～15 m（用中能 31 座、大彰化東南 75 座的官方座標驗證：全部找到，中位數約 10 m、最大約 15 m）。"
+            "編號是本專案依位置自編，不是官方編號。")
+
+
+def satellite_turbines():
+    """彰芳、西島沒有公開逐支風機座標（沒有完工布告，環說書只有示意圖），
+    改用 tools/detect_turbines_s2.py 從 Sentinel-2 影像偵測的結果。"""
+    if not os.path.exists(SAT_DET):
+        return []
+    d = json.load(open(SAT_DET, encoding="utf-8"))
+    feats = []
+    for fid, (farm, farm_en, prefix) in SAT_PREFIX.items():
+        r = d["farms"].get(fid)
+        if not r:
+            continue
+        dates = sorted(x["datetime"][:10] for x in r["dates"])
+        # 由北往南、同一排由西往東編號（約 300 m 一排）
+        pts = sorted(r["points"], key=lambda q: (-round(q["lat"] / 0.003), q["lon"]))
+        for i, q in enumerate(pts, 1):
+            feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [r7(q["lon"]), r7(q["lat"])]},
+                          "properties": {"id": f"{prefix}{i:02d}", "farm": farm, "farm_en": farm_en, "status": None,
+                                         "precision": "satellite_detected", "dms": "", "note": SAT_NOTE,
+                                         "detect_hits": f"{q['hits']}/{q['of']}",
+                                         "image_dates": f"{dates[0]}～{dates[-1]}（{len(dates)} 個日期）",
+                                         "source_notice": "Sentinel-2 L2A 影像偵測（非官方座標）",
+                                         "source_url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+                                         "source_page": None, "notice_date": d["generated"][:10],
+                                         "attribution": d["attribution"]}})
+    return feats
 
 
 def fc(features, name):

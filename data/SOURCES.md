@@ -8,7 +8,7 @@
 
 海能、台電二期、渢妙一期的海纜與風機位置來自農業部漁業署「航船布告」轉發的業者作業通報附件（https://www.fa.gov.tw/list.php?theme=Ship_notice），只抽出座標表存於 `data/raw/fa/`、`data/raw/operator/`（附件裡的船員名冊等個資沒有收錄）。
 
-`precision`：`boundary`＝官方範圍點位、`turbines`＝由逐支風機座標推得、`approximate`＝推估（目前沒有）。
+`precision`：`boundary`＝官方範圍點位、`turbines`＝由逐支風機座標推得、`cable_endpoints`＝由陣列海纜端點推得、`satellite_detected`＝Sentinel-2 衛星影像偵測（非官方座標）、`approximate`＝推估（目前沒有）。
 `boundary_kind`：`permitted_site`＝能源署許可場址、`farm_boundary`＝完工布告的風場範圍、`construction_area`＝施工範圍（可能含海纜廊道）、`turbine_hull`＝官方風機座標的外框、`planned_area`＝開發計畫的規劃範圍、`eia_boundary`＝環說書的風場範圍、`construction_area_trimmed`＝施工範圍去掉海纜廊道。
 
 ## windfarms.geojson
@@ -51,12 +51,16 @@
 | 大彰化西北 | 42 | [115 年第 199 號航船布告](https://navy.mnd.gov.tw/Files/Others/26-199(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf)（42 支） |
 | 中能 | 31 | [114 年第 68 號航船布告](https://navy.mnd.gov.tw/Files/Others/25-68(%E6%B0%91).pdf)（31 支） |
 | 允能 | 80 | [114 年第 101 號航船布告](https://navy.mnd.gov.tw/Files/Others/25-101%20(%E6%B0%91).pdf)（80 支） |
+| 彰芳 | 57 | [Sentinel-2 L2A 影像偵測（非官方座標）](https://registry.opendata.aws/sentinel-2-l2a-cogs/)（57 支） |
+| 西島 | 5 | [Sentinel-2 L2A 影像偵測（非官方座標）](https://registry.opendata.aws/sentinel-2-l2a-cogs/)（5 支） |
 | 海龍二號 | 37 | [115 年第 102 號航船布告](https://navy.mnd.gov.tw/Files/Others/26-102(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf)（5 支）、[115 年第 122 號航船布告](https://navy.mnd.gov.tw/Files/Others/26-122(%E6%B0%91).pdf)（5 支）、[115 年第 137 號航船布告](https://navy.mnd.gov.tw/Files/Others/26-137(%E6%B0%91).pdf)（5 支）、[115 年第 156 號航船布告](https://navy.mnd.gov.tw/Files/Others/26-156(%E6%B0%91).pdf)（6 支）、[115 年第 198 號航船布告](https://navy.mnd.gov.tw/Files/Others/26-198(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf)（16 支） |
 | 台電離岸風力第二期 | 31 | [農業部漁業署航船布告〈台電離岸風力發電第二期計畫風場財物採購帶安裝之海纜鋪設作業案〉附件](https://www.fa.gov.tw/redirect_file.php?theme=Ship_notice&id=23584)（31 支） |
 | 渢妙一期 | 33 | [農業部漁業署航船布告〈「台中渢妙離岸風力發電計畫第一期」水下基礎及海上變電站安裝安全區域設置範圍及施工位置〉附件](https://www.fa.gov.tw/redirect_file.php?theme=Ship_notice&id=23036)（33 支） |
 | 海龍三號 | 36 | [115 年第 109 號航船布告](https://navy.mnd.gov.tw/Files/Others/26-109(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf)（34 支）、[115 年第 147 號航船布告](https://navy.mnd.gov.tw/Files/Others/26-147(%E6%B0%91-%E5%90%AB%E9%99%84%E4%BB%B6).pdf)（2 支） |
 
 `precision: cable_endpoints` 的風機沒有公開逐支座標，是由陣列海纜接到同一支風機的端點推得：海能 47 支、大彰化西南 24 支、海龍三號 36 支。這個方法先用有官方座標的風場驗證過（大彰化西北端點與官方座標差 ≤ 約 35 m；海龍二號中位數 9 m、最大 21 m），推得的位置也和 Sentinel-2 衛星影像（2026-10-01）上的風機一致。海龍三號的編號是本專案依海纜串接順序自編，不是官方編號。
+
+`precision: satellite_detected` 的風機**不是官方座標**：彰芳、西島沒有完工布告，環說書也只有示意圖，所以用 `tools/detect_turbines_s2.py` 在 Sentinel-2 L2A 影像（Element84 Earth Search，AWS 公開資料）上偵測風機亮點（彰芳 57 支、西島 5 支，影像 2026-06-20～2026-11-17（8 個日期））。做法：近紅外波段找比周圍海面亮很多的點，多個日期都出現在同一處（50 m 內）才採用，並排除風場範圍外與鄰近風場的風機。先用有官方座標的中能（31/31）與大彰化東南（75/75）驗證，位置差中位數約 10 m、最大約 15 m。數量與能源署公布的彰芳 57＋西島 5＝62 座一致。編號是本專案依位置自編。原始結果在 `data/raw/satellite/s2_turbines.json`。Contains modified Copernicus Sentinel data。
 
 ## lanes.geojson
 
@@ -98,7 +102,7 @@
 - **大彰化東北**：航船布告中沒有找到（尚未施工）；範圍改用環說書。
 - **大彰化東南、西南一階、允能、台電一期、台電二期、彰芳西島的實際海纜線位**：航船布告與漁業署轉發的作業通報都只公告海纜廊道或範圍（面），沒有逐條海纜座標；cables.geojson 以廊道面呈現。漁業署的大彰化東南、西南一階海纜維護通報（id 894、975、976）只有風場角點與廊道，角點和環說書完全一致。
 - **漁業署航船布告 114 年 7 月以前的通報**：網站只保留約一年半（列表 12 頁、id 852 起），較舊的頁面已無法開啟。
-- **彰芳、西島的環說書坐標**：環說書（1060631A、1060581A）第四章位置圖只有示意圖，沒有坐標表。
+- **彰芳、西島的官方風機座標**：沒有完工布告；環說書（1060631A、1060581A）第四章位置圖只有示意圖，沒有坐標表。turbines.geojson 裡這兩場的風機改用 Sentinel-2 衛星影像偵測（precision: satellite_detected，非官方座標）。
 - **大彰化競價**：航船布告中沒有找到可對應的名稱。
 - **台電〈離岸風力區塊開發共同廊道 GPS 點位座標〉**：www.taipower.com.tw 回應 403（拒絕自動下載），未取得。
 - **〈彰化風場航行空間船舶交通服務指南〉（links.taichung.gov.tw）**：連線被重置，未取得；但同一份指南的全文已收錄在 114 年第 142 號航船布告，lanes.geojson 用的是那份。
