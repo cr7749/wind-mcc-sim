@@ -26,6 +26,9 @@ GP_CSV = os.path.join(RAW, "taipower_grid_points_2026-12-08.csv")
 CO_CSV = os.path.join(RAW, "taipower_corridors_2026-12-08.csv")
 GPS_CSV = os.path.join(RAW, "taipower_corridor_gps_2023-11.csv")
 GPS_SRC = "台電〈離岸風力區塊開發共同廊道 GPS 點位座標〉第二版（112 年 11 月，經濟部經能字第 11258024960 號函准予修正）"
+# 彰化北側、南側廊道是另一份較早的公告：只有外圍 A～D 四點（TWD97 經緯度），沒有案場劃分
+CH_CSV = os.path.join(RAW, "taipower_changhua_corridors_2017.csv")
+CH_SRC = "台電公告〈彰化離岸風電海纜上岸共同廊道範圍〉（依經濟部 106 年 8 月 2 日經能字第 10602611030 號函）"
 SRC_NAME = "台電離岸風電併網點與可用容量（2026-12-08 整理）"
 
 
@@ -113,13 +116,16 @@ def bridges(text, zone):
 def read_corridor_gps(corridor_rows):
     """共同廊道 GPS 點位 → 多邊形：廊道外圍（A、B、C、D）、竹南各區的廊道邊界（1A～3D）、各案場範圍（a、b、c、d）。
     A、B（a、b）在上岸端，C、D（c、d）在 20 m 等深線。安風另有 E 點（大安溪口海堤內可上岸），記在屬性裡。"""
-    if not os.path.exists(GPS_CSV):
-        return []
-    groups = {}
-    with open(GPS_CSV, encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            key = (row["corridor"], row["zone"], row["part"])
-            groups.setdefault(key, {})[row["corner"]] = [float(row["lon_use"]), float(row["lat_use"])]
+    groups, srcs = {}, {}
+    for path, src in ((GPS_CSV, GPS_SRC), (CH_CSV, CH_SRC)):
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                key = (row["corridor"], row["zone"], row["part"])
+                lon, lat = row.get("lon_use") or row["lon"], row.get("lat_use") or row["lat"]
+                groups.setdefault(key, {})[row["corner"]] = [float(lon), float(lat)]
+                srcs[key] = src
     info = {c["name"]: c for c in corridor_rows}
     lanes = {}
     for (name, zone, part) in groups:
@@ -129,8 +135,14 @@ def read_corridor_gps(corridor_rows):
     for (name, zone, part), pts in groups.items():
         ring = [pts[k] for k in ("ABCD" if part in ("outer", "boundary") else "abcd")]
         ring.append(ring[0])
-        props = {"name": name, "zone": zone, "source": GPS_SRC}
-        if part == "outer":
+        props = {"name": name, "zone": zone, "source": srcs[(name, zone, part)]}
+        if part == "outer" and srcs[(name, zone, part)] == CH_SRC:
+            # 較早的公告只有四角，沒有上岸端／等深線的定義與案場劃分
+            c = info.get(name, {})
+            props.update({"kind": "corridor", "lanes": 0, "grid_points": "、".join(c.get("points", [])),
+                          "bridges_actual": bridges(c.get("bridges_actual"), zone),
+                          "bridges_planned": bridges(c.get("bridges_planned"), zone)})
+        elif part == "outer":
             c = info.get(name, {})
             props.update({
                 "kind": "corridor", "lanes": lanes.get((name, zone), 0),
@@ -220,7 +232,7 @@ def main():
     for g in gps:
         p = g["props"]
         if p["kind"] == "corridor":
-            print(f"  {p['name']}{p['zone']}：{p['lanes']} 個案場、上岸端寬 {p['shore_m']} m、20 m 等深線寬 {p['isobath_m']} m、長 {p['length_km']} km；"
+            print(f"  {p['name']}{p['zone']}：{p['lanes']} 個案場、上岸端寬 {p.get('shore_m', '—')} m、20 m 等深線寬 {p.get('isobath_m', '—')} m、長 {p.get('length_km', '—')} km；"
                   f"併網點 {p['grid_points'] or '（Excel 沒列）'}；彩虹橋 實際 {p['bridges_actual'] or '—'}／規劃 {p['bridges_planned'] or '—'}")
     named = {g["props"]["name"] for g in gps}
     for c in corridors:

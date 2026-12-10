@@ -236,10 +236,10 @@ const Power = (() => {
     const outer = p.kind === "corridor" ? p : st.grid.features.find((f) => f.properties.kind === "corridor" && f.properties.name === p.name && f.properties.zone === p.zone)?.properties || p;
     const br = (a, b) => (a || b ? `<br>彩虹橋：實際可用 ${esc(String(a || "—"))}・台電規劃 ${esc(String(b || "—"))}（每座約可上岸 500–600 MW）` : "");
     return `<b>${esc(p.name)}${p.zone ? " " + esc(p.zone) : ""}${p.kind === "corridor_lane" ? `・案場 ${p.lane}` : ""}</b><span>共同上岸廊道（台電規劃）` +
-      `<br>可供 ${outer.lanes} 家案場、上岸端寬約 ${num(outer.shore_m)} m、20 m 等深線寬約 ${num(outer.isobath_m)} m、長約 ${outer.length_km} km` +
+      (outer.lanes ? `<br>可供 ${outer.lanes} 家案場、上岸端寬約 ${num(outer.shore_m)} m、20 m 等深線寬約 ${num(outer.isobath_m)} m、長約 ${outer.length_km} km` : "<br>公告只有範圍四角，沒有劃分案場") +
       (outer.grid_points ? `<br>對應併網點：${esc(outer.grid_points)}` : "") + br(outer.bridges_actual, outer.bridges_planned) +
       (outer.extra_landing ? `<br>${esc(outer.extra_landing)}` : "") +
-      `<br><small>範圍：上岸端到 20 m 等深線，海纜間距加大到 3 倍水深，所以呈扇形</small>` +
+      (outer.lanes ? `<br><small>範圍：上岸端到 20 m 等深線，海纜間距加大到 3 倍水深，所以呈扇形</small>` : "") +
       `<br><small>來源：${esc(p.source)}</small></span>`;
   }
 
