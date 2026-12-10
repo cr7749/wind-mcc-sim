@@ -91,10 +91,11 @@ const S = {
 
 // ------------------------------------------------------------------ 啟動
 (async function main() {
-  const [cfg, farms, turbines, lanes, cables] = await Promise.all(
-    ["config.json", "data/windfarms.geojson", "data/turbines.geojson", "data/lanes.geojson", "data/cables.geojson"]
+  const [cfg, farms, turbines, lanes, cables, grid, power] = await Promise.all(
+    ["config.json", "data/windfarms.geojson", "data/turbines.geojson", "data/lanes.geojson", "data/cables.geojson", "data/grid.geojson", "data/power.json"]
       .map((u) => fetch(u).then((r) => r.json())));
-  Object.assign(S, { cfg, farms, turbines, lanes, cables });
+  Object.assign(S, { cfg, farms, turbines, lanes, cables, grid });
+  Power.init(power, grid);
   S.area = cfg.ais.default_area;
   S.areas = farms.features.map((f) => Geo.prepareArea(f, cfg.events.farm_buffer_m));
   buildMap();
@@ -146,6 +147,7 @@ function buildMap() {
         cables: { type: "geojson", data: S.cables, attribution: "海纜：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報" },
         turbines: { type: "geojson", data: S.turbines, attribution: "風機：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報；彰芳、西島為 Sentinel-2 影像偵測（非官方，Contains modified Copernicus Sentinel data）" },
         lanes: { type: "geojson", data: S.lanes },
+        grid: { type: "geojson", data: S.grid, attribution: "併網點：台電離岸風電併網點與可用容量（2026-12-08 整理）；發電量：台灣電力公司各機組發電量即時資訊（政府資料開放平台），或依 Open-Meteo 風速推估" },
         tracks: { type: "geojson", data: fc([]) },
         vessels: { type: "geojson", data: fc([]), attribution: 'AIS：<a href="https://openwaters.io/ais/" target="_blank">Open Waters AIS</a>；Data: <a href="https://www.aishub.net" target="_blank">AISHub contributors</a>（各筆來源見 source；僅供個人學習，禁止散布）' },
         atons: { type: "geojson", data: fc([]) },
@@ -189,6 +191,7 @@ function buildMap() {
         { id: "turbines", type: "circle", source: "turbines",
           paint: { "circle-color": ["match", ["get", "precision"], "satellite_detected", SAT_TURBINE, "#c2c2c2"],
             "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 3.5], "circle-opacity": 0.8 } },
+        ...Power.layers(),
         { id: "tracks", type: "line", source: "tracks",
           paint: { "line-color": ["get", "color"], "line-width": 1.5, "line-opacity": 0.45 } },
         { id: "atons", type: "circle", source: "atons",
@@ -223,6 +226,7 @@ function buildMap() {
   map.on("load", () => {
     map.addImage("arrow", arrowImage(), { sdf: true }); S.dirtyMap = true;
     Met.start();
+    Power.start();
     Flow.start();
     Cur.start();
     // 疊上衛星圖時先停掉風場流線、收起海氣象標記與海流箭頭，免得畫面太亂；移除疊圖後照圖層開關恢復
@@ -260,6 +264,9 @@ function buildMap() {
     ["風場流線", (on) => Flow.setVisible(on), true],
     ["海流", (on) => Cur.setVisible(on), true],
     ["衛星影像", (on) => Sat.setVisible(on), true],
+    ["電力流向", (on) => Power.setVisible(on), true],
+    ["併網點", ["grid-points"], true],
+    ["共同廊道（規劃）", ["corridors-fill", "corridors-line"], false],
   ];
   const box = $("#layer-toggles");
   for (const [label, ids, on] of groups) {
@@ -284,20 +291,28 @@ function buildMap() {
      <div><i class="sw met"></i>海氣象：風場中心的風速（m/s，箭頭為順風方向）與波高（m），黃框＝超過門檻，≋＝海流超過門檻（節），⚡＝模式預報雷雨；資料為 Open-Meteo 模式預報，非實測</div>
      <div><i class="sw flow"></i>風場流線：線條順著 10 m 風向流動，底色與線條越亮風越強（0～20 m/s）；Open-Meteo 網格模式預報，非實測</div>
      <div><i class="sw cur"></i>海流：箭頭指向海流「流往」的方向，越長越亮流越快（含潮流，約每 10 km 一支）；滑過箭頭看節數。Open-Meteo（MeteoFrance SMOC）模式預報，近岸準確度有限，非實測、非航行用途</div>
+     <div><i class="sw pw"></i>電力流向：風場 → 輸出海纜 → 上岸點 → 併網點，光點越密、線越粗＝發電越多（MW）。實線＝併網點有官方資料或由海纜上岸處推得；虛線＝推估、未查證。發電量用台電即時資料（本機版）或依風速與機型推估</div>
+     <div><i class="sw dot" style="background:${Power.color};border:1px solid #efefef"></i>併網點（台電）：圓越大＝目前接入的發電越多；灰色＝目前沒有已知接入的離岸風場。滑過看 2030 年後可用容量</div>
+     <div><i class="sw" style="background:${Power.color};opacity:.35;outline:1px dashed ${Power.color}"></i>共同廊道（規劃）：台電公告的離岸風電共同上岸廊道（圖層預設關閉）</div>
      <div><i class="sw sat"></i>衛星影像：點風場後在地圖左上角疊上 Sentinel-2 灰階影像（每天更新挑圖，拍攝日期見面板；圖上的船是拍攝當時的）</div>
      <div id="ais-attrib"></div>`;
 
   // 提示框與點選
   const tip = $("#tooltip");
-  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "turbines", "cables-export", "cables-array", "cables-corridor", Cur.layer, "farms-fill"];
+  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "grid-points", "turbines", "cables-export", "cables-array", "cables-corridor",
+    "power-routes", "power-routes-est", "corridors-fill", Cur.layer, "farms-fill"];
   const tipHtml = (f) => {
     const id = f.layer.id;
     return id === "farms-fill" ? farmTip(f.properties) : id === "atons" ? atonTip(f.properties) : id === "turbines" ? turbineTip(f.properties) : id === Cur.layer ? Cur.tipHtml(f.properties)
+      : id === "grid-points" ? Power.gridTip(f.properties) : id.startsWith("power-routes") ? Power.routeTip(f.properties)
+      : id === "corridors-fill" ? Power.corridorTip(f.properties)
       : id.startsWith("cables") ? cableTip(f.properties) : vesselTip(S.vessels.get(f.properties.mmsi));
   };
+  // 重疊時依 hoverLayers 的順序挑（併網點優先於海流箭頭等），不是依畫的先後
+  const pick = (fs) => fs.sort((x, y) => hoverLayers.indexOf(x.layer.id) - hoverLayers.indexOf(y.layer.id))[0];
   map.on("mousemove", (e) => {
     if (TOUCH) return;
-    const f = map.queryRenderedFeatures(e.point, { layers: hoverLayers.filter((l) => map.getLayer(l)) })[0];
+    const f = pick(map.queryRenderedFeatures(e.point, { layers: hoverLayers.filter((l) => map.getLayer(l)) }));
     map.getCanvas().style.cursor = f ? "pointer" : "";
     if (!f) return (tip.hidden = true);
     tip.innerHTML = tipHtml(f);
@@ -311,7 +326,7 @@ function buildMap() {
     const r = TOUCH ? 14 : 0;
     const box = [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]];
     const layers = (TOUCH ? hoverLayers : ["vessels-moving", "vessels-still", "farms-fill"]).filter((l) => map.getLayer(l));
-    const f = map.queryRenderedFeatures(box, { layers })[0];
+    const f = pick(map.queryRenderedFeatures(box, { layers }));
     if (TOUCH) {
       tip.hidden = !f;
       if (f) {
@@ -779,7 +794,7 @@ function farmTip(p) {
   return `<b>${esc(p.name)}</b><span>${p.status}・${esc(capText(p))}` +
     (p.capacity_source_name ? `<br>容量來源：${esc(p.capacity_source_name)}` : "") +
     (p.capacity_note ? `<br>${esc(p.capacity_note)}` : "") +
-    `<br>範圍來源：${esc(p.source_notice)}` + Sat.tipHtml(p.id) + `</span>` + Met.tipHtml(p.id);
+    `<br>範圍來源：${esc(p.source_notice)}` + Sat.tipHtml(p.id) + `</span>` + Power.farmHtml(p.id) + Met.tipHtml(p.id);
 }
 const CABLE_KIND = { export: "輸出海纜", array: "陣列海纜", corridor: "海纜路廊（僅公告範圍）", cable_area: "海纜施工範圍" };
 function cableTip(p) {

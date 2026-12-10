@@ -1,0 +1,131 @@
+{
+  "_note": "人工整理：各風場的風機機型與數量、台電即時發電量的機組名稱、併網點與判斷依據。tools/build_grid.py 讀這個檔產生 data/power.json 與 data/grid.geojson。查證日期 2026-12-10。",
+  "models": {
+    "SWT-4.0-120": {
+      "maker": "Siemens", "rated_kw": 4000, "rotor_m": 120, "cut_in": 4, "cut_out": 25, "hub_m": 90,
+      "source": "海洋風電官網 formosa1windpower.com/en/location-c/（Phase I：2 x 4 MW Siemens）；轉子直徑取 Wikipedia〈Formosa 1 Offshore Wind Farm〉（120 m 轉子、11,300 m² 掃掠面積）",
+      "spec_note": "切入、切出風速與輪轂高度為同級機型常見值，未查到官方數字"
+    },
+    "SWT-6.0-154": {
+      "maker": "Siemens Gamesa", "rated_kw": 6000, "rotor_m": 154, "cut_in": 4, "cut_out": 25, "hub_m": 95,
+      "source": "海洋風電官網 formosa1windpower.com（Phase II：20 x 6 MW Siemens；2019-04-18 新聞稿：Siemens Gamesa 6 MW、75 m 葉片）",
+      "spec_note": "切入、切出風速與輪轂高度為同級機型常見值，未查到官方數字"
+    },
+    "SG 8.0-167 DD": {
+      "maker": "Siemens Gamesa（2026 年改名 Omterra，型號 OWT 8.0-167）", "rated_kw": 8000, "rotor_m": 167, "cut_in": 3, "cut_out": 25, "hub_m": 110,
+      "source": "Omterra 官網產品頁 OWT 8.0-167（額定 8,000 kW、轉子 167 m、掃掠 21,900 m²）",
+      "spec_note": "官方頁只寫「Hub height: Site specific」；切入、切出風速未公開，用常見值"
+    },
+    "SG 14-222 DD": {
+      "maker": "Siemens Gamesa（Omterra OWT 14-222）", "rated_kw": 14000, "rotor_m": 222, "cut_in": 3, "cut_out": 25, "hub_m": 140,
+      "source": "Omterra 官網產品頁 OWT 14-222（額定 14 MW、Power Boost 可到 15 MW、轉子 222 m、掃掠 39,000 m²）；海龍官網 hailongoffshorewind.com（採用 SG 14-222）",
+      "spec_note": "輪轂高度官方寫 Site specific；切入、切出風速未公開，用常見值"
+    },
+    "SG 14-236 DD": {
+      "maker": "Siemens Gamesa（Omterra OWT 14-236）", "rated_kw": 14000, "rotor_m": 236, "cut_in": 3, "cut_out": 25, "hub_m": 140,
+      "source": "Omterra 官網產品頁 OWT 14-222 的 Model Versions（OWT 14-236，轉子 236 m）；Power Technology〈Greater Changhua Offshore Wind Farms〉：大彰化 2b、4 共 66 支 14 MW SG 14-236、115 m 葉片",
+      "spec_note": "切入、切出風速與輪轂高度未公開，用常見值"
+    },
+    "V174-9.5 MW": {
+      "maker": "Vestas（MHI Vestas）", "rated_kw": 9500, "rotor_m": 174, "cut_in": 3, "cut_out": 25, "hub_m": 110,
+      "source": "Vestas 2022-03-31 新聞稿（台電離岸二期 31 支 V174-9.5 MW）；Power Technology〈Changfang and Xidao〉（62 支 V174-9.5MW）；中能 31 支 V174-9.5 MW（Vestas 安裝完成報導）",
+      "spec_note": "切入、切出風速與輪轂高度未查到官方數字，用常見值"
+    },
+    "V236-15.0 MW": {
+      "maker": "Vestas", "rated_kw": 15000, "rotor_m": 236, "cut_in": 3, "cut_out": 31, "hub_m": 140,
+      "source": "Vestas 官網 V236-15.0 MW 規格（額定 15,000 kW、切入 3 m/s、切出 31 m/s、轉子 236 m、掃掠 43,742 m²）；渢妙一期 33 支（offshore-mag、offshorewind.biz 2025-03 報導 CIP 訂購）",
+      "spec_note": "輪轂高度官方寫 Site-specific，用常見值"
+    },
+    "HTW5.2-127": {
+      "maker": "Hitachi（日立）", "rated_kw": 5200, "rotor_m": 127, "cut_in": 4, "cut_out": 25, "hub_m": 90,
+      "source": "政府出國報告（台電離岸一期示範風場使用日立 HTW 5.2-127，抗颱 Class T）",
+      "spec_note": "切入、切出風速與輪轂高度為同級機型常見值，未查到官方數字"
+    }
+  },
+  "farms": {
+    "formosa1": {
+      "units": [["SWT-4.0-120", 2], ["SWT-6.0-154", 20]],
+      "taipower": ["海洋竹南"],
+      "grid": "營盤D/S", "grid_basis": "estimate",
+      "grid_note": "推估：海洋官網只寫在苗栗竹南有陸上變電站；相鄰的海能官方寫併到台電營盤變電所"
+    },
+    "haineng": {
+      "units": [["SG 8.0-167 DD", 47]],
+      "taipower": ["海能風"],
+      "grid": "營盤D/S", "grid_basis": "official",
+      "grid_note": "海能官網 About：與台電營盤變電所（YingPan substation）完成併網系統衝擊檢討（SIA）"
+    },
+    "gc_se": {
+      "units": [["SG 8.0-167 DD", 75]],
+      "taipower": ["沃一風"],
+      "grid": "彰工升壓站", "grid_basis": "landing",
+      "grid_note": "推估：海纜廊道上岸端距彰工升壓站約 1 km"
+    },
+    "gc_sw": {
+      "units": [["SG 8.0-167 DD", 36], ["SG 14-236 DD", 24]],
+      "taipower": ["沃二風", "沃南風"],
+      "grid": "彰工升壓站", "grid_basis": "landing",
+      "grid_note": "推估：輸出海纜上岸端距彰工升壓站約 1.5 km。第一階段（2a，294.8 MW）36 支 8 MW、第二階段（2b，337.1 MW）24 支 14 MW"
+    },
+    "gc_nw": {
+      "units": [["SG 14-236 DD", 42]],
+      "taipower": ["沃四風"],
+      "grid": "彰工升壓站", "grid_basis": "landing",
+      "grid_note": "推估：輸出海纜上岸端距彰工升壓站約 1.7 km"
+    },
+    "zhongneng": {
+      "units": [["V174-9.5 MW", 31]],
+      "taipower": ["中能風"],
+      "grid": "彰一乙開閉所", "grid_basis": "landing",
+      "grid_note": "推估：輸出海纜上岸端距彰一乙開閉所約 1 km"
+    },
+    "changfang": {
+      "units": [["V174-9.5 MW", 57]],
+      "taipower": ["芳一風", "芳二風"], "taipower_share_with": "xidao",
+      "grid": "彰一乙開閉所", "grid_basis": "landing",
+      "grid_note": "推估：海纜廊道上岸端距彰一乙開閉所約 0.3 km"
+    },
+    "xidao": {
+      "units": [["V174-9.5 MW", 5]],
+      "taipower": ["芳一風", "芳二風"], "taipower_share_with": "changfang",
+      "grid": "彰一乙開閉所", "grid_basis": "estimate",
+      "grid_note": "推估：與彰芳同一開發商、同一批海纜廊道；沒有個別海纜資料"
+    },
+    "yunneng": {
+      "units": [["SG 8.0-167 DD", 80]],
+      "taipower": ["允湖", "允西"],
+      "grid": "台西D/S", "grid_basis": "estimate",
+      "grid_note": "推估：海纜廊道上岸端最近的表列併網點是台西 D/S（約 2～9 km），未查證實際併網變電所"
+    },
+    "hailong2": {
+      "units": [["SG 14-222 DD", 37]],
+      "taipower": ["龍A風", "龍B風"],
+      "grid": "彰工升壓站", "grid_basis": "landing",
+      "grid_note": "推估：輸出海纜上岸端距彰工升壓站約 0.5 km"
+    },
+    "hailong3": {
+      "units": [["SG 14-222 DD", 36]],
+      "taipower": ["龍三風"],
+      "grid": "彰工升壓站", "grid_basis": "landing",
+      "grid_note": "推估：輸出海纜上岸端距彰工升壓站約 0.7 km"
+    },
+    "tpc1": {
+      "units": [["HTW5.2-127", 21]],
+      "taipower": ["離岸一期"],
+      "grid": "彰工升壓站", "grid_basis": "estimate",
+      "grid_note": "推估：沒有輸出海纜資料，也沒查到併網變電所；暫接到彰化現有主要的併網點彰工升壓站（離風場最近的表列點是 2030 年後才有容量的永興開閉所）"
+    },
+    "tpc2": {
+      "units": [["V174-9.5 MW", 31]],
+      "taipower": ["離岸二期"],
+      "grid": "彰一乙開閉所", "grid_basis": "landing",
+      "grid_note": "推估：輸出海纜廊道上岸端距彰一乙開閉所約 0.4 km"
+    },
+    "fengmiao1": {
+      "units": [["V236-15.0 MW", 33]],
+      "taipower": [], "online": false,
+      "grid": "中清P/S", "grid_basis": "official",
+      "grid_note": "台中市政府公開展覽的《台中渢妙離岸風力發電計畫海纜台中上岸工程海岸利用管理說明書》：依台電公告的共同廊道「中清廊道」上岸，接入中清變電所"
+    }
+  }
+}

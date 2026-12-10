@@ -1,0 +1,283 @@
+// 電力流向：風場 → 輸出海纜 → 上岸點 → 併網點，線越粗、光點越多＝發電量越大。
+// 發電量優先用台電「各機組發電量即時資訊」（本機伺服器代抓，/api/taipower-wind；GitHub Pages 沒有這個路徑），
+// 沒有的風場用 Open-Meteo 100 m 風速 × 各機型功率曲線推估（非實測）。
+// 功率曲線：P = ½ρAC_pv³，最高到額定功率，切入以下、切出以上為 0；A 由各機型轉子直徑算，所以不同機型（比功率不同）
+// 在中等風速下差很多。風速從 100 m 依輪轂高度以 1/9 次方修正，再對 ±3.5%×k 的風速分散取平均（亂流、尾流、場內差異），
+// 最後扣 8% 損失（尾流、電氣）。係數用 2026-12-10 一個時間點和台電即時值粗略比對過，只能看大概。
+const Power = (() => {
+  const RHO = 1.225, CP = 0.45, SHEAR = 0.11, SPREAD = 0.035, LOSS = 0.08;
+  const TP_URL = "api/taipower-wind", TP_REFRESH_MIN = 5, TP_STALE_MIN = 40;
+  const COLOR = "#ffe08a";
+  const BASIS = {
+    official: "官方資料",
+    landing: "推估（輸出海纜上岸處最近的併網點）",
+    estimate: "推估（未查證）",
+  };
+  const st = { power: null, grid: null, farms: {}, rt: null, rtErr: "", rtAt: 0, now: {}, on: true, raf: 0, canvas: null, ctx: null, routes: [] };
+
+  const num = (x, d = 0) => (x == null || Number.isNaN(x) ? "—" : x.toLocaleString("zh-TW", { maximumFractionDigits: d, minimumFractionDigits: d }));
+  const unitName = (s) => s.replace(/[（(].*?[)）]/g, "").trim();
+  const farmProp = (id) => S.farms.features.find((f) => f.properties.id === id)?.properties;
+
+  // ---------------------------------------------------------------- 功率曲線
+  function turbineKw(m, v100) {
+    const v = v100 * Math.pow(m.hub_m / 100, SHEAR);
+    const A = Math.PI * (m.rotor_m / 2) ** 2;
+    let s = 0, w = 0;
+    for (let k = -4; k <= 4; k++) {
+      const g = Math.exp(-0.5 * (k / 2) ** 2), vv = v * (1 + SPREAD * k);
+      s += g * (vv < m.cut_in || vv >= m.cut_out ? 0 : Math.min(m.rated_kw, (0.5 * RHO * A * CP * vv ** 3) / 1000));
+      w += g;
+    }
+    return s / w;
+  }
+  function estimate(fid, v100) {
+    const c = st.power.farms[fid];
+    if (!c || v100 == null) return null;
+    let kw = 0;
+    for (const [model, n] of c.units) kw += n * turbineKw(st.power.models[model], v100);
+    const cap = farmProp(fid)?.capacity_mw;
+    return Math.min((kw / 1000) * (1 - LOSS), cap || Infinity);
+  }
+
+  // 100 m 風速：Met 的逐時預報（第 0 筆是目前這個整點），在相鄰兩小時之間內插
+  function windNow(fid) {
+    const h = Met.series(fid);
+    if (!h) return null;
+    const t0 = Date.parse(h.t[0] + ":00+08:00"), a = Math.min(1, Math.max(0, (Date.now() - t0) / 3600000));
+    const v0 = h.ws100[0], v1 = h.ws100[1] ?? v0;
+    return v0 == null ? null : v0 * (1 - a) + (v1 ?? v0) * a;
+  }
+
+  // ---------------------------------------------------------------- 台電即時
+  function realMw(fid) {
+    const c = st.power.farms[fid], rt = st.rt;
+    if (!rt || !c.taipower?.length) return null;
+    if (Date.now() - Date.parse(rt.time + "+08:00") > TP_STALE_MIN * 60000) return null;
+    let mw = 0, found = false;
+    const notes = [];
+    for (const name of c.taipower) {
+      const u = rt.units.find((x) => unitName(x.name) === name);
+      if (!u) continue;
+      found = true;
+      mw += parseFloat(u.mw) || 0;
+      if (u.note) notes.push(`${unitName(u.name)}：${u.note}`);
+    }
+    if (!found) return null;
+    // 彰芳、西島在台電表上合併成「芳一風、芳二風」，依風機數拆開
+    if (c.taipower_share_with) {
+      const n = (id) => st.power.farms[id].units.reduce((a, [, k]) => a + k, 0);
+      mw *= n(fid) / (n(fid) + n(c.taipower_share_with));
+    }
+    return { mw, notes };
+  }
+  async function loadTaipower() {
+    try {
+      const r = await fetch(TP_URL, { cache: "no-store" });
+      if (r.status === 404) throw new Error("這個網站沒有台電即時資料（只有本機版 npm start 有）");
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+      st.rt = d; st.rtErr = ""; st.rtAt = Date.now();
+    } catch (e) {
+      st.rtErr = String(e.message || e);
+    }
+    update();
+  }
+
+  // ---------------------------------------------------------------- 目前發電量（每分鐘、或海氣象／台電更新時重算）
+  function update() {
+    if (!st.power) return;
+    const now = {};
+    for (const fid of Object.keys(st.power.farms)) {
+      const c = st.power.farms[fid], v = windNow(fid), est = estimate(fid, v), real = realMw(fid);
+      const online = c.online !== false;
+      const mw = real ? real.mw : online ? est : 0;
+      now[fid] = { mw: mw ?? 0, est, real, v100: v, src: real ? "taipower" : online && est != null ? "estimate" : "none", online };
+    }
+    st.now = now;
+    const feats = st.grid.features.map((f) => {
+      const p = f.properties;
+      if (p.kind === "route") return { ...f, properties: { ...p, mw: now[p.farm_id]?.mw || 0 } };
+      if (p.kind === "grid_point") {
+        const mw = st.routes.filter((r) => r.grid === p.id).reduce((a, r) => a + (now[r.farm_id]?.mw || 0), 0);
+        return { ...f, properties: { ...p, mw } };
+      }
+      return f;
+    });
+    map.getSource("grid")?.setData({ type: "FeatureCollection", features: feats });
+  }
+
+  // ---------------------------------------------------------------- 光點動畫（畫在地圖上方的 canvas，每一幀重新投影，拖動地圖時照畫）
+  function ensureCanvas() {
+    if (st.canvas) return;
+    const c = document.createElement("canvas");
+    c.className = "flow-canvas";
+    map.getCanvasContainer().appendChild(c);
+    st.canvas = c; st.ctx = c.getContext("2d");
+  }
+  function size() {
+    const mc = map.getCanvas(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = mc.clientWidth, h = mc.clientHeight;
+    st.canvas.style.width = w + "px"; st.canvas.style.height = h + "px";
+    st.canvas.width = Math.round(w * dpr); st.canvas.height = Math.round(h * dpr);
+    st.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    st.w = w; st.h = h;
+  }
+  // 沿折線取距離 s 處的點
+  function along(pts, cum, s) {
+    let i = 1;
+    while (i < cum.length - 1 && cum[i] < s) i++;
+    const seg = cum[i] - cum[i - 1] || 1, t = Math.max(0, Math.min(1, (s - cum[i - 1]) / seg));
+    return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+  }
+  let last = 0;
+  function frame(ts) {
+    st.raf = 0;
+    if (!st.on || document.hidden) return;
+    st.raf = requestAnimationFrame(frame);
+    if (MOBILE.matches && ts - last < 32) return;
+    last = ts;
+    const ctx = st.ctx;
+    ctx.clearRect(0, 0, st.w, st.h);
+    const SPEED = 55; // 畫面上每秒幾個像素
+    for (const r of st.routes) {
+      const mw = st.now[r.farm_id]?.mw || 0;
+      if (mw < 1) continue;
+      const pts = r.coords.map((c) => { const p = map.project(c); return [p.x, p.y]; });
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const L = cum[cum.length - 1];
+      if (L < 8) continue;
+      // 光點間距依發電量：100 MW 約每 90 px 一顆，800 MW 約每 25 px 一顆
+      const gap = Math.max(22, 160 / Math.sqrt(mw / 30)), n = Math.max(1, Math.floor(L / gap));
+      const tail = Math.min(18, (L / n) * 0.7), width = Math.min(3.2, 1.2 + mw / 300);
+      for (let k = 0; k < n; k++) {
+        const s = ((ts / 1000) * SPEED + (k * L) / n + r.offset) % L;
+        for (let j = 0; j < 4; j++) {
+          const a = along(pts, cum, Math.max(0, s - tail + (j * tail) / 4)), b = along(pts, cum, Math.max(0, s - tail + ((j + 1) * tail) / 4));
+          ctx.strokeStyle = `rgba(255,224,138,${0.15 + j * 0.25})`;
+          ctx.lineWidth = width;
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        }
+        const h = along(pts, cum, s);
+        ctx.fillStyle = "#fff6d6";
+        ctx.beginPath(); ctx.arc(h[0], h[1], width * 0.8, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+  function play() {
+    if (!st.on || !st.canvas) return;
+    size();
+    if (!st.raf) st.raf = requestAnimationFrame(frame);
+  }
+
+  // ---------------------------------------------------------------- 提示框
+  function spark(fid) {
+    const h = Met.series(fid), cap = farmProp(fid)?.capacity_mw;
+    if (!h || !cap) return "";
+    const v = h.ws100.map((x) => estimate(fid, x));
+    const W = 220, H = 34, P = 2, n = v.length;
+    const x = (i) => P + (i * (W - 2 * P)) / (n - 1), y = (val) => H - P - (val / cap) * (H - 2 * P);
+    let d = "";
+    v.forEach((val, i) => { if (val != null) d += `${d ? "L" : "M"}${x(i).toFixed(1)},${y(val).toFixed(1)}`; });
+    const ok = v.filter((a) => a != null);
+    if (!ok.length) return "";
+    const avg = ok.reduce((a, b) => a + b, 0) / ok.length;
+    return `<div class="met-spark"><div><span>推估發電量・未來 48 小時</span><span>平均 ${num(avg)} MW</span></div>
+      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="未來 48 小時推估發電量，平均 ${num(avg)} MW，虛線為裝置容量 ${cap} MW">
+        <line x1="0" x2="${W}" y1="${y(cap)}" y2="${y(cap)}" class="thr cap"/><path d="${d}" class="ln pw"/></svg></div>`;
+  }
+  function farmHtml(fid) {
+    if (!st.power?.farms[fid]) return "";
+    const c = st.power.farms[fid], n = st.now[fid] || {}, cap = farmProp(fid)?.capacity_mw;
+    const models = c.units.map(([m, k]) => {
+      const s = st.power.models[m];
+      return `${k} × ${esc(m)}（${num(s.rated_kw / 1000, s.rated_kw % 1000 ? 1 : 0)} MW、轉子 ${s.rotor_m} m）`;
+    }).join("<br>");
+    const pct = (mw) => (cap ? `（${num((mw / cap) * 100)}%）` : "");
+    let line;
+    if (n.src === "taipower") {
+      line = `發電 <strong>${num(n.mw, 1)}</strong> MW${pct(n.mw)}・台電即時 ${esc(st.rt.time.slice(11, 16))}` +
+        (n.est != null ? `<br><small>同時間推估 ${num(n.est)} MW</small>` : "") +
+        (n.real.notes.length ? `<br><em>${esc(n.real.notes.join("；"))}</em>` : "");
+    } else if (n.src === "estimate") {
+      line = `發電 <strong>${num(n.mw)}</strong> MW${pct(n.mw)}・<em>推估</em>（100 m 風速 ${num(n.v100, 1)} m/s）`;
+    } else if (!n.online) {
+      line = `施工中，尚未發電` + (n.est != null ? `<br><small>完工後依目前風速推估約 ${num(n.est)} MW</small>` : "");
+    } else line = "發電：等海氣象資料";
+    const g = st.grid.features.find((f) => f.properties.kind === "grid_point" && f.properties.id === c.grid)?.properties;
+    return `<div class="met-tip pw-tip">
+      <div>${line}</div>
+      <div>機型：${models}</div>
+      <div>併網點：${esc(c.grid)}${g ? `（${g.kv} kV）` : ""}・${BASIS[c.grid_basis] || ""}</div>
+      ${spark(fid)}
+      <span class="met-src">${c.taipower?.length ? `台電機組：${esc(c.taipower.join("、"))}${c.taipower_share_with ? "（與" + esc(farmProp(c.taipower_share_with)?.name || "") + "合計，依風機數拆分）" : ""}・` : ""}${st.rtErr ? esc(st.rtErr) + "・" : ""}推估＝Open-Meteo 100 m 風速 × 機型功率曲線，非實測</span></div>`;
+  }
+  function gridTip(p) {
+    const from = st.routes.filter((r) => r.grid === p.id);
+    const rows = from.map((r) => {
+      const n = st.now[r.farm_id] || {};
+      return `${esc(farmProp(r.farm_id)?.name || r.farm_id)} ${n.src === "none" ? "施工中" : num(n.mw) + " MW" + (n.src === "estimate" ? "（推估）" : "")}`;
+    });
+    return `<b>${esc(p.name)}</b><span>${esc(p.region)}・${p.kv} kV 併網點` +
+      (rows.length ? `<br>接入風場：${rows.join("、")}<br>合計約 <strong>${num(p.mw)}</strong> MW` : "<br>目前沒有已知接入的離岸風場") +
+      `<br>可用容量：2030–2035 年 ${num(p.cap_2030_35)} MW・2036–2039 年 ${num(p.cap_2036_39)} MW` +
+      (p.corridors ? `<br>共同廊道：${esc(p.corridors)}` : "") +
+      `<br><small>來源：${esc(p.source)}；風場與併網點的對應多為推估，點風場看依據</small></span>`;
+  }
+  function routeTip(p) {
+    const n = st.now[p.farm_id] || {};
+    const via = { export_cable: "沿輸出海纜", cable_corridor: "沿海纜廊道", straight: "直線示意（沒有海纜資料）" }[p.route_basis];
+    return `<b>${esc(p.farm)} → ${esc(p.grid)}</b><span>${n.src === "none" ? "施工中，尚未發電" : `${num(n.mw)} MW・${n.src === "taipower" ? "台電即時" : "推估"}`}` +
+      `<br>路線：${via}，上岸後直線接到併網點（陸上路徑示意）<br>併網點：${BASIS[p.grid_basis] || ""}</span>`;
+  }
+  function corridorTip(p) {
+    return `<b>${esc(p.name)}${p.zone ? " " + esc(p.zone) : ""}</b><span>共同上岸廊道（規劃）<br>來源：${esc(p.source)}</span>`;
+  }
+
+  // ---------------------------------------------------------------- 開關、啟動
+  function setVisible(on) {
+    st.on = on;
+    for (const id of ["power-routes", "power-routes-est"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    if (st.canvas) st.canvas.style.display = on ? "" : "none";
+    if (!on) { cancelAnimationFrame(st.raf); st.raf = 0; } else play();
+  }
+  function init(power, grid) {
+    st.power = power; st.grid = grid;
+    st.routes = grid.features.filter((f) => f.properties.kind === "route")
+      .map((f, i) => ({ farm_id: f.properties.farm_id, grid: f.properties.grid, coords: f.geometry.coordinates, offset: i * 37 }));
+  }
+  function start() {
+    ensureCanvas();
+    map.on("resize", () => st.canvas && play());
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadTaipower(); play(); } });
+    Met.onUpdate(update);
+    setInterval(() => { if (!document.hidden) update(); }, 60000);
+    setInterval(() => { if (!document.hidden) loadTaipower(); }, TP_REFRESH_MIN * 60000);
+    loadTaipower();
+    play();
+  }
+  // 地圖圖層（加在海纜下面、風機上面的位置由 app.js 決定）
+  const MW = ["coalesce", ["get", "mw"], 0];
+  const layers = () => [
+    { id: "corridors-fill", type: "fill", source: "grid", filter: ["==", ["get", "kind"], "corridor"],
+      paint: { "fill-color": COLOR, "fill-opacity": 0.12 }, layout: { visibility: "none" } },
+    { id: "corridors-line", type: "line", source: "grid", filter: ["==", ["get", "kind"], "corridor"],
+      paint: { "line-color": COLOR, "line-width": 1.2, "line-dasharray": [3, 2] }, layout: { visibility: "none" } },
+    { id: "power-routes", type: "line", source: "grid", filter: ["all", ["==", ["get", "kind"], "route"], ["!=", ["get", "grid_basis"], "estimate"]],
+      paint: { "line-color": COLOR, "line-opacity": 0.35, "line-width": ["interpolate", ["linear"], MW, 0, 0.8, 300, 2.5, 900, 5] },
+      layout: { "line-join": "round", "line-cap": "round" } },
+    { id: "power-routes-est", type: "line", source: "grid", filter: ["all", ["==", ["get", "kind"], "route"], ["==", ["get", "grid_basis"], "estimate"]],
+      paint: { "line-color": COLOR, "line-opacity": 0.35, "line-dasharray": [2, 2], "line-width": ["interpolate", ["linear"], MW, 0, 0.8, 300, 2.5, 900, 5] },
+      layout: { "line-join": "round" } },
+    { id: "grid-points", type: "circle", source: "grid", filter: ["==", ["get", "kind"], "grid_point"],
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, ["+", 2.5, ["/", ["sqrt", MW], 7]], 11, ["+", 4, ["/", ["sqrt", MW], 3.5]]],
+        "circle-color": ["case", [">", MW, 0], COLOR, "#3a3a3a"],
+        "circle-stroke-color": "#efefef", "circle-stroke-width": 1.2,
+      } },
+  ];
+
+  return { init, start, layers, setVisible, farmHtml, gridTip, routeTip, corridorTip, color: COLOR,
+    status: () => ({ rt: st.rt?.time, rtErr: st.rtErr, now: st.now }) };
+})();

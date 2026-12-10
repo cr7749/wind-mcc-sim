@@ -293,3 +293,9 @@ button:hover { border-color: var(--ink-2); }
   #tab-ev-badge { top: 4px; }
   .sat-panel { max-height: calc(100dvh - var(--top-h, 40px) - var(--tabs-h) - 24px); overflow: auto; }
 }
+/* 電力流向 */
+.sw.pw { background: linear-gradient(90deg, rgba(255,224,138,.15), #fff6d6); width: 24px !important; height: 3px !important; margin: 4.5px 0; }
+.pw-tip > div { margin-bottom: 2px; }
+.pw-tip small { color: var(--ink-2); }
+.met-spark .ln.pw { stroke: #ffe08a; }
+.met-spark .thr.cap { stroke: var(--ink-2); }
