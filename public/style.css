@@ -207,7 +207,8 @@ button:hover { border-color: var(--ink-2); }
 .sat-note { margin-top: 6px; color: var(--ink-2); font-size: 10px; line-height: 1.4; }
 .sw.sat { background: linear-gradient(90deg, #333, #bbb); }
 
-@media (max-width: 760px) {
+/* 手機版（窄螢幕，或手機轉橫式）。條件要和 app.js 的 MOBILE 一致 */
+@media (max-width: 760px), (max-height: 520px) and (hover: none) {
   .sat-panel { width: 210px; padding: 6px 8px; }
   .sat-note { display: none; }
   html, body { height: 100dvh; overflow: hidden; font-size: 14px; }
@@ -265,3 +266,29 @@ button:hover { border-color: var(--ink-2); }
   .maplibregl-ctrl-attrib { font-size: 9px; }
 }
 
+/* 手機橫式：高度只剩 300～400px，抽屜改成蓋在地圖左側、狀態列與分頁列壓扁 */
+@media (max-height: 520px) and (orientation: landscape) and (hover: none) {
+  body { --tabs-h: 40px; --drawer-w: min(400px, 46vw); }
+  #topbar { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  #topbar .brand { font-size: 10px; }
+  .tile { padding: 2px 8px; }
+  .tile label { font-size: 9px; }
+  .tile b { font-size: 12px; line-height: 1.25; }
+  .seg { margin-top: 1px; }
+  .seg button { padding: 0 6px; font-size: 11px; }
+
+  #left, #right, #events {
+    top: var(--top-h, 40px); bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom));
+    left: 0; right: auto; height: auto;
+    width: calc(var(--drawer-w) + env(safe-area-inset-left)); padding-left: env(safe-area-inset-left);
+    border-top: 0; border-right: 2px solid var(--axis); box-shadow: 4px 0 16px rgba(0,0,0,.6);
+  }
+  /* 抽屜打開時，地圖左側的控制項（衛星影像面板、比例尺）移到抽屜右邊 */
+  body:is([data-tab="left"], [data-tab="right"], [data-tab="events"]) :is(.maplibregl-ctrl-top-left, .maplibregl-ctrl-bottom-left) {
+    left: calc(var(--drawer-w) + env(safe-area-inset-left));
+  }
+  #tabs { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  #tabs button { height: var(--tabs-h); font-size: 13px; }
+  #tab-ev-badge { top: 4px; }
+  .sat-panel { max-height: calc(100dvh - var(--top-h, 40px) - var(--tabs-h) - 24px); overflow: auto; }
+}

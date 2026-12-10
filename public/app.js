@@ -5,7 +5,10 @@
 const $ = (s) => document.querySelector(s);
 const CSS = getComputedStyle(document.documentElement);
 const cssVar = (n) => CSS.getPropertyValue(n).trim();
-const MOBILE = matchMedia("(max-width: 760px)");
+// 手機版：窄螢幕，或手機轉橫式（矮、沒有滑鼠）。字串要和 style.css 的 @media 一致
+const MOBILE = matchMedia("(max-width: 760px), (max-height: 520px) and (hover: none)");
+// 手機橫式：抽屜改成蓋在地圖左側
+const LANDSCAPE = matchMedia("(max-height: 520px) and (orientation: landscape) and (hover: none)");
 const TOUCH = matchMedia("(hover: none)").matches;
 
 // ------------------------------------------------------------------ 船型分類
@@ -94,6 +97,9 @@ const S = {
   S.areas = farms.features.map((f) => Geo.prepareArea(f, cfg.events.farm_buffer_m));
   buildMap();
   if (!MOBILE.matches) Layout.init();
+  // 平板等轉向後從手機版變成桌機版：補上拉把（只做一次）
+  MOBILE.addEventListener("change", () => { if (!MOBILE.matches && !S.layoutInit) { S.layoutInit = true; Layout.init(); } });
+  S.layoutInit = !MOBILE.matches;
   buildAreaSwitch();
   buildFarmList();
   buildEventFilters();
@@ -346,10 +352,18 @@ class LayerControl {
 // ------------------------------------------------------------------ 手機版分頁
 // 手機抽屜蓋住地圖下半部：飛過去時把抽屜高度當成邊距，讓目標落在露出的上半部
 // （不用 map.setPadding，大的常駐邊距在部分手機瀏覽器會讓上半部畫成黑的）
+// 橫式時抽屜在左側，改成加在左邊距
 function sheetPad(p) {
   const t = document.body.dataset.tab;
-  const h = MOBILE.matches && t && t !== "map" ? document.querySelector(`#${t}`).offsetHeight : 0;
-  return { top: p, left: p, right: p, bottom: p + h };
+  const el = MOBILE.matches && t && t !== "map" ? document.querySelector(`#${t}`) : null;
+  if (!el) return { top: p, left: p, right: p, bottom: p };
+  return LANDSCAPE.matches ? { top: p, left: p + el.offsetWidth, right: p, bottom: p }
+    : { top: p, left: p, right: p, bottom: p + el.offsetHeight };
+}
+// 抽屜的上緣貼著頂部狀態列（橫式時狀態列高度會變）
+function syncTopH() {
+  const b = $("#topbar").getBoundingClientRect().bottom;
+  document.body.style.setProperty("--top-h", Math.round(b) + "px");
 }
 function buildTabs() {
   const setTab = (t) => {
@@ -361,6 +375,8 @@ function buildTabs() {
   document.querySelectorAll("#tabs button").forEach((b) =>
     b.addEventListener("click", () => setTab(document.body.dataset.tab === b.dataset.tab && b.dataset.tab !== "map" ? "map" : b.dataset.tab)));
   setTab("map");
+  syncTopH();
+  window.addEventListener("resize", syncTopH);
 }
 function renderTabBadge() {
   const b = $("#tab-ev-badge");
@@ -805,7 +821,7 @@ $("#vessel-list").addEventListener("click", (e) => {
 function selectVessel(mmsi, fly) {
   S.selected = mmsi;
   const v = S.vessels.get(mmsi);
-  if (fly && v) map.easeTo({ center: [v.lon, v.lat], zoom: Math.max(map.getZoom(), 11), offset: [0, -sheetPad(0).bottom / 2] });
+  if (fly && v) map.easeTo({ center: [v.lon, v.lat], zoom: Math.max(map.getZoom(), 11), offset: [sheetPad(0).left / 2, -sheetPad(0).bottom / 2] });
   S.dirtyMap = S.dirtyLists = true;
   flush();
 }
