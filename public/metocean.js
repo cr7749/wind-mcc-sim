@@ -1,5 +1,5 @@
 // 海氣象：Open-Meteo 模式預報（不是實測），瀏覽器直接抓，每座風場取範圍中心一個點。
-// 風：Forecast API（10 m 風速、陣風、100 m 風速、天氣代碼）；浪：Marine API（示性波高、週期、波向）。
+// 風：Forecast API（10 m 風速、陣風、100 m 風速、天氣代碼）；浪與海流：Marine API（示性波高、週期、波向、表層海流）。
 // 授權 CC BY 4.0，個人非商業使用免費；一次請求帶所有風場的座標。
 const Met = (() => {
   const FORECAST = "https://api.open-meteo.com/v1/forecast";
@@ -39,7 +39,8 @@ const Met = (() => {
           current: "wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code",
           hourly: "wind_speed_10m,wind_gusts_10m,wind_speed_100m,weather_code", wind_speed_unit: "ms",
         }),
-        get(MARINE, pts, { current: "wave_height,wave_direction,wave_period", hourly: "wave_height" }),
+        get(MARINE, pts, { current: "wave_height,wave_direction,wave_period,ocean_current_velocity,ocean_current_direction",
+          hourly: "wave_height", wind_speed_unit: "ms" }),
       ]);
       pts.forEach((p, i) => {
         const w = wind[i], m = sea[i];
@@ -47,6 +48,7 @@ const Met = (() => {
           lon: p.lon, lat: p.lat,
           ws: w.current.wind_speed_10m, wd: w.current.wind_direction_10m, wg: w.current.wind_gusts_10m, code: w.current.weather_code,
           hs: m.current.wave_height, tp: m.current.wave_period, wdir: m.current.wave_direction,
+          cs: m.current.ocean_current_velocity, cd: m.current.ocean_current_direction,
           h: {
             t: w.hourly.time, ws: w.hourly.wind_speed_10m, wg: w.hourly.wind_gusts_10m, ws100: w.hourly.wind_speed_100m,
             code: w.hourly.weather_code, hs: m.hourly.wave_height,
@@ -167,6 +169,7 @@ const Met = (() => {
     return `<div class="met-tip">
       <div>風 <strong>${num(m.ws)}</strong> m/s（陣風 ${num(m.wg)}，100 m 高 ${num(m.h.ws100[0])}）・${dirName(m.wd)}${fl.wind ? ` <em>⚠ 超過門檻</em>` : ""}</div>
       <div>浪 <strong>${num(m.hs)}</strong> m・週期 ${num(m.tp)} s・來自${dirName(m.wdir)}${fl.wave ? ` <em>⚠ ≥ ${c.wave_height_m} m</em>` : ""}</div>
+      <div>海流 ${m.cs == null ? "—" : `<strong>${num(m.cs * 1.943844)}</strong> 節（${num(m.cs, 2)} m/s）・往${dirName(m.cd)}`}<small>（含潮流）</small></div>
       <div>雷雨：${thunderHrs.length ? `<em>⚡ ${thunderHrs[0] === 0 ? "現在" : thunderHrs[0] + " 小時後"}起模式預報有雷雨</em>` : "未來 48 小時模式預報沒有"}</div>
       ${spark(m.h.ws100, c.wind_speed_ms, "m/s", "100 m 風速")}
       ${spark(m.h.hs, c.wave_height_m, "m", "波高")}

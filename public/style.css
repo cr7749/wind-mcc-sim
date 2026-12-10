@@ -146,6 +146,7 @@ button:hover { border-color: var(--ink-2); }
 
 /* 海氣象 */
 .flow-canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
+.sw.cur { background: linear-gradient(90deg, #98a85a, #f0f8b4); width: 24px !important; clip-path: polygon(0 35%, 70% 35%, 70% 0, 100% 50%, 70% 100%, 70% 65%, 0 65%); }
 .sw.flow { background: linear-gradient(90deg, rgba(40,90,150,.3), rgb(200,235,255)); width: 24px !important; }
 .met-mark { display: flex; align-items: center; gap: 4px; padding: 1px 5px; background: rgba(25,25,25,.85); border: 1px solid var(--axis); border-radius: 3px; font: 11px/1.4 var(--mono); color: var(--ink-1); white-space: nowrap; cursor: pointer; }
 .met-mark svg { width: 11px; height: 11px; fill: var(--ink-1); }

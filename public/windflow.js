@@ -1,5 +1,5 @@
 // 風場流線動畫（類似 windy）：Open-Meteo 10 m 風的規則網格，瀏覽器直接抓。
-// - 網格：依訂閱範圍外擴（台中外海 0.25°、台灣西部 0.5°，各約 80 點），每小時抓一次（模式本身是逐時資料），
+// - 網格：依訂閱範圍外擴（台中外海 0.25°、台灣西部 0.5°，各約 80 點），每 3 小時抓一次（模式是逐時資料，一次就拿到 48 小時），
 //   一次拿前 1 小時到未來 48 小時，依目前時間在相鄰兩個整點之間內插。
 // - 底色：風速（單一色相，越快越亮），用 MapLibre image source 貼在底圖上。
 // - 流線：畫在地圖上方的 canvas，粒子依雙線性內插的風向風速移動並留下漸淡的尾巴。
@@ -11,6 +11,7 @@ const Flow = (() => {
     west_tw: { pad: 0.5, step: 0.5 },
   };
   const MAX_MS = 20; // 色階上限
+  const REFRESH_MIN = 180;
   const st = { on: true, field: null, at: 0, timer: null, raf: 0, parts: [], moving: false, canvas: null, ctx: null, err: "" };
 
   // ---------------------------------------------------------------- 資料
@@ -138,7 +139,8 @@ const Flow = (() => {
   function reset() {
     if (!st.field || !st.on) return;
     ensureCanvas(); size();
-    const n = Math.min(MOBILE.matches ? 900 : 2600, Math.round((st.w * st.h) / (MOBILE.matches ? 380 : 330)));
+    // 粒子數依畫面面積（約每 1,000 平方像素一顆），不是依風速；風速只影響移動速度、尾巴長短與亮度
+    const n = Math.min(MOBILE.matches ? 350 : 900, Math.round((st.w * st.h) / (MOBILE.matches ? 1100 : 1000)));
     st.parts = Array.from({ length: n }, () => spawn({}));
     st.ctx.clearRect(0, 0, st.w, st.h);
     st.canvas.style.display = "";
@@ -155,10 +157,10 @@ const Flow = (() => {
     const ctx = st.ctx, fr = frameNow();
     // 尾巴漸淡
     ctx.globalCompositeOperation = "destination-in";
-    ctx.fillStyle = "rgba(0,0,0,0.88)";
+    ctx.fillStyle = "rgba(0,0,0,0.84)";
     ctx.fillRect(0, 0, st.w, st.h);
     ctx.globalCompositeOperation = "source-over";
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1;
     const buckets = Array.from({ length: 6 }, () => []);
     const K = 0.075 * Math.pow(1.35, map.getZoom() - 8); // m/s → 每格畫面位移（縮放越大走越快，看起來速度一致）
     for (const p of st.parts) {
@@ -174,7 +176,7 @@ const Flow = (() => {
     buckets.forEach((seg, b) => {
       if (!seg.length) return;
       const [R, G, B] = ramp(((b + 0.5) / 6) * MAX_MS);
-      ctx.strokeStyle = `rgba(${Math.min(255, R + 40)},${Math.min(255, G + 20)},${B},${0.55 + b * 0.08})`;
+      ctx.strokeStyle = `rgba(${Math.min(255, R + 40)},${Math.min(255, G + 20)},${B},${0.4 + b * 0.07})`;
       ctx.beginPath();
       for (let i = 0; i < seg.length; i += 4) { ctx.moveTo(seg[i], seg[i + 1]); ctx.lineTo(seg[i + 2], seg[i + 3]); }
       ctx.stroke();
@@ -186,14 +188,14 @@ const Flow = (() => {
     clearTimeout(st.timer);
     if (document.hidden || !st.on) return;
     await load();
-    st.timer = setTimeout(tick, (st.err ? 5 : 60) * 60000); // 失敗（例如 429 次數超過）5 分鐘後再試
+    st.timer = setTimeout(tick, (st.err ? 5 : REFRESH_MIN) * 60000); // 失敗（例如 429 次數超過）5 分鐘後再試
   }
   function setVisible(on) {
     st.on = on;
     if (map.getLayer("flow-bg")) map.setLayoutProperty("flow-bg", "visibility", on ? "visible" : "none");
     if (st.canvas) st.canvas.style.display = on ? "" : "none";
     if (!on) { cancelAnimationFrame(st.raf); st.raf = 0; clearTimeout(st.timer); return; }
-    if (!st.field || st.field.area !== S.area || Date.now() - st.at > 60 * 60000) tick(); else reset();
+    if (!st.field || st.field.area !== S.area || Date.now() - st.at > REFRESH_MIN * 60000) tick(); else reset();
   }
   function start() {
     map.on("movestart", () => { st.moving = true; if (st.canvas) st.canvas.style.display = "none"; });
@@ -201,7 +203,7 @@ const Flow = (() => {
     map.on("resize", () => { if (st.canvas) reset(); });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) { clearTimeout(st.timer); return; }
-      if (Date.now() - st.at > 60 * 60000) tick(); else reset();
+      if (Date.now() - st.at > REFRESH_MIN * 60000) tick(); else reset();
     });
     // 每 10 分鐘依新的時間重畫一次底色（兩個整點之間內插）
     setInterval(() => { if (!document.hidden && st.on && st.field) drawBackground(); }, 10 * 60000);

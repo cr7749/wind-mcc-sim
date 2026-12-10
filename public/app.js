@@ -215,13 +215,14 @@ function buildMap() {
   // 手機版來源聲明收成「i」按鈕（點開才顯示），桌機照常全部顯示
   map.addControl(new maplibregl.AttributionControl({
     compact: MOBILE.matches,
-    customAttribution: '海氣象：<a href="https://open-meteo.com/" target="_blank">Open-Meteo.com</a>（CC BY 4.0，模式預報，非實測）',
+    customAttribution: '海氣象、海流：<a href="https://open-meteo.com/" target="_blank">Open-Meteo.com</a>（CC BY 4.0；海流為 MeteoFrance SMOC；模式預報，非實測）',
   }), "bottom-right");
   map.on("load", () => {
     map.addImage("arrow", arrowImage(), { sdf: true }); S.dirtyMap = true;
     Met.start();
     Flow.start();
-    // 疊上衛星圖時先停掉風場流線、收起海氣象標記，免得畫面太亂；移除疊圖後照圖層開關恢復
+    Cur.start();
+    // 疊上衛星圖時先停掉風場流線、收起海氣象標記與海流箭頭，免得畫面太亂；移除疊圖後照圖層開關恢復
     // 風場底色也先淡掉（只留邊框），不然會蓋暗衛星圖
     // 風機改畫成空心紅圈，圈中間露出衛星圖上真正的風機亮點，方便對照
     const keep = {
@@ -233,9 +234,10 @@ function buildMap() {
     for (const [l, ps] of Object.entries(keep)) for (const k of Object.keys(ps)) orig[l + "|" + k] = map.getPaintProperty(l, k);
     const paint = (vals) => { for (const [l, ps] of Object.entries(keep)) for (const k of Object.keys(ps)) map.setPaintProperty(l, k, vals(l, k)); };
     Sat.start({
-      onShow: () => { Flow.setVisible(false); Met.setVisible(false); paint((l, k) => keep[l][k]); },
+      onShow: () => { Flow.setVisible(false); Met.setVisible(false); Cur.setVisible(false); paint((l, k) => keep[l][k]); },
       onHide: () => {
         Flow.setVisible(LAYER_ON["風場流線"] !== false); Met.setVisible(LAYER_ON["海氣象"] !== false);
+        Cur.setVisible(LAYER_ON["海流"] !== false);
         paint((l, k) => orig[l + "|" + k]);
       },
     });
@@ -253,6 +255,7 @@ function buildMap() {
     ["AIS", ["vessels-still", "vessels-moving", "vessel-selected", "atons"], true], ["航跡", ["tracks"], true],
     ["海氣象", (on) => Met.setVisible(on), true],
     ["風場流線", (on) => Flow.setVisible(on), true],
+    ["海流", (on) => Cur.setVisible(on), true],
     ["衛星影像", (on) => Sat.setVisible(on), true],
   ];
   const box = $("#layer-toggles");
@@ -276,15 +279,16 @@ function buildMap() {
      <div><i class="sw dot" style="border:1.5px solid #fbb315"></i>AIS 航標（虛擬浮標等）</div>
      <div><i class="sw met"></i>海氣象：風場中心的風速（m/s，箭頭為順風方向）與波高（m），黃框＝超過門檻，⚡＝模式預報雷雨；資料為 Open-Meteo 模式預報，非實測</div>
      <div><i class="sw flow"></i>風場流線：線條順著 10 m 風向流動，底色與線條越亮風越強（0～20 m/s）；Open-Meteo 網格模式預報，非實測</div>
+     <div><i class="sw cur"></i>海流：箭頭指向海流「流往」的方向，越長越亮流越快（含潮流，約每 10 km 一支）；滑過箭頭看節數。Open-Meteo（MeteoFrance SMOC）模式預報，近岸準確度有限，非實測、非航行用途</div>
      <div><i class="sw sat"></i>衛星影像：點風場後在地圖左上角疊上 Sentinel-2 灰階影像（每天更新挑圖，拍攝日期見面板；圖上的船是拍攝當時的）</div>
      <div id="ais-attrib"></div>`;
 
   // 提示框與點選
   const tip = $("#tooltip");
-  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "cables-export", "cables-array", "cables-corridor", "farms-fill"];
+  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "cables-export", "cables-array", "cables-corridor", Cur.layer, "farms-fill"];
   const tipHtml = (f) => {
     const id = f.layer.id;
-    return id === "farms-fill" ? farmTip(f.properties) : id === "atons" ? atonTip(f.properties)
+    return id === "farms-fill" ? farmTip(f.properties) : id === "atons" ? atonTip(f.properties) : id === Cur.layer ? Cur.tipHtml(f.properties)
       : id.startsWith("cables") ? cableTip(f.properties) : vesselTip(S.vessels.get(f.properties.mmsi));
   };
   map.on("mousemove", (e) => {
@@ -724,6 +728,7 @@ function buildAreaSwitch() {
       map.fitBounds([[w, s], [e, n]], { padding: 30 });
       Ais.subscribe(); // 再送一次 subscribe 會取代前一個訂閱
       Flow.areaChanged();
+      Cur.areaChanged();
       S.dirtyMap = S.dirtyLists = true;
     });
     box.append(b);
