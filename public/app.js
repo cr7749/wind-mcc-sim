@@ -148,7 +148,7 @@ function buildMap() {
         cables: { type: "geojson", data: S.cables, attribution: "海纜：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報" },
         turbines: { type: "geojson", data: S.turbines, attribution: "風機：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報；彰芳、西島為 Sentinel-2 影像偵測（非官方，Contains modified Copernicus Sentinel data）" },
         lanes: { type: "geojson", data: S.lanes },
-        potential: { type: "geojson", data: S.potential, attribution: "潛力場址：台灣離岸風電潛力場址地理資訊（114 年 6 月版）" },
+        potential: { type: "geojson", data: S.potential, attribution: "潛力場址：經濟部能源署（政府資料開放平台）" },
         grid: { type: "geojson", data: S.grid, attribution: "併網點：台電離岸風電併網點與可用容量（2026-12-08 整理）；發電量：台灣電力公司各機組發電量即時資訊（政府資料開放平台），或依 Open-Meteo 風速推估" },
         tracks: { type: "geojson", data: fc([]) },
         vessels: { type: "geojson", data: fc([]), attribution: 'AIS：<a href="https://openwaters.io/ais/" target="_blank">Open Waters AIS</a>；Data: <a href="https://www.aishub.net" target="_blank">AISHub contributors</a>（各筆來源見 source；僅供個人學習，禁止散布）' },

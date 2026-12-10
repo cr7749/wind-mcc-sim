@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """離岸風電潛力場址 → data/potential.geojson。
 
-輸入 data/raw/potential/potential_sites_11406.csv（使用者提供〈台灣離岸風電潛力場址地理資訊_11406〉，
+輸入 data/raw/potential/potential_sites_11406.csv（經濟部能源署〈台灣離岸風電潛力場址地理資訊〉，政府資料開放平台
+https://data.gov.tw/dataset/36681，使用者下載的 _11406 版，
 Tab 分隔、TWD97 二度分帶 TM2 座標，36 處）。
 
 點位依檔案順序連成多邊形，算出面積和檔案的「面積總計」比對。三處照順序連會自我交錯，
@@ -22,7 +23,7 @@ from shapely.ops import transform
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "raw", "potential", "potential_sites_11406.csv")
 OUT = os.path.join(ROOT, "data", "potential.geojson")
-SOURCE = "台灣離岸風電潛力場址地理資訊（114 年 6 月版，使用者提供），TWD97 二度分帶座標"
+SOURCE = "經濟部能源署〈台灣離岸風電潛力場址地理資訊〉（政府資料開放平台 data.gov.tw/dataset/36681，114 年 6 月下載版），政府資料開放授權條款第 1 版"
 # 場址編號 → (方式, 第二個環從第幾點開始)
 SPLIT = {3: ("hole", 6), 7: ("parts", 4), 36: ("parts", 4)}
 SPLIT_NOTE = {
