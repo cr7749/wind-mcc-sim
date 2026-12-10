@@ -8,7 +8,7 @@ const Met = (() => {
   const DIRS = ["北", "東北", "東", "東南", "南", "西南", "西", "西北"];
   const st = { at: 0, by: {}, err: "", timer: null, markers: [], flags: {}, first: true };
 
-  const cfg = () => ({ refresh_minutes: 30, wave_height_m: 2, wind_speed_ms: 15, gust_ms: 20, thunder_hours: 3, current_kn: 1.5, ...(S.cfg.metocean || {}) });
+  const cfg = () => ({ refresh_minutes: 30, wave_height_m: 2, wind_speed_ms: 15, gust_ms: 20, thunder_hours: 3, current_kn: 2, ...(S.cfg.metocean || {}) });
   const KN = 1.943844; // m/s → 節
   const dirName = (d) => (d == null ? "—" : `${DIRS[Math.round(d / 45) % 8]} ${Math.round(d)}°`);
   const num = (x, d = 1) => (x == null ? "—" : x.toFixed(d));
