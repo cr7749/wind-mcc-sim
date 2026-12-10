@@ -25,7 +25,8 @@
     "wave_height_m": 2.0,
     "wind_speed_ms": 15,
     "gust_ms": 20,
-    "thunder_hours": 3
+    "thunder_hours": 3,
+    "current_kn": 1.5
   },
   "map": {
     "center": [120.15, 24.15],

@@ -8,7 +8,8 @@ const Met = (() => {
   const DIRS = ["北", "東北", "東", "東南", "南", "西南", "西", "西北"];
   const st = { at: 0, by: {}, err: "", timer: null, markers: [], flags: {}, first: true };
 
-  const cfg = () => ({ refresh_minutes: 30, wave_height_m: 2, wind_speed_ms: 15, gust_ms: 20, thunder_hours: 3, ...(S.cfg.metocean || {}) });
+  const cfg = () => ({ refresh_minutes: 30, wave_height_m: 2, wind_speed_ms: 15, gust_ms: 20, thunder_hours: 3, current_kn: 1.5, ...(S.cfg.metocean || {}) });
+  const KN = 1.943844; // m/s → 節
   const dirName = (d) => (d == null ? "—" : `${DIRS[Math.round(d / 45) % 8]} ${Math.round(d)}°`);
   const num = (x, d = 1) => (x == null ? "—" : x.toFixed(d));
 
@@ -73,12 +74,13 @@ const Met = (() => {
       wave: m.hs != null && m.hs >= c.wave_height_m,
       wind: (m.ws != null && m.ws >= c.wind_speed_ms) || (m.wg != null && m.wg >= c.gust_ms),
       thunder: soon,
+      current: m.cs != null && m.cs * KN >= c.current_kn,
     };
   }
   function checkThresholds() {
     const c = cfg();
     const active = S.farms.features.filter((f) => ["運轉中", "施工中"].includes(f.properties.status)).map((f) => f.properties.id);
-    const rose = { wave: [], wind: [], thunder: [] }, cleared = [];
+    const rose = { wave: [], wind: [], thunder: [], current: [] }, cleared = [];
     for (const id of active) {
       const m = st.by[id];
       if (!m) continue;
@@ -91,6 +93,7 @@ const Met = (() => {
     if (rose.wave.length) addEvent("met_wave", { farm: rose.wave[0], text: `波高 ≥ ${c.wave_height_m} m：${names(rose.wave)}` });
     if (rose.wind.length) addEvent("met_wind", { farm: rose.wind[0], text: `風速 ≥ ${c.wind_speed_ms} m/s 或陣風 ≥ ${c.gust_ms} m/s：${names(rose.wind)}` });
     if (rose.thunder.length) addEvent("met_thunder", { farm: rose.thunder[0], text: `未來 ${c.thunder_hours} 小時模式預報有雷雨：${names(rose.thunder)}` });
+    if (rose.current.length) addEvent("met_current", { farm: rose.current[0], text: `海流 ≥ ${c.current_kn} 節（模式預報，含潮流）：${names(rose.current)}` });
     if (cleared.length) addEvent("met_ok", { farm: cleared[0], text: `回到門檻以下：${names(cleared)}` });
   }
 
@@ -103,12 +106,13 @@ const Met = (() => {
       if (!m) continue;
       const fl = flagsOf(m);
       const el = document.createElement("div");
-      el.className = "met-mark" + (fl.wave || fl.wind || fl.thunder ? " alert" : "");
+      el.className = "met-mark" + (fl.wave || fl.wind || fl.thunder || fl.current ? " alert" : "");
       // 風向是「從哪裡吹來」，箭頭畫順風方向
       el.innerHTML =
         `<svg viewBox="0 0 12 12" style="transform:rotate(${(m.wd ?? 0) + 180}deg)"><path d="M6 1 L10 10 L6 7.5 L2 10 Z"/></svg>` +
         `<span class="${fl.wind ? "hi" : ""}">${num(m.ws)}<small>m/s</small></span>` +
         `<span class="${fl.wave ? "hi" : ""}">${num(m.hs)}<small>m</small></span>` +
+        (fl.current ? `<span class="hi" title="海流超過門檻">≋${num(m.cs * KN)}<small>kn</small></span>` : "") +
         (fl.thunder ? `<span class="hi" title="模式預報雷雨">⚡</span>` : "");
       el.title = `${f.properties.name}：風 ${num(m.ws)} m/s（${dirName(m.wd)}），波高 ${num(m.hs)} m`;
       el.addEventListener("click", (e) => { e.stopPropagation(); selectFarm(f.properties.id, false); showTip(f.properties, el); });
@@ -169,7 +173,7 @@ const Met = (() => {
     return `<div class="met-tip">
       <div>風 <strong>${num(m.ws)}</strong> m/s（陣風 ${num(m.wg)}，100 m 高 ${num(m.h.ws100[0])}）・${dirName(m.wd)}${fl.wind ? ` <em>⚠ 超過門檻</em>` : ""}</div>
       <div>浪 <strong>${num(m.hs)}</strong> m・週期 ${num(m.tp)} s・來自${dirName(m.wdir)}${fl.wave ? ` <em>⚠ ≥ ${c.wave_height_m} m</em>` : ""}</div>
-      <div>海流 ${m.cs == null ? "—" : `<strong>${num(m.cs * 1.943844)}</strong> 節（${num(m.cs, 2)} m/s）・往${dirName(m.cd)}`}<small>（含潮流）</small></div>
+      <div>海流 ${m.cs == null ? "—" : `<strong>${num(m.cs * KN)}</strong> 節（${num(m.cs, 2)} m/s）・往${dirName(m.cd)}`}<small>（含潮流）</small>${fl.current ? ` <em>⚠ ≥ ${c.current_kn} 節</em>` : ""}</div>
       <div>雷雨：${thunderHrs.length ? `<em>⚡ ${thunderHrs[0] === 0 ? "現在" : thunderHrs[0] + " 小時後"}起模式預報有雷雨</em>` : "未來 48 小時模式預報沒有"}</div>
       ${spark(m.h.ws100, c.wind_speed_ms, "m/s", "100 m 風速")}
       ${spark(m.h.hs, c.wave_height_m, "m", "波高")}

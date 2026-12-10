@@ -58,6 +58,7 @@ const EVENT_KINDS = {
   met_wave: { label: "波高超標", sev: "warning", group: "met" },
   met_wind: { label: "風速超標", sev: "warning", group: "met" },
   met_thunder: { label: "雷雨預報", sev: "serious", group: "met" },
+  met_current: { label: "海流超標", sev: "warning", group: "met" },
   met_ok: { label: "海氣象恢復", sev: "good", group: "met" },
   met_err: { label: "海氣象錯誤", sev: "warning", group: "met" },
 };
@@ -277,7 +278,7 @@ function buildMap() {
      <div><i class="sw dot" style="background:#c2c2c2"></i>風機</div>
      <div><i class="sw" style="background:${CABLE_COLOR}"></i>海纜（粗線輸出／細線陣列／虛框為只有公告範圍的海纜路廊）</div>
      <div><i class="sw dot" style="border:1.5px solid #fbb315"></i>AIS 航標（虛擬浮標等）</div>
-     <div><i class="sw met"></i>海氣象：風場中心的風速（m/s，箭頭為順風方向）與波高（m），黃框＝超過門檻，⚡＝模式預報雷雨；資料為 Open-Meteo 模式預報，非實測</div>
+     <div><i class="sw met"></i>海氣象：風場中心的風速（m/s，箭頭為順風方向）與波高（m），黃框＝超過門檻，≋＝海流超過門檻（節），⚡＝模式預報雷雨；資料為 Open-Meteo 模式預報，非實測</div>
      <div><i class="sw flow"></i>風場流線：線條順著 10 m 風向流動，底色與線條越亮風越強（0～20 m/s）；Open-Meteo 網格模式預報，非實測</div>
      <div><i class="sw cur"></i>海流：箭頭指向海流「流往」的方向，越長越亮流越快（含潮流，約每 10 km 一支）；滑過箭頭看節數。Open-Meteo（MeteoFrance SMOC）模式預報，近岸準確度有限，非實測、非航行用途</div>
      <div><i class="sw sat"></i>衛星影像：點風場後在地圖左上角疊上 Sentinel-2 灰階影像（每天更新挑圖，拍攝日期見面板；圖上的船是拍攝當時的）</div>
