@@ -23543,6 +23543,2660 @@
     "source_page": "https://navy.mnd.gov.tw/AboutUs/Partner_Info.aspx?ID=30197&AID=42073",
     "notice_date": "2021-05-27"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9212778,
+      24.183
+     ],
+     [
+      119.9396468,
+      24.1719606
+     ],
+     [
+      119.9438329,
+      24.170438
+     ],
+     [
+      119.9683811,
+      24.1654857
+     ],
+     [
+      119.9687615,
+      24.1651053
+     ],
+     [
+      119.9742803,
+      24.1643428
+     ],
+     [
+      119.9807501,
+      24.1626293
+     ],
+     [
+      119.9868399,
+      24.1620568
+     ],
+     [
+      119.9946417,
+      24.1597723
+     ],
+     [
+      119.9993979,
+      24.1563481
+     ],
+     [
+      120.0024428,
+      24.1561569
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A23-Z01",
+    "name": "CHW01 A23-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9609167,
+      24.1813056
+     ],
+     [
+      119.9813243,
+      24.169094
+     ],
+     [
+      119.9898864,
+      24.1649079
+     ],
+     [
+      119.9908375,
+      24.1639568
+     ],
+     [
+      119.9961654,
+      24.1620536
+     ],
+     [
+      119.9990185,
+      24.1588201
+     ],
+     [
+      119.9990179,
+      24.1576792
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A15-Z01",
+    "name": "CHW01 A15-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9956111,
+      24.1798056
+     ],
+     [
+      119.998457,
+      24.1776447
+     ],
+     [
+      119.9990255,
+      24.1727007
+     ],
+     [
+      119.9990221,
+      24.1660456
+     ],
+     [
+      119.9995928,
+      24.165475
+     ],
+     [
+      120.0003499,
+      24.1572985
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A08-Z01",
+    "name": "CHW01 A08-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0055,
+      24.1793889
+     ],
+     [
+      120.008163,
+      24.1774512
+     ],
+     [
+      120.0081626,
+      24.1766906
+     ],
+     [
+      120.0066379,
+      24.1723178
+     ],
+     [
+      120.003971,
+      24.1673749
+     ],
+     [
+      120.0026347,
+      24.1591992
+     ],
+     [
+      120.0026335,
+      24.1569174
+     ],
+     [
+      120.0022527,
+      24.1565373
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A06-Z01",
+    "name": "CHW01 A06-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9188889,
+      24.1499722
+     ],
+     [
+      119.9188923,
+      24.1518123
+     ],
+     [
+      119.9204155,
+      24.1531428
+     ],
+     [
+      119.9341185,
+      24.1538987
+     ],
+     [
+      119.9415419,
+      24.1559877
+     ],
+     [
+      119.9440161,
+      24.156177
+     ],
+     [
+      119.9561963,
+      24.156363
+     ],
+     [
+      119.9601932,
+      24.156932
+     ],
+     [
+      119.9834124,
+      24.158255
+     ],
+     [
+      119.9929281,
+      24.1582518
+     ],
+     [
+      119.9980657,
+      24.1563485
+     ],
+     [
+      120.0024428,
+      24.1561569
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B19-Z01",
+    "name": "CHW01 B19-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9587222,
+      24.1502778
+     ],
+     [
+      119.9586686,
+      24.1527493
+     ],
+     [
+      119.9592399,
+      24.1535097
+     ],
+     [
+      119.9605723,
+      24.1538896
+     ],
+     [
+      119.9845528,
+      24.1554025
+     ],
+     [
+      119.9891208,
+      24.1561615
+     ],
+     [
+      119.9940689,
+      24.1561598
+     ],
+     [
+      120.0016806,
+      24.1542557
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B11-Z01",
+    "name": "CHW01 B11-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9888889,
+      24.1506111
+     ],
+     [
+      119.9912114,
+      24.1506465
+     ],
+     [
+      119.9914023,
+      24.1517874
+     ],
+     [
+      119.9923545,
+      24.1529279
+     ],
+     [
+      119.9921647,
+      24.1540688
+     ],
+     [
+      119.9973033,
+      24.1542572
+     ],
+     [
+      120.0001579,
+      24.1538759
+     ],
+     [
+      120.0016806,
+      24.1542557
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B05-Z01",
+    "name": "CHW01 B05-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9989444,
+      24.1507222
+     ],
+     [
+      119.9990159,
+      24.1536862
+     ],
+     [
+      120.0016806,
+      24.1542557
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B03-Z01",
+    "name": "CHW01 B03-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0039722,
+      24.1507778
+     ],
+     [
+      120.0039638,
+      24.153114
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B02-Z01",
+    "name": "CHW01 B02-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9376389,
+      24.1281944
+     ],
+     [
+      119.9377233,
+      24.1316504
+     ],
+     [
+      119.9405794,
+      24.1343115
+     ],
+     [
+      119.9596131,
+      24.1386783
+     ],
+     [
+      119.961136,
+      24.1394383
+     ],
+     [
+      119.9750307,
+      24.1428562
+     ],
+     [
+      119.9763629,
+      24.1428557
+     ],
+     [
+      119.9826445,
+      24.1451353
+     ],
+     [
+      119.984738,
+      24.1451346
+     ],
+     [
+      119.9891158,
+      24.1462739
+     ],
+     [
+      119.990639,
+      24.1476044
+     ],
+     [
+      119.9912105,
+      24.1487451
+     ],
+     [
+      119.9914023,
+      24.1517874
+     ],
+     [
+      119.9923545,
+      24.1529279
+     ],
+     [
+      119.9921647,
+      24.1540688
+     ],
+     [
+      119.9973033,
+      24.1542572
+     ],
+     [
+      120.0001579,
+      24.1538759
+     ],
+     [
+      120.0016806,
+      24.1542557
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C12-Z01",
+    "name": "CHW01 C12-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9672222,
+      24.1284722
+     ],
+     [
+      119.9674123,
+      24.1312599
+     ],
+     [
+      119.9693165,
+      24.1333509
+     ],
+     [
+      119.9841637,
+      24.1384797
+     ],
+     [
+      119.9927297,
+      24.1420895
+     ],
+     [
+      119.9942526,
+      24.1428495
+     ],
+     [
+      119.9992028,
+      24.1468409
+     ],
+     [
+      120.000725,
+      24.1462699
+     ],
+     [
+      120.0016781,
+      24.1493119
+     ],
+     [
+      120.003963,
+      24.1515929
+     ],
+     [
+      120.0039638,
+      24.153114
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C06-Z01",
+    "name": "CHW01 C06-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9918611,
+      24.1286944
+     ],
+     [
+      119.9923442,
+      24.1323922
+     ],
+     [
+      119.9953916,
+      24.1371448
+     ],
+     [
+      119.9986289,
+      24.1409466
+     ],
+     [
+      119.9997718,
+      24.1430378
+     ],
+     [
+      119.9999632,
+      24.1451293
+     ],
+     [
+      120.0009154,
+      24.14646
+     ],
+     [
+      120.0014876,
+      24.1489317
+     ],
+     [
+      120.003963,
+      24.1515929
+     ],
+     [
+      120.0039638,
+      24.153114
+     ],
+     [
+      120.00294,
+      24.156212
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C01-Z01",
+    "name": "CHW01 C01-Z01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9212778,
+      24.183
+     ],
+     [
+      119.9206208,
+      24.1829955
+     ],
+     [
+      119.919288,
+      24.1818551
+     ],
+     [
+      119.9183354,
+      24.1797639
+     ],
+     [
+      119.9088062,
+      24.1531468
+     ],
+     [
+      119.9084722,
+      24.1496944
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A23-B21",
+    "name": "CHW01 A23-B21",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9135,
+      24.14975
+     ],
+     [
+      119.9114684,
+      24.1487725
+     ],
+     [
+      119.9070879,
+      24.142119
+     ],
+     [
+      119.901375,
+      24.1352757
+     ],
+     [
+      119.8998508,
+      24.1320438
+     ],
+     [
+      119.8985178,
+      24.1305231
+     ],
+     [
+      119.8981944,
+      24.1278333
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B20-C20",
+    "name": "CHW01 B20-C20",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9212778,
+      24.183
+     ],
+     [
+      119.9163333,
+      24.1831944
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A23-A24",
+    "name": "CHW01 A23-A24",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9163333,
+      24.1831944
+     ],
+     [
+      119.9113889,
+      24.1834167
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A24-A25",
+    "name": "CHW01 A24-A25",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9609167,
+      24.1813056
+     ],
+     [
+      119.9559722,
+      24.1815278
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A15-A16",
+    "name": "CHW01 A15-A16",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9559722,
+      24.1815278
+     ],
+     [
+      119.9510278,
+      24.1817222
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A16-A17",
+    "name": "CHW01 A16-A17",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9510278,
+      24.1817222
+     ],
+     [
+      119.9460556,
+      24.1819444
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A17-A18",
+    "name": "CHW01 A17-A18",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9460556,
+      24.1819444
+     ],
+     [
+      119.9411111,
+      24.1821389
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A18-A19",
+    "name": "CHW01 A18-A19",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9411111,
+      24.1821389
+     ],
+     [
+      119.9361667,
+      24.1823611
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A19-A20",
+    "name": "CHW01 A19-A20",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9361667,
+      24.1823611
+     ],
+     [
+      119.9311944,
+      24.1825833
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A20-A21",
+    "name": "CHW01 A20-A21",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9311944,
+      24.1825833
+     ],
+     [
+      119.92625,
+      24.1827778
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A21-A22",
+    "name": "CHW01 A21-A22",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9956111,
+      24.1798056
+     ],
+     [
+      119.9906389,
+      24.1800278
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A08-A09",
+    "name": "CHW01 A08-A09",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9906389,
+      24.1800278
+     ],
+     [
+      119.9856944,
+      24.18025
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A09-A10",
+    "name": "CHW01 A09-A10",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9856944,
+      24.18025
+     ],
+     [
+      119.98075,
+      24.1804444
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A10-A11",
+    "name": "CHW01 A10-A11",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.98075,
+      24.1804444
+     ],
+     [
+      119.9757778,
+      24.1806667
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A11-A12",
+    "name": "CHW01 A11-A12",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9757778,
+      24.1806667
+     ],
+     [
+      119.9708333,
+      24.1808889
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A12-A13",
+    "name": "CHW01 A12-A13",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9708333,
+      24.1808889
+     ],
+     [
+      119.9658889,
+      24.1810833
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A13-A14",
+    "name": "CHW01 A13-A14",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0055,
+      24.1793889
+     ],
+     [
+      120.0005556,
+      24.1796111
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A06-A07",
+    "name": "CHW01 A06-A07",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0055,
+      24.1793889
+     ],
+     [
+      120.0104722,
+      24.1791667
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A06-A05",
+    "name": "CHW01 A06-A05",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0104722,
+      24.1791667
+     ],
+     [
+      120.0154167,
+      24.1789722
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A05-A04",
+    "name": "CHW01 A05-A04",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0154167,
+      24.1789722
+     ],
+     [
+      120.0203611,
+      24.17875
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A04-A03",
+    "name": "CHW01 A04-A03",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0203611,
+      24.17875
+     ],
+     [
+      120.0253333,
+      24.1785278
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A03-A02",
+    "name": "CHW01 A03-A02",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0253333,
+      24.1785278
+     ],
+     [
+      120.0302778,
+      24.1783056
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:A02-A01",
+    "name": "CHW01 A02-A01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9188889,
+      24.1499722
+     ],
+     [
+      119.9135,
+      24.14975
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B19-B20",
+    "name": "CHW01 B19-B20",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.8981944,
+      24.1278333
+     ],
+     [
+      119.8932778,
+      24.1277778
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C20-C21",
+    "name": "CHW01 C20-C21",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.8932778,
+      24.1277778
+     ],
+     [
+      119.8883333,
+      24.12775
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C21-C22",
+    "name": "CHW01 C21-C22",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.8883333,
+      24.12775
+     ],
+     [
+      119.8834167,
+      24.1276944
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C22-C23",
+    "name": "CHW01 C22-C23",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.8834167,
+      24.1276944
+     ],
+     [
+      119.8784722,
+      24.1276667
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C23-C24",
+    "name": "CHW01 C23-C24",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.8784722,
+      24.1276667
+     ],
+     [
+      119.8735556,
+      24.1276111
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C24-C25",
+    "name": "CHW01 C24-C25",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9084722,
+      24.1496944
+     ],
+     [
+      119.9034444,
+      24.1496389
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B21-B22",
+    "name": "CHW01 B21-B22",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9034444,
+      24.1496389
+     ],
+     [
+      119.8984444,
+      24.1495833
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B22-B23",
+    "name": "CHW01 B22-B23",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.8984444,
+      24.1495833
+     ],
+     [
+      119.8935,
+      24.1495833
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B23-B24",
+    "name": "CHW01 B23-B24",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.8935,
+      24.1495833
+     ],
+     [
+      119.8885556,
+      24.1496944
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B24-B25",
+    "name": "CHW01 B24-B25",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9587222,
+      24.1502778
+     ],
+     [
+      119.9536944,
+      24.1502222
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B11-B12",
+    "name": "CHW01 B11-B12",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9536944,
+      24.1502222
+     ],
+     [
+      119.9486667,
+      24.1501667
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B12-B13",
+    "name": "CHW01 B12-B13",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9486667,
+      24.1501667
+     ],
+     [
+      119.9436389,
+      24.1501111
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B13-B14",
+    "name": "CHW01 B13-B14",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9436389,
+      24.1501111
+     ],
+     [
+      119.9386111,
+      24.1500278
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B14-B15",
+    "name": "CHW01 B14-B15",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9386111,
+      24.1500278
+     ],
+     [
+      119.9336111,
+      24.1499722
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B15-B16",
+    "name": "CHW01 B15-B16",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9336111,
+      24.1499722
+     ],
+     [
+      119.9285833,
+      24.1499167
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B16-B17",
+    "name": "CHW01 B16-B17",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9285833,
+      24.1499167
+     ],
+     [
+      119.9237222,
+      24.1491389
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B17-B18",
+    "name": "CHW01 B17-B18",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9888889,
+      24.1506111
+     ],
+     [
+      119.9838611,
+      24.1505556
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B05-B06",
+    "name": "CHW01 B05-B06",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9838611,
+      24.1505556
+     ],
+     [
+      119.9788333,
+      24.1505
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B06-B07",
+    "name": "CHW01 B06-B07",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9788333,
+      24.1505
+     ],
+     [
+      119.9738056,
+      24.1504444
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B07-B08",
+    "name": "CHW01 B07-B08",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9738056,
+      24.1504444
+     ],
+     [
+      119.9687778,
+      24.1503889
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B08-B09",
+    "name": "CHW01 B08-B09",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9687778,
+      24.1503889
+     ],
+     [
+      119.96375,
+      24.1503333
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B09-B10",
+    "name": "CHW01 B09-B10",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9989444,
+      24.1507222
+     ],
+     [
+      119.9939167,
+      24.1506667
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B03-B04",
+    "name": "CHW01 B03-B04",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.0039722,
+      24.1507778
+     ],
+     [
+      120.009,
+      24.1508333
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:B02-B01",
+    "name": "CHW01 B02-B01",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9376389,
+      24.1281944
+     ],
+     [
+      119.9327222,
+      24.1281667
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C12-C13",
+    "name": "CHW01 C12-C13",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9327222,
+      24.1281667
+     ],
+     [
+      119.9277778,
+      24.1281111
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C13-C14",
+    "name": "CHW01 C13-C14",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9277778,
+      24.1281111
+     ],
+     [
+      119.9228611,
+      24.1280556
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C14-C15",
+    "name": "CHW01 C14-C15",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9228611,
+      24.1280556
+     ],
+     [
+      119.9179167,
+      24.1280278
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C15-C16",
+    "name": "CHW01 C15-C16",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9179167,
+      24.1280278
+     ],
+     [
+      119.913,
+      24.1279722
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C16-C17",
+    "name": "CHW01 C16-C17",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.913,
+      24.1279722
+     ],
+     [
+      119.9080556,
+      24.1279444
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C17-C18",
+    "name": "CHW01 C17-C18",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9080556,
+      24.1279444
+     ],
+     [
+      119.9031389,
+      24.1278889
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C18-C19",
+    "name": "CHW01 C18-C19",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9672222,
+      24.1284722
+     ],
+     [
+      119.9622778,
+      24.1284167
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C06-C07",
+    "name": "CHW01 C06-C07",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9622778,
+      24.1284167
+     ],
+     [
+      119.9573611,
+      24.1283889
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C07-C08",
+    "name": "CHW01 C07-C08",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9573611,
+      24.1283889
+     ],
+     [
+      119.9524444,
+      24.1283333
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C08-C09",
+    "name": "CHW01 C08-C09",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9524444,
+      24.1283333
+     ],
+     [
+      119.9475,
+      24.1283056
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C09-C10",
+    "name": "CHW01 C09-C10",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9475,
+      24.1283056
+     ],
+     [
+      119.9425556,
+      24.12825
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C10-C11",
+    "name": "CHW01 C10-C11",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9918611,
+      24.1286944
+     ],
+     [
+      119.9869444,
+      24.1286389
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C01-C02",
+    "name": "CHW01 C01-C02",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9869444,
+      24.1286389
+     ],
+     [
+      119.982,
+      24.1286111
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C02-C03",
+    "name": "CHW01 C02-C03",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.982,
+      24.1286111
+     ],
+     [
+      119.9770833,
+      24.1285556
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C03-C04",
+    "name": "CHW01 C03-C04",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.9770833,
+      24.1285556
+     ],
+     [
+      119.9721389,
+      24.1285
+     ]
+    ]
+   },
+   "properties": {
+    "id": "gc_se_schematic:C04-C05",
+    "name": "CHW01 C04-C05",
+    "farm_id": "gc_se",
+    "farm": "大彰化東南",
+    "kind": "array",
+    "precision": "schematic",
+    "note": "示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 8 m、最大約 19 m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 42 m。不可用於航行或下錨判斷。",
+    "quality_note": "",
+    "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
+    "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "source_page": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
+    "notice_date": null
+   }
   }
  ]
 }

@@ -743,7 +743,25 @@ def build_cables():
     cf = {int(p["label"]): p for p in section("21-97", "(A) 海上工程")}
     add_corridor("21-97", "changfang", "彰芳", ring([cf[i] for i in range(6, 38)]), "海纜廊道（由施工範圍切出）",
                  note="110 年第 97(暫) 號施工範圍的第 6～37 點（往東延伸到彰化海岸的部分）；切線 6→37 是本專案所切。")
+    feats += gc_se_schematic()
     return fix_cable_names(drop_copied_pieces(feats))
+
+
+def gc_se_schematic():
+    """大彰化東南陣列海纜示意線（tools/trace_gc_se_arrays.py 從沃旭維護作業計畫附圖判讀；非官方座標）。"""
+    p = os.path.join(ROOT, "data", "raw", "operator", "gc_se_array_schematic.json")
+    if not os.path.exists(p):
+        return []
+    d = json.load(open(p, encoding="utf-8"))
+    e = d["georef_error_m"]
+    note = (f"示意線，非實際線位：連接關係依沃旭維護作業計畫附圖判讀，附圖以官方風機座標校正（誤差中位數約 {e['median']:.0f} m、"
+            f"最大約 {e['max']:.0f} m）。拉回海上變電站與跨排的海纜沿附圖描出，同排相鄰風機以直線連接。"
+            f"海上變電站（Z01）位置取自 Sentinel-2 影像，和附圖推估相差約 {d['oss']['map_vs_satellite_m']} m。不可用於航行或下錨判斷。")
+    src = {"source_notice": d["source_notice"], "source_url": d["source_url"], "source_page": d["source_url"], "notice_date": None}
+    return [{"type": "Feature", "geometry": {"type": "LineString", "coordinates": s["coords"]},
+             "properties": {"id": f"gc_se_schematic:{s['name']}", "name": f"CHW01 {s['name']}",
+                            "farm_id": "gc_se", "farm": "大彰化東南", "kind": "array", "precision": "schematic",
+                            "note": note, "quality_note": "", **src}} for s in d["segments"]]
 
 
 # 布告海纜名稱的筆誤：(id, 布告寫的, 應為, 理由)
@@ -951,6 +969,8 @@ def haineng_turbines():
 NOT_FOUND = [
     ("大彰化東北", "航船布告中沒有找到（尚未施工）；範圍改用環說書。"),
     ("大彰化東南、西南一階、允能、台電一期、台電二期、彰芳西島的實際海纜線位", "航船布告與漁業署轉發的作業通報都只公告海纜廊道或範圍（面），"
+     "大彰化東南後來依沃旭維護作業計畫的附圖畫了陣列海纜示意線（precision: schematic，見 cables.geojson 說明）；"
+     "西南一階只在航港局〈海纜保護工補強作業〉作業計畫裡有黑白掃描的配置圖，同排海纜被保護工範圍的粗線蓋住、看不出在哪裡斷開，所以沒畫。"
      "沒有逐條海纜座標；cables.geojson 以廊道面呈現。漁業署的大彰化東南、西南一階海纜維護通報（id 894、975、976）只有風場角點與廊道，"
      "角點和環說書完全一致。"
      "2026-12-11 再把海軍大氣海洋局航船布告網頁上全部 2,372 則的標題篩過一次，2019 年以後與風場、海纜、海上工程有關而本專案還沒收錄的 "
