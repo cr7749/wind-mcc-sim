@@ -312,12 +312,12 @@ function buildMap() {
 
   // 提示框與點選
   const tip = $("#tooltip");
-  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "grid-points", "turbines", "cables-export", "cables-array", "cables-array-schematic", "cables-corridor",
+  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "oss-points", "grid-points", "turbines", "cables-export", "cables-array", "cables-array-schematic", "cables-corridor",
     "power-routes", "power-routes-est", "corridors-lane", "corridors-fill", Cur.layer, "farms-fill", "potential-fill"];
   const tipHtml = (f) => {
     const id = f.layer.id;
     return id === "farms-fill" ? farmTip(f.properties) : id === "atons" ? atonTip(f.properties) : id === "turbines" ? turbineTip(f.properties) : id === Cur.layer ? Cur.tipHtml(f.properties)
-      : id === "grid-points" ? Power.gridTip(f.properties) : id.startsWith("power-routes") ? Power.routeTip(f.properties)
+      : id === "oss-points" ? Power.ossTip(f.properties) : id === "grid-points" ? Power.gridTip(f.properties) : id.startsWith("power-routes") ? Power.routeTip(f.properties)
       : id.startsWith("corridors") ? Power.corridorTip(f.properties)
       : id === "potential-fill" ? potentialTip(f.properties)
       : id.startsWith("cables") ? cableTip(f.properties) : vesselTip(S.vessels.get(f.properties.mmsi));

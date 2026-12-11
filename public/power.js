@@ -280,8 +280,16 @@ const Power = (() => {
   function routeTip(p) {
     const n = st.now[p.farm_id] || {};
     const via = { export_cable: "沿輸出海纜", cable_corridor: "沿海纜廊道", straight: "直線示意（沒有海纜資料）" }[p.route_basis];
+    const from = { satellite: "海上變電站（衛星影像偵測）", export_end: "海上變電站（輸出海纜端點）", schematic: "海上變電站（業者附圖）",
+      no_oss: "沒有海上變電站，從風機串出發", centroid: "風場中心（沒有變電站資料）" }[p.start_basis];
     return `<b>${esc(p.farm)} → ${esc(p.grid)}</b><span>${n.src === "none" ? "施工中，尚未發電" : `${num(n.mw)} MW・${n.src === "taipower" ? "台電即時" : "推估"}`}` +
-      `<br>路線：${via}，上岸後直線接到併網點（陸上路徑示意）<br>併網點：${BASIS[p.grid_basis] || ""}</span>`;
+      (from ? `<br>起點：${from}` : "") + `<br>路線：${via}，上岸後直線接到併網點（陸上路徑示意）<br>併網點：${BASIS[p.grid_basis] || ""}</span>`;
+  }
+  const OSS_BASIS = { satellite: "Sentinel-2 衛星影像偵測（非官方座標）", export_end: "輸出海纜海上端點（布告座標）",
+    schematic: "業者附圖判讀", centroid: "沒有資料，用風場中心" };
+  function ossTip(p) {
+    return `<b>${esc(p.farm)} 海上變電站</b><span>位置依據：${OSS_BASIS[p.basis] || esc(p.basis)}<br><small>${esc(p.note)}</small>` +
+      `<br>電力流向的光點從這裡出發</span>`;
   }
   // 廊道外圍與案場範圍的提示；案場範圍的屬性少，從同一條廊道的外圍補
   function corridorTip(p) {
@@ -298,7 +306,7 @@ const Power = (() => {
   // ---------------------------------------------------------------- 開關、啟動
   function setVisible(on) {
     st.on = on;
-    for (const id of ["power-routes", "power-routes-est"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    for (const id of ["power-routes", "power-routes-est", "oss-points"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
     if (st.canvas) st.canvas.style.display = on ? "" : "none";
     if (!on) { cancelAnimationFrame(st.raf); st.raf = 0; } else play();
   }
@@ -347,6 +355,10 @@ const Power = (() => {
     { id: "power-routes-est", type: "line", source: "grid", filter: ["all", ["==", ["get", "kind"], "route"], ["==", ["get", "grid_basis"], "estimate"]],
       paint: { "line-color": COLOR, "line-opacity": 0.35, "line-dasharray": [2, 2], "line-width": ["interpolate", ["linear"], MW, 0, 0.8, 300, 2.5, 900, 5] },
       layout: { "line-join": "round" } },
+    // 海上變電站（光點起點）：深色圓點、發電量色外框
+    { id: "oss-points", type: "circle", source: "grid", filter: ["all", ["==", ["get", "kind"], "oss"], ["!=", ["get", "basis"], "no_oss"]],
+      paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 2.5, 12, 5], "circle-color": "#1b1b1b",
+        "circle-stroke-color": COLOR, "circle-stroke-width": 1.5 } },
     { id: "grid-points", type: "circle", source: "grid", filter: ["==", ["get", "kind"], "grid_point"],
       paint: {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, ["+", 2.5, ["/", ["sqrt", MW], 7]], 11, ["+", 4, ["/", ["sqrt", MW], 3.5]]],
@@ -355,6 +367,6 @@ const Power = (() => {
       } },
   ];
 
-  return { init, start, layers, setVisible, farmHtml, gridTip, routeTip, corridorTip, color: COLOR,
+  return { init, start, layers, setVisible, farmHtml, gridTip, routeTip, corridorTip, ossTip, color: COLOR,
     status: () => ({ rt: st.rt?.time, rtErr: st.rtErr, now: st.now }) };
 })();

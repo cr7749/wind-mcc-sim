@@ -6,6 +6,7 @@
   data/raw/grid/taipower_corridors_2026-12-08.csv     共同廊道與併網點的對應、彩虹橋數量
   data/raw/grid/taipower_corridor_gps_2023-11.csv      共同廊道 GPS 點位（台電公告第二版，tools/extract_corridor_gps.py 從 PDF 轉出）
   data/raw/grid/farm_power.json                        各風場的機型、台電機組名稱、併網點與依據
+  data/raw/grid/oss.json                               沒有輸出海纜座標的風場的海上變電站位置（衛星偵測等）
   data/windfarms.geojson、data/cables.geojson
 寫：
   data/grid.geojson   併網點（Point）、風場到併網點的路線（LineString）、共同廊道（Polygon，有 GPS 資料時）
@@ -163,26 +164,60 @@ def read_corridor_gps(corridor_rows):
     return out
 
 
-def route_for(fid, farm, gp, cables):
-    """風場中心 → 輸出海纜（或海纜廊道）→ 上岸點 → 併網點。回傳 (座標, 依據)。"""
-    c0 = centroid(farm["geometry"]["coordinates"][0])
-    end = [gp["lon"], gp["lat"]]
+OSS_JSON = os.path.join(RAW, "oss.json")
+
+
+def export_sea_end(fid, cables, end):
+    """最長那條輸出海纜在海上的那一端（離併網點較遠的一端）與整條線（由海往岸）。"""
     exports = [c for c in cables if c["properties"].get("farm_id") == fid and c["properties"]["kind"] == "export"]
-    if exports:
-        def length(c):
-            g = c["geometry"]["coordinates"]
-            return sum(km(g[i], g[i + 1]) for i in range(len(g) - 1))
-        line = list(max(exports, key=length)["geometry"]["coordinates"])
-        if km(line[0], end) < km(line[-1], end):
-            line.reverse()  # 由海上往岸上
-        return [c0] + line + [end], "export_cable"
+    if not exports:
+        return None, None
+    def length(c):
+        g = c["geometry"]["coordinates"]
+        return sum(km(g[i], g[i + 1]) for i in range(len(g) - 1))
+    line = list(max(exports, key=length)["geometry"]["coordinates"])
+    if km(line[0], end) < km(line[-1], end):
+        line.reverse()
+    return line[0], line
+
+
+def oss_for(fid, farm, gp, cables, manual):
+    """光點的起點：海上變電站。回傳 (座標, 依據代碼, 說明)。
+    1. oss.json 有的（衛星影像偵測、業者附圖）；2. 輸出海纜在海上的端點（布告座標，海纜都從變電站出發）；
+    3. 沒有海上變電站的風場（風機串直接上岸）用輸出海纜海上端的風機；4. 都沒有就用風場中心。"""
+    end = [gp["lon"], gp["lat"]]
+    if fid in manual:
+        m = manual[fid]
+        return [m["lon"], m["lat"]], m["basis"], m["note"]
+    sea, _ = export_sea_end(fid, cables, end)
+    if sea:
+        if fid in NO_OSS:
+            return sea, "no_oss", NO_OSS[fid]
+        return sea, "export_end", "輸出海纜在海上的端點（航船布告／業者通報座標），即海上變電站位置"
+    return centroid(farm["geometry"]["coordinates"][0]), "centroid", "沒有海上變電站資料，用風場中心"
+
+
+# 沒有海上變電站的風場：風機串直接用輸出海纜上岸
+NO_OSS = {
+    "formosa1": "海洋示範沒有海上變電站，各組海纜串接風機後直接上岸；起點是最長那組海纜在海上的第一支風機",
+    "haineng": "海能沒有海上變電站，四組內陣列海纜各從一支風機（A01～D01）直接接上岸（TJB）；起點是最長那組的風機",
+    "zhongneng": "中能的輸出海纜在海上的端點都緊鄰風機（< 25 m），沒有海上變電站；起點是最長那條輸出海纜接的風機",
+}
+
+
+def route_for(fid, farm, gp, cables, oss):
+    """海上變電站 → 輸出海纜（或海纜廊道）→ 上岸點 → 併網點。回傳 (座標, 依據)。"""
+    end = [gp["lon"], gp["lat"]]
+    sea, line = export_sea_end(fid, cables, end)
+    if line:
+        return ([oss] if km(oss, line[0]) > 0.05 else []) + line + [end], "export_cable"
     corridors = [c for c in cables if c["properties"].get("farm_id") == fid and c["properties"]["kind"] == "corridor"]
     if corridors:
         ring = max(corridors, key=lambda c: len(c["geometry"]["coordinates"][0]))["geometry"]["coordinates"][0]
         land = min(ring, key=lambda p: km(p, end))
-        sea = max(ring, key=lambda p: km(p, end))
-        return [c0, sea, land, end], "cable_corridor"
-    return [c0, end], "straight"
+        sea = min(ring, key=lambda p: km(p, oss))  # 從變電站進入廊道最近的一點
+        return [oss, sea, land, end], "cable_corridor"
+    return [oss, end], "straight"
 
 
 def main():
@@ -192,6 +227,7 @@ def main():
     cfg = json.load(open(os.path.join(RAW, "farm_power.json"), encoding="utf-8"))
     farms = {f["properties"]["id"]: f for f in json.load(open(os.path.join(ROOT, "data", "windfarms.geojson"), encoding="utf-8"))["features"]}
     cables = json.load(open(os.path.join(ROOT, "data", "cables.geojson"), encoding="utf-8"))["features"]
+    manual = json.load(open(OSS_JSON, encoding="utf-8"))["farms"] if os.path.exists(OSS_JSON) else {}
 
     feats = []
     for p in pts.values():
@@ -210,15 +246,19 @@ def main():
         gp = pts.get(norm(c["grid"]))
         if not gp:
             sys.exit(f"{fid} 的併網點 {c['grid']} 沒有座標")
-        coords, route_basis = route_for(fid, farms[fid], gp, cables)
+        oss, oss_basis, oss_note = oss_for(fid, farms[fid], gp, cables, manual)
+        coords, route_basis = route_for(fid, farms[fid], gp, cables, oss)
+        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(oss[0], 6), round(oss[1], 6)]},
+                      "properties": {"kind": "oss", "farm_id": fid, "farm": farms[fid]["properties"]["name"],
+                                     "basis": oss_basis, "note": oss_note}})
         nearest = min(pts.values(), key=lambda q: km(coords[0], [q["lon"], q["lat"]]))
         feats.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[round(x, 5), round(y, 5)] for x, y in coords]},
                       "properties": {"kind": "route", "farm_id": fid, "farm": farms[fid]["properties"]["name"], "grid": gp["id"],
-                                     "grid_basis": c["grid_basis"], "route_basis": route_basis}})
+                                     "grid_basis": c["grid_basis"], "route_basis": route_basis, "start_basis": oss_basis}})
         power["farms"][fid] = {k: c[k] for k in ("units", "taipower", "grid", "grid_basis", "grid_note", "online") if k in c}
         if c.get("taipower_share_with"):
             power["farms"][fid]["taipower_share_with"] = c["taipower_share_with"]
-        print(f"{fid:10s} → {gp['id']:8s} {c['grid_basis']:8s} 路線 {route_basis:14s}（離風場最近的表列併網點：{nearest['id']}）")
+        print(f"{fid:10s} → {gp['id']:8s} {c['grid_basis']:8s} 路線 {route_basis:14s} 起點 {oss_basis:12s}（離風場最近的表列併網點：{nearest['id']}）")
 
     for g in gps:
         feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [g["ring"]]}, "properties": g["props"]})

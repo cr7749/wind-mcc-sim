@@ -87,7 +87,7 @@ const Cur = (() => {
         visibility: st.on ? "visible" : "none",
       },
       paint: {
-        "icon-color": ["interpolate", ["linear"], ["get", "ms"], 0, "#98a85a", 0.5, "#c6de6a", 1, "#f0f8b4"],
+        "icon-color": ["interpolate", ["linear"], ["get", "ms"], 0, "#4e8f5a", 0.5, "#5fd17a", 1, "#c3ffd0"],
         "icon-opacity": ["interpolate", ["linear"], ["get", "ms"], 0, 0.6, 0.3, 0.85, 1, 1],
       },
     }, before);
