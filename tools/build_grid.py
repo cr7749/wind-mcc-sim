@@ -156,6 +156,62 @@ NO_OSS = {
 CORRIDOR_OF = {"xidao": "changfang"}  # 西島和彰芳共用施工布告切出的海纜廊道
 
 
+def corridor_path(ring, a, b, cell_km=0.04):
+    """在廊道多邊形裡從 a 走到 b、盡量貼著中線的路徑（經緯度點列）。
+    把多邊形切成約 40 m 的格子，每格的成本和離邊界的距離成反比，用最短路徑找出走在廊道中間的線，再化簡。"""
+    import heapq
+    import numpy as np
+    import shapely
+    from shapely.geometry import LineString, Polygon
+    lat0 = math.radians(sum(p[1] for p in ring) / len(ring))
+    kx, ky = 111.32 * math.cos(lat0), 110.57
+    to_xy = lambda p: (p[0] * kx, p[1] * ky)
+    poly = Polygon([to_xy(p) for p in ring]).buffer(0)
+    x0, y0, x1, y1 = poly.bounds
+    xs = np.arange(x0 + cell_km / 2, x1, cell_km)
+    ys = np.arange(y0 + cell_km / 2, y1, cell_km)
+    X, Y = np.meshgrid(xs, ys)
+    inside = shapely.contains_xy(poly, X, Y)
+    dist = np.where(inside, shapely.distance(poly.boundary, shapely.points(X, Y)), 0)
+    if inside.sum() < 2:
+        return [a, b]
+    iy, ix = np.nonzero(inside)
+    def nearest_cell(p):
+        x, y = to_xy(p)
+        k = int(np.argmin((X[iy, ix] - x) ** 2 + (Y[iy, ix] - y) ** 2))
+        return iy[k], ix[k]
+    start, goal = nearest_cell(a), nearest_cell(b)
+    H, W = inside.shape
+    best = {start: 0.0}
+    prev = {}
+    heap = [(0.0, start)]
+    steps = [(dy, dx, math.hypot(dy, dx) * cell_km) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if u == goal:
+            break
+        if d > best.get(u, 1e18):
+            continue
+        for dy, dx, step in steps:
+            v = (u[0] + dy, u[1] + dx)
+            if not (0 <= v[0] < H and 0 <= v[1] < W) or not inside[v]:
+                continue
+            nd = d + step / (dist[v] + 0.01)
+            if nd < best.get(v, 1e18):
+                best[v] = nd
+                prev[v] = u
+                heapq.heappush(heap, (nd, v))
+    if goal not in prev and goal != start:
+        return [a, b]
+    cells = [goal]
+    while cells[-1] != start:
+        cells.append(prev[cells[-1]])
+    cells.reverse()
+    line = LineString([(xs[c[1]], ys[c[0]]) for c in cells]).simplify(cell_km * 1.5)
+    pts = [[x / kx, y / ky] for x, y in line.coords]
+    return [a] + pts + [b]
+
+
 def route_for(fid, farm, gp, cables, oss, oss_basis, nearest=False):
     """海上變電站 → 輸出海纜（或海纜廊道）→ 上岸點 → 併網點。回傳 (座標, 依據)。"""
     end = [gp["lon"], gp["lat"]]
@@ -171,8 +227,10 @@ def route_for(fid, farm, gp, cables, oss, oss_basis, nearest=False):
             ring = max(corridors, key=lambda c: len(c["geometry"]["coordinates"][0]))["geometry"]["coordinates"][0]
         land = min(ring, key=lambda p: km(p, end))
         sea = min(ring, key=lambda p: km(p, oss))  # 從變電站（或風場中心）進入廊道最近的一點
+        # 廊道是彎的長條：沿廊道中線走，不直接連兩端（直線會切出廊道外）
+        mid = corridor_path(ring, sea, land)
         # 沒有海上變電站：光點從海纜離開風場的地方出發
-        return ([] if oss_basis == "no_oss" else [oss]) + [sea, land, end], "cable_corridor"
+        return ([] if oss_basis == "no_oss" else [oss]) + mid + [end], "cable_corridor"
     return [oss, end], "straight"
 
 
