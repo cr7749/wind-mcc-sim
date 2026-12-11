@@ -297,7 +297,7 @@ const Power = (() => {
     return `<div class="met-tip pw-tip">
       <div>${line}</div>
       <div>機型：${models}${adj}</div>
-      <div>併網點：${esc(g?.name || c.grid)}${c.grid_also ? `（${Math.round((c.grid_share || 1) * 100)}%）、` + c.grid_also.map((x) => `${esc(gridName(x.grid))}（${Math.round(x.share * 100)}%）`).join("、") : ""}・${BASIS[c.grid_basis] || ""}</div>
+      <div>併網點：${esc(g?.name || c.grid)}${c.grid_also ? `（${Math.round((c.grid_share || 1) * 100)}%）、` + c.grid_also.map((x) => `${esc(gridName(x.grid))}（${Math.round(x.share * 100)}%${x.basis && x.basis !== c.grid_basis ? "，" + (BASIS[x.basis] || "") : ""}）`).join("、") : ""}・${BASIS[c.grid_basis] || ""}</div>
       ${spark(fid)}
       <span class="met-src">${c.taipower?.length ? `台電機組：${esc(c.taipower.join("、"))}${c.taipower_share_with ? "（與" + esc(farmProp(c.taipower_share_with)?.name || "") + "合計，依風機數拆分）" : ""}・` : ""}${st.rtErr ? esc(st.rtErr) + "・" : ""}推估＝Open-Meteo 100 m 風速 × 機型功率曲線，非實測</span></div>`;
   }

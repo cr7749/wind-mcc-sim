@@ -206,21 +206,21 @@ def main():
                       "properties": {"kind": "oss", "farm_id": fid, "farm": farms[fid]["properties"]["name"],
                                      "basis": oss_basis, "note": oss_note}})
         # 主要併網點＋其他併網點（grid_also，依 share 分配發電量）
-        targets = [(gp, c.get("grid_share", 1))]
+        targets = [(gp, c.get("grid_share", 1), c["grid_basis"])]
         for extra in c.get("grid_also", []):
             g2 = pts.get(norm(extra["grid"]))
             if not g2:
                 sys.exit(f"{fid} 的併網點 {extra['grid']} 沒有座標")
-            targets.append((g2, extra["share"]))
-        if abs(sum(sh for _, sh in targets) - 1) > 1e-6:
+            targets.append((g2, extra["share"], extra.get("basis", c["grid_basis"])))
+        if abs(sum(t[1] for t in targets) - 1) > 1e-3:
             sys.exit(f"{fid} 的 grid_share 合計不是 1")
-        for g, share in targets:
+        for g, share, basis in targets:
             coords, route_basis = route_for(fid, farms[fid], g, cables, oss, oss_basis, nearest=len(targets) > 1)
             nearest = min(pts.values(), key=lambda q: km(coords[0], [q["lon"], q["lat"]]))
             feats.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[round(x, 5), round(y, 5)] for x, y in coords]},
                           "properties": {"kind": "route", "farm_id": fid, "farm": farms[fid]["properties"]["name"], "grid": g["id"], "share": share,
-                                         "grid_basis": c["grid_basis"], "route_basis": route_basis, "start_basis": oss_basis}})
-            print(f"{fid:10s} → {g['id']:8s} {share:.0%} {c['grid_basis']:8s} 路線 {route_basis:14s} 起點 {oss_basis:12s}（離風場最近的併網點：{nearest['id']}）")
+                                         "grid_basis": basis, "route_basis": route_basis, "start_basis": oss_basis}})
+            print(f"{fid:10s} → {g['id']:8s} {share:.0%} {basis:8s} 路線 {route_basis:14s} 起點 {oss_basis:12s}（離風場最近的併網點：{nearest['id']}）")
         power["farms"][fid] = {k: c[k] for k in ("units", "taipower", "grid", "grid_share", "grid_also", "grid_basis", "grid_note", "online") if k in c}
         if c.get("taipower_share_with"):
             power["farms"][fid]["taipower_share_with"] = c["taipower_share_with"]
