@@ -305,11 +305,10 @@ const Power = (() => {
       const n = st.now[r.farm_id] || {};
       return `${esc(farmProp(r.farm_id)?.name || r.farm_id)} ${n.src === "none" ? "施工中" : num(n.mw) + " MW" + (n.src === "estimate" ? "（推估）" : "")}`;
     });
-    return `<b>${esc(p.name)}</b><span>${esc(p.region)}・${p.kv} kV 併網點` +
+    return `<b>${esc(p.name)}</b><span>併網點・${esc(p.address)}` +
       (rows.length ? `<br>接入風場：${rows.join("、")}<br>合計約 <strong>${num(p.mw)}</strong> MW` : "<br>目前沒有已知接入的離岸風場") +
-      `<br>可用容量：2030–2035 年 ${num(p.cap_2030_35)} MW・2036–2039 年 ${num(p.cap_2036_39)} MW` +
-      (p.corridors ? `<br>共同廊道：${esc(p.corridors)}` : "") +
-      `<br><small>來源：${esc(p.source)}；風場與併網點的對應多為推估，點風場看依據</small></span>`;
+      `<br>提到這個併網點的公開文件：${esc(p.named_in)}` +
+      `<br><small>${esc(p.source)}；風場與併網點的對應多為推估，點風場看依據</small></span>`;
   }
   function routeTip(p) {
     const n = st.now[p.farm_id] || {};
@@ -328,10 +327,8 @@ const Power = (() => {
   // 廊道外圍與案場範圍的提示；案場範圍的屬性少，從同一條廊道的外圍補
   function corridorTip(p) {
     const outer = p.kind === "corridor" ? p : st.grid.features.find((f) => f.properties.kind === "corridor" && f.properties.name === p.name && f.properties.zone === p.zone)?.properties || p;
-    const br = (a, b) => (a || b ? `<br>彩虹橋：實際可用 ${esc(String(a || "—"))}・台電規劃 ${esc(String(b || "—"))}（每座約可上岸 500–600 MW）` : "");
     return `<b>${esc(p.name)}${p.zone ? " " + esc(p.zone) : ""}${p.kind === "corridor_lane" ? `・案場 ${p.lane}` : ""}</b><span>共同上岸廊道（台電規劃）` +
       (outer.lanes ? `<br>可供 ${outer.lanes} 家案場、上岸端寬約 ${num(outer.shore_m)} m、20 m 等深線寬約 ${num(outer.isobath_m)} m、長約 ${outer.length_km} km` : "<br>公告只有範圍四角，沒有劃分案場") +
-      (outer.grid_points ? `<br>對應併網點：${esc(outer.grid_points)}` : "") + br(outer.bridges_actual, outer.bridges_planned) +
       (outer.extra_landing ? `<br>${esc(outer.extra_landing)}` : "") +
       (outer.lanes ? `<br><small>範圍：上岸端到 20 m 等深線，海纜間距加大到 3 倍水深，所以呈扇形</small>` : "") +
       `<br><small>來源：${esc(p.source)}</small></span>`;

@@ -2,8 +2,7 @@
 """產生併網點、電力流向路線與風機機型資料。
 
 讀：
-  data/raw/grid/taipower_grid_points_2026-12-08.csv   併網點與可用容量（使用者提供的台電資料整理）
-  data/raw/grid/taipower_corridors_2026-12-08.csv     共同廊道與併網點的對應、彩虹橋數量
+  data/raw/grid/grid_points.csv                        併網點：有公開文件寫到的 5 處，座標為地圖搜尋結果
   data/raw/grid/taipower_corridor_gps_2023-11.csv      共同廊道 GPS 點位（台電公告第二版，tools/extract_corridor_gps.py 從 PDF 轉出）
   data/raw/grid/farm_power.json                        各風場的機型、台電機組名稱、併網點與依據
   data/raw/grid/oss.json                               沒有輸出海纜座標的風場的海上變電站位置（衛星偵測等）
@@ -23,14 +22,14 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw", "grid")
-GP_CSV = os.path.join(RAW, "taipower_grid_points_2026-12-08.csv")
-CO_CSV = os.path.join(RAW, "taipower_corridors_2026-12-08.csv")
+GP_CSV = os.path.join(RAW, "grid_points.csv")
 GPS_CSV = os.path.join(RAW, "taipower_corridor_gps_2023-11.csv")
 GPS_SRC = "台電〈離岸風力區塊開發共同廊道 GPS 點位座標〉第二版（112 年 11 月，經濟部經能字第 11258024960 號函准予修正）"
 # 彰化北側、南側廊道是另一份較早的公告：只有外圍 A～D 四點（TWD97 經緯度），沒有案場劃分
 CH_CSV = os.path.join(RAW, "taipower_changhua_corridors_2017.csv")
 CH_SRC = "台電公告〈彰化離岸風電海纜上岸共同廊道範圍〉（依經濟部 106 年 8 月 2 日經能字第 10602611030 號函）"
-SRC_NAME = "台電離岸風電併網點與可用容量（2026-12-08 整理）"
+SRC_NAME = "座標：地圖搜尋結果，已和台電〈變電所電磁場資訊〉（政府資料開放平台）的所在地路名與衛星影像核對"
+EMF_URL = "https://data.gov.tw/dataset/16877"
 
 
 def norm(name):
@@ -50,71 +49,18 @@ def centroid(ring):
 
 
 def read_grid_points():
-    pts, region, skipped, prev = {}, "", [], ""
+    """併網點：只收有公開文件寫到的變電所（named_in），座標為地圖搜尋結果。"""
+    pts = {}
     with open(GP_CSV, encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            region = row["區域"] or region
-            name = norm(row["併網點"])
-            if name.startswith("總量"):
-                continue
-            if not name:  # 沒有名稱的補充列（例如大潭、通霄底下），不知道屬於哪個點，只記下來
-                skipped.append(f"{region} 未命名列（緊接在{prev}之後）{row['電壓層級(kV)']} kV（{float(row['2030-2035年可用容量'] or 0):g}／{float(row['2036-2039年可用容量'] or 0):g} MW）")
-                continue
-            prev = name
-            # 欄名填反了：WGS84_X 是緯度、WGS84_Y 是經度
-            lat, lon = row["WGS84_X"], row["WGS84_Y"]
-            cap1, cap2 = float(row["2030-2035年可用容量"] or 0), float(row["2036-2039年可用容量"] or 0)
-            if not lat or not lon:
-                skipped.append(f"{region} {name} {row['電壓層級(kV)']} kV（{cap1:g}／{cap2:g} MW）")
-                continue
-            lat, lon = float(lat), float(lon)
-            assert 21 < lat < 26 and 119 < lon < 123, (name, lat, lon)
-            pid = name
-            if pid in pts:  # 同名不同列（目前沒有），保險起見加後綴
-                pid += f"#{len(pts)}"
-            pts[pid] = {
-                "id": pid, "name": name, "region": region, "kv": int(float(row["電壓層級(kV)"])),
-                "cap_2030_35": cap1, "cap_2036_39": cap2, "lon": round(lon, 6), "lat": round(lat, 6),
-                "corridors": [],
-            }
-    return pts, skipped
+            lon, lat = float(row["lon"]), float(row["lat"])
+            assert 21 < lat < 26 and 119 < lon < 123, (row["id"], lat, lon)
+            pts[norm(row["id"])] = {"id": norm(row["id"]), "name": row["name"], "address": row["address"],
+                                    "named_in": row["named_in"], "lon": round(lon, 6), "lat": round(lat, 6)}
+    return pts
 
 
-def read_corridors(pts):
-    """共同廊道 → 併網點的對應。第一列有廊道名稱與彩虹橋數，下面幾列沿用同一條廊道。"""
-    rows, cur = [], None
-    with open(CO_CSV, encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            if (row["區域"] or "").startswith("備註"):
-                continue
-            if row["共同廊道"]:
-                # 同一條廊道跨兩個縣市時會出現兩次（竹南廊道：新竹、苗栗），合併成一筆
-                cur = next((c for c in rows if c["name"] == row["共同廊道"]), None)
-                if not cur:
-                    cur = {"name": row["共同廊道"], "region": row["區域"], "points": [], "bridges_actual": "", "bridges_planned": ""}
-                    rows.append(cur)
-                cur["bridges_actual"] = cur["bridges_actual"] or row["彩虹橋可用量_實際"]
-                cur["bridges_planned"] = cur["bridges_planned"] or row["彩虹橋可用量_台電規劃"]
-            if cur and row["併網點"] and norm(row["併網點"]) not in cur["points"]:
-                cur["points"].append(norm(row["併網點"]))
-    for c in rows:
-        for p in c["points"]:
-            if p in pts and c["name"] not in pts[p]["corridors"]:
-                pts[p]["corridors"].append(c["name"])
-    return rows
-
-
-def bridges(text, zone):
-    """彩虹橋數量；竹南廊道分區寫成「1區：0\n2區：1\n3區：0」，有分區時只取該區。"""
-    text = (text or "").strip()
-    if zone:
-        m = re.search(re.escape(zone) + r"\s*[：:]\s*(\d+)", text)
-        if m:
-            return m.group(1)
-    return text.replace("\n", "；")
-
-
-def read_corridor_gps(corridor_rows):
+def read_corridor_gps():
     """共同廊道 GPS 點位 → 多邊形：廊道外圍（A、B、C、D）、竹南各區的廊道邊界（1A～3D）、各案場範圍（a、b、c、d）。
     A、B（a、b）在上岸端，C、D（c、d）在 20 m 等深線。安風另有 E 點（大安溪口海堤內可上岸），記在屬性裡。"""
     groups, srcs = {}, {}
@@ -127,7 +73,6 @@ def read_corridor_gps(corridor_rows):
                 lon, lat = row.get("lon_use") or row["lon"], row.get("lat_use") or row["lat"]
                 groups.setdefault(key, {})[row["corner"]] = [float(lon), float(lat)]
                 srcs[key] = src
-    info = {c["name"]: c for c in corridor_rows}
     lanes = {}
     for (name, zone, part) in groups:
         if part.startswith("lane"):
@@ -139,20 +84,13 @@ def read_corridor_gps(corridor_rows):
         props = {"name": name, "zone": zone, "source": srcs[(name, zone, part)]}
         if part == "outer" and srcs[(name, zone, part)] == CH_SRC:
             # 較早的公告只有四角，沒有上岸端／等深線的定義與案場劃分
-            c = info.get(name, {})
-            props.update({"kind": "corridor", "lanes": 0, "grid_points": "、".join(c.get("points", [])),
-                          "bridges_actual": bridges(c.get("bridges_actual"), zone),
-                          "bridges_planned": bridges(c.get("bridges_planned"), zone)})
+            props.update({"kind": "corridor", "lanes": 0})
         elif part == "outer":
-            c = info.get(name, {})
             props.update({
                 "kind": "corridor", "lanes": lanes.get((name, zone), 0),
                 "shore_m": round(km(pts["A"], pts["B"]) * 1000), "isobath_m": round(km(pts["C"], pts["D"]) * 1000),
                 "length_km": round(km([(pts["A"][0] + pts["B"][0]) / 2, (pts["A"][1] + pts["B"][1]) / 2],
                                       [(pts["C"][0] + pts["D"][0]) / 2, (pts["C"][1] + pts["D"][1]) / 2]), 1),
-                "grid_points": "、".join(c.get("points", [])),
-                "bridges_actual": bridges(c.get("bridges_actual"), zone),
-                "bridges_planned": bridges(c.get("bridges_planned"), zone),
             })
             if "E" in pts:
                 props["extra_landing"] = "另有 E 點：B 點在大安溪口，弧形海堤內土地可規劃為海纜上岸點"
@@ -235,9 +173,8 @@ def route_for(fid, farm, gp, cables, oss, oss_basis):
 
 
 def main():
-    pts, skipped = read_grid_points()
-    corridors = read_corridors(pts)
-    gps = read_corridor_gps(corridors)
+    pts = read_grid_points()
+    gps = read_corridor_gps()
     cfg = json.load(open(os.path.join(RAW, "farm_power.json"), encoding="utf-8"))
     farms = {f["properties"]["id"]: f for f in json.load(open(os.path.join(ROOT, "data", "windfarms.geojson"), encoding="utf-8"))["features"]}
     cables = json.load(open(os.path.join(ROOT, "data", "cables.geojson"), encoding="utf-8"))["features"]
@@ -246,9 +183,8 @@ def main():
     feats = []
     for p in pts.values():
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [p["lon"], p["lat"]]},
-                      "properties": {"kind": "grid_point", "id": p["id"], "name": p["name"], "region": p["region"], "kv": p["kv"],
-                                     "cap_2030_35": p["cap_2030_35"], "cap_2036_39": p["cap_2036_39"],
-                                     "corridors": "、".join(p["corridors"]), "source": SRC_NAME}})
+                      "properties": {"kind": "grid_point", "id": p["id"], "name": p["name"], "address": p["address"],
+                                     "named_in": p["named_in"], "source": SRC_NAME, "source_url": EMF_URL}})
 
     power = {"models": cfg["models"], "farms": {}}
     for fid, c in cfg["farms"].items():
@@ -272,28 +208,21 @@ def main():
         power["farms"][fid] = {k: c[k] for k in ("units", "taipower", "grid", "grid_basis", "grid_note", "online") if k in c}
         if c.get("taipower_share_with"):
             power["farms"][fid]["taipower_share_with"] = c["taipower_share_with"]
-        print(f"{fid:10s} → {gp['id']:8s} {c['grid_basis']:8s} 路線 {route_basis:14s} 起點 {oss_basis:12s}（離風場最近的表列併網點：{nearest['id']}）")
+        print(f"{fid:10s} → {gp['id']:8s} {c['grid_basis']:8s} 路線 {route_basis:14s} 起點 {oss_basis:12s}（離風場最近的併網點：{nearest['id']}）")
 
     for g in gps:
         feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [g["ring"]]}, "properties": g["props"]})
-    meta = {"corridors": corridors, "skipped_points": skipped, "source": SRC_NAME}
+    meta = {"grid_points_source": SRC_NAME, "grid_points_source_url": EMF_URL}
     out = {"type": "FeatureCollection", "meta": meta, "features": feats}
     with open(os.path.join(ROOT, "data", "grid.geojson"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(ROOT, "data", "power.json"), "w", encoding="utf-8") as f:
         json.dump(power, f, ensure_ascii=False, indent=1)
-    print(f"併網點 {len(pts)} 個（沒有座標 {len(skipped)} 列）、路線 {len(power['farms'])} 條、廊道多邊形 {len(gps)} 個")
+    print(f"併網點 {len(pts)} 個、路線 {len(power['farms'])} 條、廊道多邊形 {len(gps)} 個")
     for g in gps:
         p = g["props"]
         if p["kind"] == "corridor":
-            print(f"  {p['name']}{p['zone']}：{p['lanes']} 個案場、上岸端寬 {p.get('shore_m', '—')} m、20 m 等深線寬 {p.get('isobath_m', '—')} m、長 {p.get('length_km', '—')} km；"
-                  f"併網點 {p['grid_points'] or '（Excel 沒列）'}；彩虹橋 實際 {p['bridges_actual'] or '—'}／規劃 {p['bridges_planned'] or '—'}")
-    named = {g["props"]["name"] for g in gps}
-    for c in corridors:
-        if c["name"] not in named:
-            print(f"  Excel 有、台電 GPS 沒有的廊道：{c['name']}（{'、'.join(c['points'])}）")
-    for s in skipped:
-        print("  沒有座標：", s)
+            print(f"  {p['name']}{p['zone']}：{p['lanes']} 個案場、上岸端寬 {p.get('shore_m', '—')} m、20 m 等深線寬 {p.get('isobath_m', '—')} m、長 {p.get('length_km', '—')} km")
 
 
 if __name__ == "__main__":
