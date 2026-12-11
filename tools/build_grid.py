@@ -56,7 +56,8 @@ def read_grid_points():
             lon, lat = float(row["lon"]), float(row["lat"])
             assert 21 < lat < 26 and 119 < lon < 123, (row["id"], lat, lon)
             pts[norm(row["id"])] = {"id": norm(row["id"]), "name": row["name"], "address": row["address"],
-                                    "named_in": row["named_in"], "lon": round(lon, 6), "lat": round(lat, 6)}
+                                    "named_in": row["named_in"], "coord_basis": row["coord_basis"],
+                                    "lon": round(lon, 6), "lat": round(lat, 6)}
     return pts
 
 
@@ -155,7 +156,7 @@ NO_OSS = {
 CORRIDOR_OF = {"xidao": "changfang"}  # 西島和彰芳共用施工布告切出的海纜廊道
 
 
-def route_for(fid, farm, gp, cables, oss, oss_basis):
+def route_for(fid, farm, gp, cables, oss, oss_basis, nearest=False):
     """海上變電站 → 輸出海纜（或海纜廊道）→ 上岸點 → 併網點。回傳 (座標, 依據)。"""
     end = [gp["lon"], gp["lat"]]
     sea, line = export_sea_end(fid, cables, end)
@@ -164,7 +165,10 @@ def route_for(fid, farm, gp, cables, oss, oss_basis):
     cid = CORRIDOR_OF.get(fid, fid)
     corridors = [c for c in cables if c["properties"].get("farm_id") == cid and c["properties"]["kind"] in ("corridor", "cable_area")]
     if corridors:
-        ring = max(corridors, key=lambda c: len(c["geometry"]["coordinates"][0]))["geometry"]["coordinates"][0]
+        if nearest:  # 一座風場分送兩個併網點（允能）：各走離自己併網點最近的那條廊道
+            ring = min(corridors, key=lambda c: min(km(p, end) for p in c["geometry"]["coordinates"][0]))["geometry"]["coordinates"][0]
+        else:
+            ring = max(corridors, key=lambda c: len(c["geometry"]["coordinates"][0]))["geometry"]["coordinates"][0]
         land = min(ring, key=lambda p: km(p, end))
         sea = min(ring, key=lambda p: km(p, oss))  # 從變電站（或風場中心）進入廊道最近的一點
         # 沒有海上變電站：光點從海纜離開風場的地方出發
@@ -184,7 +188,8 @@ def main():
     for p in pts.values():
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [p["lon"], p["lat"]]},
                       "properties": {"kind": "grid_point", "id": p["id"], "name": p["name"], "address": p["address"],
-                                     "named_in": p["named_in"], "source": SRC_NAME, "source_url": EMF_URL}})
+                                     "named_in": p["named_in"], "coord_basis": p["coord_basis"],
+                                     "source": SRC_NAME, "source_url": EMF_URL}})
 
     power = {"models": cfg["models"], "farms": {}}
     for fid, c in cfg["farms"].items():
@@ -197,18 +202,28 @@ def main():
         if not gp:
             sys.exit(f"{fid} 的併網點 {c['grid']} 沒有座標")
         oss, oss_basis, oss_note = oss_for(fid, farms[fid], gp, cables, manual)
-        coords, route_basis = route_for(fid, farms[fid], gp, cables, oss, oss_basis)
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(oss[0], 6), round(oss[1], 6)]},
                       "properties": {"kind": "oss", "farm_id": fid, "farm": farms[fid]["properties"]["name"],
                                      "basis": oss_basis, "note": oss_note}})
-        nearest = min(pts.values(), key=lambda q: km(coords[0], [q["lon"], q["lat"]]))
-        feats.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[round(x, 5), round(y, 5)] for x, y in coords]},
-                      "properties": {"kind": "route", "farm_id": fid, "farm": farms[fid]["properties"]["name"], "grid": gp["id"],
-                                     "grid_basis": c["grid_basis"], "route_basis": route_basis, "start_basis": oss_basis}})
-        power["farms"][fid] = {k: c[k] for k in ("units", "taipower", "grid", "grid_basis", "grid_note", "online") if k in c}
+        # 主要併網點＋其他併網點（grid_also，依 share 分配發電量）
+        targets = [(gp, c.get("grid_share", 1))]
+        for extra in c.get("grid_also", []):
+            g2 = pts.get(norm(extra["grid"]))
+            if not g2:
+                sys.exit(f"{fid} 的併網點 {extra['grid']} 沒有座標")
+            targets.append((g2, extra["share"]))
+        if abs(sum(sh for _, sh in targets) - 1) > 1e-6:
+            sys.exit(f"{fid} 的 grid_share 合計不是 1")
+        for g, share in targets:
+            coords, route_basis = route_for(fid, farms[fid], g, cables, oss, oss_basis, nearest=len(targets) > 1)
+            nearest = min(pts.values(), key=lambda q: km(coords[0], [q["lon"], q["lat"]]))
+            feats.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[round(x, 5), round(y, 5)] for x, y in coords]},
+                          "properties": {"kind": "route", "farm_id": fid, "farm": farms[fid]["properties"]["name"], "grid": g["id"], "share": share,
+                                         "grid_basis": c["grid_basis"], "route_basis": route_basis, "start_basis": oss_basis}})
+            print(f"{fid:10s} → {g['id']:8s} {share:.0%} {c['grid_basis']:8s} 路線 {route_basis:14s} 起點 {oss_basis:12s}（離風場最近的併網點：{nearest['id']}）")
+        power["farms"][fid] = {k: c[k] for k in ("units", "taipower", "grid", "grid_share", "grid_also", "grid_basis", "grid_note", "online") if k in c}
         if c.get("taipower_share_with"):
             power["farms"][fid]["taipower_share_with"] = c["taipower_share_with"]
-        print(f"{fid:10s} → {gp['id']:8s} {c['grid_basis']:8s} 路線 {route_basis:14s} 起點 {oss_basis:12s}（離風場最近的併網點：{nearest['id']}）")
 
     for g in gps:
         feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [g["ring"]]}, "properties": g["props"]})

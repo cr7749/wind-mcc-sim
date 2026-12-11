@@ -304,7 +304,7 @@ function buildMap() {
      <div><i class="sw flow"></i>風場流線：線條順著 10 m 風向流動，底色與線條越亮風越強（0～20 m/s）；Open-Meteo 網格模式預報，非實測</div>
      <div><i class="sw cur"></i>海流：箭頭指向海流「流往」的方向，越長越亮流越快（含潮流，約每 10 km 一支）；滑過箭頭看節數。Open-Meteo（MeteoFrance SMOC）模式預報，近岸準確度有限，非實測、非航行用途</div>
      <div><i class="sw pw"></i>電力流向：風場 → 輸出海纜 → 上岸點 → 併網點，脈搏越密越亮、線越粗＝發電越多（MW），併網點的波紋＝有電接入。實線＝併網點有官方資料或由海纜上岸處推得；虛線＝推估、未查證。發電量用台電即時資料（本機版約 10 分鐘、GitHub Pages 版約 30 分鐘更新）或依風速與機型推估</div>
-     <div><i class="sw dot" style="background:${Power.color};border:1px solid #efefef"></i>併網點（台電變電所，只列有公開文件提到的 6 處）：圓越大＝目前接入的發電越多。滑過看位置與出處</div>
+     <div><i class="sw dot" style="background:${Power.color};border:1px solid #efefef"></i>併網點（台電變電所，只列有公開文件提到的 8 處）：圓越大＝目前接入的發電越多。滑過看位置與出處</div>
      <div><i class="sw" style="background:${Power.color};opacity:.35;outline:1px dashed ${Power.color}"></i>共同廊道（規劃）：台電公告的 10 處離岸風電共同上岸廊道（觀音、竹南、後龍、通霄、房裡、安風、中清、港風、彰化北側、彰化南側），淡色＝廊道範圍、深色條＝各案場（一家開發商一條）、虛線＝竹南分區邊界；圖層預設關閉</div>
      <div><i class="sw" style="background:${POTENTIAL_COLOR};opacity:.35;outline:1px dashed ${POTENTIAL_COLOR}"></i>潛力場址：36 處離岸風電潛力場址（新北到屏東），滑過看公告面積與重疊的風場；圖層預設關閉</div>
      <div><i class="sw sat"></i>衛星影像：點風場後在地圖左上角疊上 Sentinel-2 灰階影像（每天更新挑圖，拍攝日期見面板；圖上的船是拍攝當時的）</div>
