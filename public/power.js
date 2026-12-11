@@ -99,12 +99,10 @@ const Power = (() => {
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
         if (!d.time || !Array.isArray(d.units)) throw new Error("格式不對");
-        const prev = st.rt?.time;
-        st.rt = d; st.rtSrc = src; st.rtAt = Date.now();
+        st.rt = d; st.rtSrc = src; st.rtAt = st.checkedAt = Date.now();
         st.rtErr = rtAge() > src.stale ? `台電資料 ${d.time.slice(11, 16)} 已超過 ${src.stale} 分鐘沒更新，改用推估` : "";
         update();
-        if (d.time !== prev && !st.rtErr) eventUpdate();
-        eventState(st.rtErr ? "power_stale" : "");
+        renderStatus();
         return;
       } catch (e) {
         errs.push(`${src.label}：${e.message || e}`);
@@ -112,21 +110,28 @@ const Power = (() => {
     }
     st.rtErr = `抓不到台電即時資料（${errs.join("；")}），改用推估`;
     update();
-    eventState("power_err");
+    st.checkedAt = Date.now();
+    renderStatus();
   }
-  // 事件記錄：台電資料時間有變才記一筆「台電更新」；抓不到或過期只在狀態改變時記一次，恢復時下一筆「台電更新」就是恢復
-  function eventUpdate() {
-    const rows = Object.entries(st.now).filter(([, n]) => n.src === "taipower")
-      .map(([fid, n]) => [farmProp(fid)?.name || fid, n.mw, fid]).sort((a, b) => b[1] - a[1]);
-    if (!rows.length) return;
-    const total = rows.reduce((a, [, mw]) => a + mw, 0);
-    addEvent("power_update", { farm: rows[0][2], text: `台電即時發電量 ${st.rt.time.slice(11, 16)}（${st.rtSrc.label}）：離岸風電 ${rows.length} 座合計 ` +
-      `${num(total, 1)} MW；` + rows.slice(0, 3).map(([n, mw]) => `${n} ${num(mw, 1)}`).join("、") + (rows.length > 3 ? "…" : "") });
-  }
-  function eventState(kind) {
-    if (kind === st.evState) return;
-    st.evState = kind;
-    if (kind) addEvent(kind, { text: st.rtErr });
+  // 頂部狀態列：台電資料時間是今天（台灣時間）＝綠燈，不是今天或抓不到＝黃燈；滑過（手機點一下）看最後更新時間
+  function renderStatus() {
+    const el = document.getElementById("power-status");
+    if (!el) return;
+    const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    const t = st.rt?.time;
+    const fresh = !!t && t.slice(0, 10) === today;
+    el.dataset.state = fresh ? "good" : "warning";
+    document.getElementById("power-text").textContent = fresh ? `今日已更新 ${t.slice(11, 16)}` : t ? "今日未更新" : "尚無資料";
+    const rows = Object.values(st.now).filter((n) => n.src === "taipower");
+    const total = rows.reduce((a, n) => a + n.mw, 0);
+    el.title = [
+      "台電即時發電量（各機組發電量即時資訊）",
+      `最後更新：${t ? t.replace("T", " ").slice(0, 16) + "（台電資料時間）" : "—"}`,
+      st.rtSrc ? `來源：${st.rtSrc.label}` : "",
+      rows.length ? `離岸風電 ${rows.length} 座合計 ${num(total, 1)} MW` : "",
+      st.checkedAt ? `最後檢查：${new Date(st.checkedAt + 8 * 3600e3).toISOString().slice(11, 19)}` : "",
+      st.rtErr || "",
+    ].filter(Boolean).join("\n");
   }
 
   // ---------------------------------------------------------------- 目前發電量（每分鐘、或海氣象／台電更新時重算）
@@ -303,11 +308,23 @@ const Power = (() => {
       .map((f, i) => ({ farm_id: f.properties.farm_id, grid: f.properties.grid, coords: f.geometry.coordinates, offset: i * 37 }));
   }
   function start() {
+    // 手機沒有滑鼠移過：點狀態列的燈號就在下面顯示同樣的說明
+    document.getElementById("power-status")?.addEventListener("click", (e) => {
+      if (!matchMedia("(hover: none)").matches) return;
+      e.stopPropagation();
+      const el = e.currentTarget, tip = document.getElementById("tooltip"), r = el.getBoundingClientRect();
+      const [h, ...rest] = el.title.split("\n");
+      tip.innerHTML = `<b>${esc(h)}</b><span>${rest.map(esc).join("<br>")}</span>`;
+      tip.hidden = false;
+      tip.style.left = Math.max(12, Math.min(r.left, innerWidth - tip.offsetWidth - 12)) + "px";
+      tip.style.top = r.bottom + 6 + "px";
+      setTimeout(() => document.addEventListener("click", () => { tip.hidden = true; }, { once: true }), 0);
+    });
     ensureCanvas();
     map.on("resize", () => st.canvas && play());
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadTaipower(); play(); } });
     Met.onUpdate(update);
-    setInterval(() => { if (!document.hidden) update(); }, 60000);
+    setInterval(() => { if (!document.hidden) { update(); renderStatus(); } }, 60000); // 跨過午夜也會轉黃燈
     setInterval(() => { if (!document.hidden) loadTaipower(); }, TP_REFRESH_MIN * 60000);
     loadTaipower();
     play();
