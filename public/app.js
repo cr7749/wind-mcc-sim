@@ -63,8 +63,11 @@ const EVENT_KINDS = {
   met_current: { label: "海流超標", sev: "warning", group: "met" },
   met_ok: { label: "海氣象恢復", sev: "good", group: "met" },
   met_err: { label: "海氣象錯誤", sev: "warning", group: "met" },
+  power_update: { label: "台電更新", sev: "info", group: "power" },
+  power_stale: { label: "台電資料過期", sev: "warning", group: "power" },
+  power_err: { label: "台電抓取失敗", sev: "warning", group: "power" },
 };
-const EVENT_GROUPS = { farm: "進出風場", loiter: "停留／低速", signal: "訊號中斷", upstream: "上游資料源", met: "海氣象" };
+const EVENT_GROUPS = { farm: "進出風場", loiter: "停留／低速", signal: "訊號中斷", upstream: "上游資料源", met: "海氣象", power: "台電發電" };
 
 // ------------------------------------------------------------------ 狀態
 const S = {
@@ -80,7 +83,7 @@ const S = {
   selected: null,
   selectedFarm: null,
   events: [],
-  eventFilter: { farm: true, loiter: true, signal: true, upstream: true, met: true },
+  eventFilter: { farm: true, loiter: true, signal: true, upstream: true, met: true, power: true },
   attributions: new Set(),
   limits: null,
   dirtyMap: true, dirtyLists: true,

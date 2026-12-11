@@ -99,9 +99,12 @@ const Power = (() => {
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
         if (!d.time || !Array.isArray(d.units)) throw new Error("格式不對");
+        const prev = st.rt?.time;
         st.rt = d; st.rtSrc = src; st.rtAt = Date.now();
         st.rtErr = rtAge() > src.stale ? `台電資料 ${d.time.slice(11, 16)} 已超過 ${src.stale} 分鐘沒更新，改用推估` : "";
         update();
+        if (d.time !== prev && !st.rtErr) eventUpdate();
+        eventState(st.rtErr ? "power_stale" : "");
         return;
       } catch (e) {
         errs.push(`${src.label}：${e.message || e}`);
@@ -109,6 +112,21 @@ const Power = (() => {
     }
     st.rtErr = `抓不到台電即時資料（${errs.join("；")}），改用推估`;
     update();
+    eventState("power_err");
+  }
+  // 事件記錄：台電資料時間有變才記一筆「台電更新」；抓不到或過期只在狀態改變時記一次，恢復時下一筆「台電更新」就是恢復
+  function eventUpdate() {
+    const rows = Object.entries(st.now).filter(([, n]) => n.src === "taipower")
+      .map(([fid, n]) => [farmProp(fid)?.name || fid, n.mw, fid]).sort((a, b) => b[1] - a[1]);
+    if (!rows.length) return;
+    const total = rows.reduce((a, [, mw]) => a + mw, 0);
+    addEvent("power_update", { farm: rows[0][2], text: `台電即時發電量 ${st.rt.time.slice(11, 16)}（${st.rtSrc.label}）：離岸風電 ${rows.length} 座合計 ` +
+      `${num(total, 1)} MW；` + rows.slice(0, 3).map(([n, mw]) => `${n} ${num(mw, 1)}`).join("、") + (rows.length > 3 ? "…" : "") });
+  }
+  function eventState(kind) {
+    if (kind === st.evState) return;
+    st.evState = kind;
+    if (kind) addEvent(kind, { text: st.rtErr });
   }
 
   // ---------------------------------------------------------------- 目前發電量（每分鐘、或海氣象／台電更新時重算）
