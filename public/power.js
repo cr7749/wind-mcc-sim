@@ -281,7 +281,7 @@ const Power = (() => {
     const n = st.now[p.farm_id] || {};
     const via = { export_cable: "沿輸出海纜", cable_corridor: "沿海纜廊道", straight: "直線示意（沒有海纜資料）" }[p.route_basis];
     const from = { satellite: "海上變電站（衛星影像偵測）", export_end: "海上變電站（輸出海纜端點）", schematic: "海上變電站（業者附圖）",
-      no_oss: "沒有海上變電站，從風機串出發", centroid: "風場中心（沒有變電站資料）" }[p.start_basis];
+      no_oss: "沒有海上變電站，從風機串（或海纜離開風場處）出發", centroid: "風場中心（沒有變電站資料）" }[p.start_basis];
     return `<b>${esc(p.farm)} → ${esc(p.grid)}</b><span>${n.src === "none" ? "施工中，尚未發電" : `${num(n.mw)} MW・${n.src === "taipower" ? "台電即時" : "推估"}`}` +
       (from ? `<br>起點：${from}` : "") + `<br>路線：${via}，上岸後直線接到併網點（陸上路徑示意）<br>併網點：${BASIS[p.grid_basis] || ""}</span>`;
   }

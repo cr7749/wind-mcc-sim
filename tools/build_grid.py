@@ -194,7 +194,10 @@ def oss_for(fid, farm, gp, cables, manual):
         if fid in NO_OSS:
             return sea, "no_oss", NO_OSS[fid]
         return sea, "export_end", "輸出海纜在海上的端點（航船布告／業者通報座標），即海上變電站位置"
-    return centroid(farm["geometry"]["coordinates"][0]), "centroid", "沒有海上變電站資料，用風場中心"
+    c0 = centroid(farm["geometry"]["coordinates"][0])
+    if fid in NO_OSS:
+        return c0, "no_oss", NO_OSS[fid]
+    return c0, "centroid", "沒有海上變電站資料，用風場中心"
 
 
 # 沒有海上變電站的風場：風機串直接用輸出海纜上岸
@@ -202,21 +205,32 @@ NO_OSS = {
     "formosa1": "海洋示範沒有海上變電站，各組海纜串接風機後直接上岸；起點是最長那組海纜在海上的第一支風機",
     "haineng": "海能沒有海上變電站，四組內陣列海纜各從一支風機（A01～D01）直接接上岸（TJB）；起點是最長那組的風機",
     "zhongneng": "中能的輸出海纜在海上的端點都緊鄰風機（< 25 m），沒有海上變電站；起點是最長那條輸出海纜接的風機",
+    # 以下沒有輸出海纜逐條座標：起點用海纜廊道（或海纜區域）離風場最近的一點，也就是海纜離開風場的地方
+    "yunneng": "允能沒有海上變電站：66 kV 海纜直接送到台西、四湖兩座陸上變電站（Power Technology 等報導）；"
+               "Sentinel-2 在風場外 1.5 km 內也沒有找到風機以外的結構物。起點是海纜廊道離風場最近的一點",
+    "tpc1": "台電一期沒有海上變電站：風機由海纜引接後自永興海埔地上岸、轉陸纜接到大城變電所（環評資料）；"
+            "Sentinel-2 也沒有找到變電站大小的結構物。起點是海纜區域離風場最近的一點",
+    "changfang": "彰芳西島沒有海上變電站：66 kV 陣列海纜串接風機，7 條輸出海纜（合計約 210 km）直接上岸（offshoreWIND.biz 報導）；"
+                 "Sentinel-2 在風場外 1.5 km 內也沒有找到風機以外的結構物。起點是海纜廊道離風場最近的一點",
+    "xidao": "西島與彰芳同一套海纜系統，沒有海上變電站；起點是彰芳海纜廊道離西島最近的一點",
 }
+CORRIDOR_OF = {"xidao": "changfang"}  # 西島和彰芳共用施工布告切出的海纜廊道
 
 
-def route_for(fid, farm, gp, cables, oss):
+def route_for(fid, farm, gp, cables, oss, oss_basis):
     """海上變電站 → 輸出海纜（或海纜廊道）→ 上岸點 → 併網點。回傳 (座標, 依據)。"""
     end = [gp["lon"], gp["lat"]]
     sea, line = export_sea_end(fid, cables, end)
     if line:
         return ([oss] if km(oss, line[0]) > 0.05 else []) + line + [end], "export_cable"
-    corridors = [c for c in cables if c["properties"].get("farm_id") == fid and c["properties"]["kind"] == "corridor"]
+    cid = CORRIDOR_OF.get(fid, fid)
+    corridors = [c for c in cables if c["properties"].get("farm_id") == cid and c["properties"]["kind"] in ("corridor", "cable_area")]
     if corridors:
         ring = max(corridors, key=lambda c: len(c["geometry"]["coordinates"][0]))["geometry"]["coordinates"][0]
         land = min(ring, key=lambda p: km(p, end))
-        sea = min(ring, key=lambda p: km(p, oss))  # 從變電站進入廊道最近的一點
-        return [oss, sea, land, end], "cable_corridor"
+        sea = min(ring, key=lambda p: km(p, oss))  # 從變電站（或風場中心）進入廊道最近的一點
+        # 沒有海上變電站：光點從海纜離開風場的地方出發
+        return ([] if oss_basis == "no_oss" else [oss]) + [sea, land, end], "cable_corridor"
     return [oss, end], "straight"
 
 
@@ -247,7 +261,7 @@ def main():
         if not gp:
             sys.exit(f"{fid} 的併網點 {c['grid']} 沒有座標")
         oss, oss_basis, oss_note = oss_for(fid, farms[fid], gp, cables, manual)
-        coords, route_basis = route_for(fid, farms[fid], gp, cables, oss)
+        coords, route_basis = route_for(fid, farms[fid], gp, cables, oss, oss_basis)
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(oss[0], 6), round(oss[1], 6)]},
                       "properties": {"kind": "oss", "farm_id": fid, "farm": farms[fid]["properties"]["name"],
                                      "basis": oss_basis, "note": oss_note}})
