@@ -1,4 +1,4 @@
-// 電力流向：風場 → 輸出海纜 → 上岸點 → 併網點，線越粗、光點越多＝發電量越大。
+// 電力流向：風場 → 輸出海纜 → 上岸點 → 併網點，線越粗、脈搏越密越亮＝發電量越大。
 // 發電量優先用台電「各機組發電量即時資訊」：本機版由伺服器代抓（/api/taipower-wind，約 10 分鐘新）；
 // GitHub Pages 沒有這個路徑，改讀排程每 30 分鐘抓到 data 分支的檔案（.github/workflows/taipower.yml）。
 // 沒有的風場用 Open-Meteo 100 m 風速 × 各機型功率曲線推估（非實測）。
@@ -19,7 +19,7 @@ const Power = (() => {
     landing: "推估（輸出海纜上岸處最近的併網點）",
     estimate: "推估（未查證）",
   };
-  const st = { power: null, grid: null, farms: {}, rt: null, rtErr: "", rtAt: 0, rtSrc: null, noLocal: false, now: {}, on: true, raf: 0, canvas: null, ctx: null, routes: [] };
+  const st = { power: null, grid: null, farms: {}, rt: null, rtErr: "", rtAt: 0, rtSrc: null, noLocal: false, now: {}, on: true, raf: 0, canvas: null, ctx: null, routes: [], gridPts: [] };
 
   const num = (x, d = 0) => (x == null || Number.isNaN(x) ? "—" : x.toLocaleString("zh-TW", { maximumFractionDigits: d, minimumFractionDigits: d }));
   const unitName = (s) => s.replace(/[（(].*?[)）]/g, "").trim();
@@ -157,7 +157,7 @@ const Power = (() => {
     map.getSource("grid")?.setData({ type: "FeatureCollection", features: feats });
   }
 
-  // ---------------------------------------------------------------- 光點動畫（畫在地圖上方的 canvas，每一幀重新投影，拖動地圖時照畫）
+  // ---------------------------------------------------------------- 脈搏動畫（畫在地圖上方的 canvas，每一幀重新投影，拖動地圖時照畫）
   function ensureCanvas() {
     if (st.canvas) return;
     const c = document.createElement("canvas");
@@ -181,6 +181,17 @@ const Power = (() => {
     return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
   }
   let last = 0;
+  // 脈搏：線本身是實線，一段一段「鼓起來」的亮帶沿線往併網點跑（前緣陡、尾巴長），併網點有一圈圈擴散的波紋。
+  // 發電量越大：脈搏越密、鼓得越粗越亮。
+  const SPEED = 70;   // 畫面上每秒幾個像素
+  const PULSE = 90;   // 一次脈搏的長度（px）：前緣 30%、尾巴 70%
+  const STEP = 3;   // 取樣間距（px）
+  function bulge(d) { // d：離脈搏前緣的距離（px，往後為正）→ 0..1
+    const f = PULSE * 0.3, t = PULSE * 0.7;
+    if (d < -f || d > t) return 0;
+    const x = d < 0 ? -d / f : d / t;
+    return Math.cos((x * Math.PI) / 2) ** 2;
+  }
   function frame(ts) {
     st.raf = 0;
     if (!st.on || document.hidden) return;
@@ -189,7 +200,8 @@ const Power = (() => {
     last = ts;
     const ctx = st.ctx;
     ctx.clearRect(0, 0, st.w, st.h);
-    const SPEED = 55; // 畫面上每秒幾個像素
+    ctx.lineCap = "round";
+    const sec = ts / 1000;
     for (const r of st.routes) {
       const mw = st.now[r.farm_id]?.mw || 0;
       if (mw < 1) continue;
@@ -198,20 +210,42 @@ const Power = (() => {
       for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
       const L = cum[cum.length - 1];
       if (L < 8) continue;
-      // 光點間距依發電量：100 MW 約每 90 px 一顆，800 MW 約每 25 px 一顆
-      const gap = Math.max(22, 160 / Math.sqrt(mw / 30)), n = Math.max(1, Math.floor(L / gap));
-      const tail = Math.min(18, (L / n) * 0.7), width = Math.min(3.2, 1.2 + mw / 300);
-      for (let k = 0; k < n; k++) {
-        const s = ((ts / 1000) * SPEED + (k * L) / n + r.offset) % L;
-        for (let j = 0; j < 4; j++) {
-          const a = along(pts, cum, Math.max(0, s - tail + (j * tail) / 4)), b = along(pts, cum, Math.max(0, s - tail + ((j + 1) * tail) / 4));
-          ctx.strokeStyle = `rgba(255,224,138,${0.15 + j * 0.25})`;
-          ctx.lineWidth = width;
-          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      // 脈搏間距依發電量：100 MW 約每 490 px 一下，600 MW 約每 200 px 一下
+      const gap = Math.max(170, 900 / Math.sqrt(mw / 30));
+      const base = Math.min(4, 0.8 + mw / 250), amp = Math.min(3.5, 1.2 + mw / 250);
+      const head = (sec * SPEED + r.offset) % gap;
+      for (let s0 = head - gap; s0 < L + PULSE; s0 += gap) {
+        const lo = Math.max(0, s0 - PULSE * 0.7), hi = Math.min(L, s0 + PULSE * 0.3);
+        if (hi <= lo) continue;
+        let prev = along(pts, cum, lo);
+        for (let s = lo + STEP; s <= hi + 0.01; s += STEP) {
+          const q = along(pts, cum, Math.min(s, hi)), k = bulge(s0 - (s - STEP / 2));
+          if (k > 0.02) {
+            // 外暈＋亮芯
+            ctx.strokeStyle = `rgba(255,224,138,${0.12 * k})`;
+            ctx.lineWidth = base + amp * k * 2.2;
+            ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+            ctx.strokeStyle = `rgba(255,${Math.round(224 + 22 * k)},${Math.round(138 + 76 * k)},${0.2 + 0.7 * k})`;
+            ctx.lineWidth = base + amp * k;
+            ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+          }
+          prev = q;
         }
-        const h = along(pts, cum, s);
-        ctx.fillStyle = "#fff6d6";
-        ctx.beginPath(); ctx.arc(h[0], h[1], width * 0.8, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    // 併網點的波紋：有接入發電才有，越大越快
+    for (const g of st.gridPts) {
+      const mw = st.routes.filter((r) => r.grid === g.id).reduce((a, r) => a + (st.now[r.farm_id]?.mw || 0), 0);
+      if (mw < 1) continue;
+      const p = map.project(g.coord), period = Math.max(1.2, 2.6 - mw / 800);
+      // 從併網點圓點的邊緣往外擴（半徑和 grid-points 圖層同一個公式）
+      const z = Math.max(7, Math.min(11, map.getZoom())), f = (z - 7) / 4, sq = Math.sqrt(mw);
+      const r0 = (2.5 + sq / 7) * (1 - f) + (4 + sq / 3.5) * f + 1.5;
+      for (let j = 0; j < 2; j++) {
+        const t = ((sec + g.offset) / period + j / 2) % 1;
+        ctx.strokeStyle = `rgba(255,236,180,${0.8 * (1 - t) ** 1.5})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r0 + t * 20, 0, Math.PI * 2); ctx.stroke();
       }
     }
   }
@@ -289,7 +323,7 @@ const Power = (() => {
     schematic: "業者附圖判讀", centroid: "沒有資料，用風場中心" };
   function ossTip(p) {
     return `<b>${esc(p.farm)} 海上變電站</b><span>位置依據：${OSS_BASIS[p.basis] || esc(p.basis)}<br><small>${esc(p.note)}</small>` +
-      `<br>電力流向的光點從這裡出發</span>`;
+      `<br>電力流向的脈搏從這裡出發</span>`;
   }
   // 廊道外圍與案場範圍的提示；案場範圍的屬性少，從同一條廊道的外圍補
   function corridorTip(p) {
@@ -314,6 +348,8 @@ const Power = (() => {
     st.power = power; st.grid = grid;
     st.routes = grid.features.filter((f) => f.properties.kind === "route")
       .map((f, i) => ({ farm_id: f.properties.farm_id, grid: f.properties.grid, coords: f.geometry.coordinates, offset: i * 37 }));
+    st.gridPts = grid.features.filter((f) => f.properties.kind === "grid_point")
+      .map((f, i) => ({ id: f.properties.id, coord: f.geometry.coordinates, offset: i * 0.37 }));
   }
   function start() {
     // 手機沒有滑鼠移過：點狀態列的燈號就在下面顯示同樣的說明
@@ -350,12 +386,12 @@ const Power = (() => {
     { id: "corridors-boundary", type: "line", source: "grid", filter: ["==", ["get", "kind"], "corridor_boundary"],
       paint: { "line-color": COLOR, "line-width": 1, "line-opacity": 0.6, "line-dasharray": [3, 2] }, layout: { visibility: "none" } },
     { id: "power-routes", type: "line", source: "grid", filter: ["all", ["==", ["get", "kind"], "route"], ["!=", ["get", "grid_basis"], "estimate"]],
-      paint: { "line-color": COLOR, "line-opacity": 0.35, "line-width": ["interpolate", ["linear"], MW, 0, 0.8, 300, 2.5, 900, 5] },
+      paint: { "line-color": COLOR, "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], MW, 0, 0.8, 300, 2.5, 900, 5] },
       layout: { "line-join": "round", "line-cap": "round" } },
     { id: "power-routes-est", type: "line", source: "grid", filter: ["all", ["==", ["get", "kind"], "route"], ["==", ["get", "grid_basis"], "estimate"]],
-      paint: { "line-color": COLOR, "line-opacity": 0.35, "line-dasharray": [2, 2], "line-width": ["interpolate", ["linear"], MW, 0, 0.8, 300, 2.5, 900, 5] },
+      paint: { "line-color": COLOR, "line-opacity": 0.5, "line-dasharray": [2, 2], "line-width": ["interpolate", ["linear"], MW, 0, 0.8, 300, 2.5, 900, 5] },
       layout: { "line-join": "round" } },
-    // 海上變電站（光點起點）：深色圓點、發電量色外框
+    // 海上變電站（脈搏起點）：深色圓點、發電量色外框
     { id: "oss-points", type: "circle", source: "grid", filter: ["all", ["==", ["get", "kind"], "oss"], ["!=", ["get", "basis"], "no_oss"]],
       paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 2.5, 12, 5], "circle-color": "#1b1b1b",
         "circle-stroke-color": COLOR, "circle-stroke-width": 1.5 } },
