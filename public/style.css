@@ -93,9 +93,7 @@ button:hover { border-color: var(--ink-2); }
 .legend .sw { width: 12px; height: 12px; border-radius: 2px; flex: none; }
 .legend .sw.arrow { clip-path: polygon(50% 0, 100% 100%, 50% 75%, 0 100%); border-radius: 0; }
 .legend .sw.dot { border-radius: 50%; width: 9px; height: 9px; margin: 0 1.5px; }
-.notice { border-top: 1px solid var(--hairline); }
-.notice ul { margin: 0; padding: 6px 10px 12px 24px; color: var(--ink-2); font-size: 11px; line-height: 1.5; }
-.notice b { color: var(--ink-1); font-weight: 600; }
+.legend-more { margin-top: 6px; color: var(--ink-3, var(--ink-2)); }
 .legend .sw.line { height: 0; border-top: 2px solid var(--farm); border-radius: 0; }
 
 /* 船舶清單 */
@@ -139,8 +137,26 @@ button:hover { border-color: var(--ink-2); }
 #tooltip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-2); border: 1px solid var(--axis); border-radius: 4px; padding: 5px 8px; font-size: 12px; max-width: 280px; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
 #tooltip b { display: block; }
 #tooltip span { color: var(--ink-2); }
-.maplibregl-ctrl-attrib { background: rgba(25,25,25,.85) !important; color: var(--ink-2); font-size: 10px; }
-.maplibregl-ctrl-attrib a { color: var(--ink-2); }
+/* 右下角：簡短版權＋「聲明」按鈕；完整聲明、來源與推估說明在面板裡 */
+.about-ctrl { display: flex; align-items: center; gap: 6px; margin: 0 10px 10px 0 !important; pointer-events: auto; }
+.about-ctrl .credits { background: rgba(25,25,25,.85); color: var(--ink-2); font-size: 10px; padding: 2px 6px; border-radius: 3px; }
+.about-btn { background: var(--surface-2); color: var(--ink-1); border: 1px solid var(--axis); border-radius: 4px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+.about-btn[aria-expanded="true"] { border-color: var(--ink-2); }
+.about-pop { position: fixed; z-index: 9; right: 12px; bottom: 48px; width: 440px; max-width: calc(100vw - 24px); max-height: min(72vh, 680px);
+  display: flex; flex-direction: column; background: var(--surface-1); border: 1px solid var(--axis); border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,.6); }
+.about-pop[hidden] { display: none; }
+.about-pop h2 { margin: 0; padding: 8px 10px 6px; font-size: 12px; letter-spacing: .06em; color: var(--ink-2); font-weight: 600; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; }
+.about-pop h2 button { border: 0; background: none; padding: 0 4px; color: var(--ink-2); font-size: 14px; cursor: pointer; }
+.about-body { overflow: auto; padding: 4px 10px 12px; font-size: 11px; line-height: 1.55; color: var(--ink-2); }
+.about-body details { border-bottom: 1px solid var(--hairline); padding: 4px 0; }
+.about-body summary { cursor: pointer; color: var(--ink-1); font-weight: 600; padding: 3px 0; }
+.about-body ul { margin: 2px 0 4px; padding-left: 18px; }
+.about-body li { margin: 2px 0; }
+.about-body b { color: var(--ink-1); font-weight: 600; }
+.about-body a { color: var(--ink-2); }
+.about-body h3 { margin: 10px 0 2px; font-size: 11px; color: var(--ink-2); font-weight: 600; letter-spacing: .06em; }
+.about-body #about-detail details summary { font-weight: 500; }
+.about-body p { margin: 2px 0; }
 .maplibregl-ctrl-group { background: var(--surface-2); }
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
 
@@ -264,7 +280,9 @@ button:hover { border-color: var(--ink-2); }
   #event-list li > span:last-child { grid-column: 1 / -1; }
 
   #tooltip { max-width: calc(100vw - 24px); font-size: 13px; pointer-events: auto; }
-  .maplibregl-ctrl-attrib { font-size: 9px; }
+  .about-ctrl .credits { display: none; }
+  .about-pop { left: 8px; right: 8px; width: auto; max-width: none; top: 8px; bottom: 8px; max-height: none; z-index: 30; }
+  .about-body { font-size: 13px; }
 }
 
 /* 手機橫式：高度只剩 300～400px，抽屜改成蓋在地圖左側、狀態列與分頁列壓扁 */

@@ -178,7 +178,7 @@ const Met = (() => {
       <div>雷雨：${thunderHrs.length ? `<em>⚡ ${thunderHrs[0] === 0 ? "現在" : thunderHrs[0] + " 小時後"}起模式預報有雷雨</em>` : "未來 48 小時模式預報沒有"}</div>
       ${spark(m.h.ws100, c.wind_speed_ms, "m/s", "100 m 風速")}
       ${spark(m.h.hs, c.wave_height_m, "m", "波高")}
-      <span class="met-src">Open-Meteo 模式預報，非實測・${fmtTime(st.at)} 更新</span></div>`;
+      <span class="met-src">模式預報・${fmtTime(st.at)} 更新</span></div>`;
   }
 
   // 網頁開著（前景）時每 refresh_minutes 分鐘更新；切到背景或關掉就停，回到前景馬上更新一次再重新計時。

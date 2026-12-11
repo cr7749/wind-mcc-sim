@@ -281,7 +281,7 @@ const Power = (() => {
       return `${k} × ${esc(m)}（${num(s.rated_kw / 1000, s.rated_kw % 1000 ? 1 : 0)} MW、轉子 ${s.rotor_m} m）`;
     }).join("<br>");
     const np = nameplateMw(fid), adj = cap && Math.abs(cap / np - 1) > 0.002
-      ? `<br><small>台數 × 額定 ${num(np, 1)} MW，登記容量 ${num(cap, 1)} MW；推估依登記容量等比例調整</small>` : "";
+      ? `<br><small>台數 × 額定 ${num(np, 1)} MW，登記容量 ${num(cap, 1)} MW</small>` : "";
     const pct = (mw) => (cap ? `（${num((mw / cap) * 100)}%）` : "");
     let line;
     if (n.src === "taipower") {
@@ -299,7 +299,7 @@ const Power = (() => {
       <div>機型：${models}${adj}</div>
       <div>併網點：${esc(g?.name || c.grid)}${c.grid_also ? `（${Math.round((c.grid_share || 1) * 100)}%）、` + c.grid_also.map((x) => `${esc(gridName(x.grid))}（${Math.round(x.share * 100)}%${x.basis && x.basis !== c.grid_basis ? "，" + (BASIS[x.basis] || "") : ""}）`).join("、") : ""}・${BASIS[c.grid_basis] || ""}</div>
       ${spark(fid)}
-      <span class="met-src">${c.taipower?.length ? `台電機組：${esc(c.taipower.join("、"))}${c.taipower_share_with ? "（與" + esc(farmProp(c.taipower_share_with)?.name || "") + "合計，依風機數拆分）" : ""}・` : ""}${st.rtErr ? esc(st.rtErr) + "・" : ""}推估＝Open-Meteo 100 m 風速 × 機型功率曲線，非實測</span></div>`;
+      ${st.rtErr ? `<span class="met-src">${esc(st.rtErr)}</span>` : ""}</div>`;
   }
   function gridTip(p) {
     const from = st.routes.filter((r) => r.grid === p.id);
@@ -309,8 +309,7 @@ const Power = (() => {
     });
     return `<b>${esc(p.name)}</b><span>併網點・${esc(p.address)}` +
       (rows.length ? `<br>接入風場：${rows.join("、")}<br>合計約 <strong>${num(p.mw)}</strong> MW` : "<br>目前沒有已知接入的離岸風場") +
-      `<br>提到這個併網點的公開文件：${esc(p.named_in)}` +
-      `<br><small>座標：${esc(p.coord_basis || p.source)}；風場與併網點的對應多為推估，點風場看依據</small></span>`;
+      (/^推估/.test(p.coord_basis || "") ? "<br><em>座標為推估</em>" : "") + `</span>`;
   }
   function routeTip(p) {
     const n = st.now[p.farm_id] || {};
@@ -323,8 +322,7 @@ const Power = (() => {
   const OSS_BASIS = { satellite: "Sentinel-2 衛星影像偵測（非官方座標）", export_end: "輸出海纜海上端點（布告座標）",
     schematic: "業者附圖判讀", centroid: "沒有資料，用風場中心" };
   function ossTip(p) {
-    return `<b>${esc(p.farm)} 海上變電站</b><span>位置依據：${OSS_BASIS[p.basis] || esc(p.basis)}<br><small>${esc(p.note)}</small>` +
-      `<br>電力流向的脈搏從這裡出發</span>`;
+    return `<b>${esc(p.farm)} 海上變電站</b><span>位置依據：${OSS_BASIS[p.basis] || (p.basis === "no_oss" ? "沒有海上變電站，電力流向起點" : esc(p.basis))}</span>`;
   }
   // 廊道外圍與案場範圍的提示；案場範圍的屬性少，從同一條廊道的外圍補
   function corridorTip(p) {
@@ -332,8 +330,24 @@ const Power = (() => {
     return `<b>${esc(p.name)}${p.zone ? " " + esc(p.zone) : ""}${p.kind === "corridor_lane" ? `・案場 ${p.lane}` : ""}</b><span>共同上岸廊道（台電規劃）` +
       (outer.lanes ? `<br>可供 ${outer.lanes} 家案場、上岸端寬約 ${num(outer.shore_m)} m、20 m 等深線寬約 ${num(outer.isobath_m)} m、長約 ${outer.length_km} km` : "<br>公告只有範圍四角，沒有劃分案場") +
       (outer.extra_landing ? `<br>${esc(outer.extra_landing)}` : "") +
-      (outer.lanes ? `<br><small>範圍：上岸端到 20 m 等深線，海纜間距加大到 3 倍水深，所以呈扇形</small>` : "") +
-      `<br><small>來源：${esc(p.source)}</small></span>`;
+      `</span>`;
+  }
+
+  // 「聲明」面板的逐筆依據：海上變電站、併網點、風場對應的併網點、台電機組
+  function aboutHtml(sec) {
+    if (!st.power || !st.grid) return "";
+    const F = st.grid.features.map((f) => f.properties);
+    const fname = (id) => farmProp(id)?.name || id;
+    const oss = F.filter((p) => p.kind === "oss").map((p) => `<li><b>${esc(p.farm)}</b>：${esc(OSS_BASIS[p.basis] || (p.basis === "no_oss" ? "沒有海上變電站" : p.basis))}。${esc(p.note || "")}</li>`);
+    const gp = F.filter((p) => p.kind === "grid_point").map((p) => `<li><b>${esc(p.name)}</b>（${esc(p.address)}）<br>提到的公開文件：${esc(p.named_in)}<br>座標：${esc(p.coord_basis)}</li>`);
+    const map2 = Object.entries(st.power.farms).filter(([, c]) => c.grid).map(([id, c]) => {
+      const to = [[c.grid, c.grid_share || 1, c.grid_basis], ...(c.grid_also || []).map((x) => [x.grid, x.share, x.basis || c.grid_basis])]
+        .map(([g, sh, b]) => `${esc(gridName(g))}${sh < 1 ? `（${Math.round(sh * 100)}%）` : ""}・${esc(BASIS[b] || "")}`).join("；");
+      return `<li><b>${esc(fname(id))}</b> → ${to}${c.grid_note ? `<br>${esc(c.grid_note)}` : ""}</li>`;
+    });
+    const tp = Object.entries(st.power.farms).filter(([, c]) => c.taipower?.length).map(([id, c]) =>
+      `<li><b>${esc(fname(id))}</b>：${esc(c.taipower.join("、"))}${c.taipower_share_with ? `（與${esc(fname(c.taipower_share_with))}合計，依風機數拆分）` : ""}</li>`);
+    return sec("海上變電站位置", oss) + sec("併網點（台電變電所）", gp) + sec("風場接到哪個併網點", map2) + sec("台電即時發電量的機組對應", tp);
   }
 
   // ---------------------------------------------------------------- 開關、啟動
@@ -402,6 +416,6 @@ const Power = (() => {
       } },
   ];
 
-  return { init, start, layers, setVisible, farmHtml, gridTip, routeTip, corridorTip, ossTip, color: COLOR,
+  return { init, start, layers, setVisible, farmHtml, gridTip, routeTip, corridorTip, ossTip, aboutHtml, color: COLOR,
     status: () => ({ rt: st.rt?.time, rtErr: st.rtErr, now: st.now }) };
 })();

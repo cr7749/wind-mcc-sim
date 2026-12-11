@@ -144,14 +144,14 @@ function buildMap() {
           tiles: ["https://wms.gebco.net/mapserv?service=WMS&version=1.3.0&request=GetMap&layers=GEBCO_LATEST&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png"],
           attribution: '水深 © <a href="https://www.gebco.net" target="_blank">GEBCO Compilation Group, GEBCO Grid</a>',
         },
-        farms: { type: "geojson", data: S.farms, attribution: "風場：經濟部能源署許可場址座標（國家海洋資料庫及共享平台）；容量：經濟部能源署" },
-        cables: { type: "geojson", data: S.cables, attribution: "海纜：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報" },
-        turbines: { type: "geojson", data: S.turbines, attribution: "風機：海軍大氣海洋局航船布告、農業部漁業署轉發之業者作業通報；彰芳、西島為 Sentinel-2 影像偵測（非官方，Contains modified Copernicus Sentinel data）" },
+        farms: { type: "geojson", data: S.farms },
+        cables: { type: "geojson", data: S.cables },
+        turbines: { type: "geojson", data: S.turbines },
         lanes: { type: "geojson", data: S.lanes },
-        potential: { type: "geojson", data: S.potential, attribution: "潛力場址：經濟部能源署（政府資料開放平台）" },
-        grid: { type: "geojson", data: S.grid, attribution: "併網點：地圖搜尋，與台電變電所電磁場資訊（政府資料開放平台）核對；發電量：台灣電力公司各機組發電量即時資訊（政府資料開放平台），或依 Open-Meteo 風速推估" },
+        potential: { type: "geojson", data: S.potential },
+        grid: { type: "geojson", data: S.grid },
         tracks: { type: "geojson", data: fc([]) },
-        vessels: { type: "geojson", data: fc([]), attribution: 'AIS：<a href="https://openwaters.io/ais/" target="_blank">Open Waters AIS</a>；Data: <a href="https://www.aishub.net" target="_blank">AISHub contributors</a>（各筆來源見 source；僅供個人學習，禁止散布）' },
+        vessels: { type: "geojson", data: fc([]) },
         atons: { type: "geojson", data: fc([]) },
       },
       layers: [
@@ -229,11 +229,8 @@ function buildMap() {
   map.addControl(new LayerControl(), "top-right");
   map.addControl(new Sat.Control(), "top-left");
   map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
-  // 手機版來源聲明收成「i」按鈕（點開才顯示），桌機照常全部顯示
-  map.addControl(new maplibregl.AttributionControl({
-    compact: MOBILE.matches,
-    customAttribution: '海氣象、海流：<a href="https://open-meteo.com/" target="_blank">Open-Meteo.com</a>（CC BY 4.0；海流為 MeteoFrance SMOC；模式預報，非實測）',
-  }), "bottom-right");
+  // 聲明、資料來源、推估說明都收進右下角的「聲明」按鈕；桌機旁邊留一行簡短的圖資版權
+  map.addControl(new AboutControl(), "bottom-right");
   map.on("load", () => {
     map.addImage("arrow", arrowImage(), { sdf: true }); S.dirtyMap = true;
     Met.start();
@@ -259,8 +256,6 @@ function buildMap() {
         paint((l, k) => orig[l + "|" + k]);
       },
     });
-    // 手機版預設收合來源聲明，點「i」才展開
-    if (MOBILE.matches) document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
   });
   map.on("moveend", () => { if ($("#vessel-sort").value === "distance") S.dirtyLists = true; });
 
@@ -297,18 +292,18 @@ function buildMap() {
     `<div><i class="sw dot" style="background:#9c9c9c"></i>圓點＝靜止或無航向；箭頭＝依 COG 旋轉</div>
      <div><i class="sw" style="background:${cssVar("--farm")};opacity:.5"></i>風場（實線運轉中／虛線施工中／紫點線開發中／灰點線規劃中／深灰疏點線暫停開發）</div>
      <div><i class="sw dot" style="background:#c2c2c2"></i>風機（官方座標，或由海纜端點推得）</div>
-     <div><i class="sw dot" style="background:${SAT_TURBINE}"></i>風機（衛星影像偵測，非官方座標；彰芳、西島，誤差約 10～15 m）</div>
+     <div><i class="sw dot" style="background:${SAT_TURBINE}"></i>風機（衛星影像偵測，非官方座標；彰芳、西島）</div>
      <div><i class="sw" style="background:${CABLE_COLOR}"></i>海纜（粗線輸出／細線陣列／細虛線為依業者附圖判讀的示意線／虛框為只有公告範圍的海纜路廊）</div>
      <div><i class="sw dot" style="border:1.5px solid #fbb315"></i>AIS 航標（虛擬浮標等）</div>
-     <div><i class="sw met"></i>海氣象：風場中心的風速（m/s，箭頭為順風方向）與波高（m），黃框＝超過門檻，≋＝海流超過門檻（節），⚡＝模式預報雷雨；資料為 Open-Meteo 模式預報，非實測</div>
-     <div><i class="sw flow"></i>風場流線：線條順著 10 m 風向流動，底色與線條越亮風越強（0～20 m/s）；Open-Meteo 網格模式預報，非實測</div>
-     <div><i class="sw cur"></i>海流：箭頭指向海流「流往」的方向，越長越亮流越快（含潮流，約每 10 km 一支）；滑過箭頭看節數。Open-Meteo（MeteoFrance SMOC）模式預報，近岸準確度有限，非實測、非航行用途</div>
-     <div><i class="sw pw"></i>電力流向：風場 → 輸出海纜 → 上岸點 → 併網點，脈搏越密越亮、線越粗＝發電越多（MW），併網點的波紋＝有電接入。實線＝併網點有官方資料或由海纜上岸處推得；虛線＝推估、未查證。發電量用台電即時資料（本機版約 10 分鐘、GitHub Pages 版約 30 分鐘更新）或依風速與機型推估</div>
-     <div><i class="sw dot" style="background:${Power.color};border:1px solid #efefef"></i>併網點（台電變電所，只列有公開文件提到的 8 處）：圓越大＝目前接入的發電越多。滑過看位置與出處</div>
+     <div><i class="sw met"></i>海氣象：風場中心的風速（m/s，箭頭為順風方向）與波高（m），黃框＝超過門檻，≋＝海流超過門檻（節），⚡＝模式預報雷雨</div>
+     <div><i class="sw flow"></i>風場流線：線條順著 10 m 風向流動，底色與線條越亮風越強（0～20 m/s）</div>
+     <div><i class="sw cur"></i>海流：箭頭指向海流「流往」的方向，越長越亮流越快（含潮流，約每 10 km 一支）；滑過箭頭看節數</div>
+     <div><i class="sw pw"></i>電力流向：風場 → 輸出海纜 → 上岸點 → 併網點，脈搏越密越亮、線越粗＝發電越多（MW），併網點的波紋＝有電接入。實線＝併網點有出處；虛線＝推估。發電量用台電即時資料（本機版約 10 分鐘、GitHub Pages 版約 30 分鐘更新）或推估</div>
+     <div><i class="sw dot" style="background:${Power.color};border:1px solid #efefef"></i>併網點（台電變電所，只列有公開文件提到的 8 處）：圓越大＝目前接入的發電越多</div>
      <div><i class="sw" style="background:${Power.color};opacity:.35;outline:1px dashed ${Power.color}"></i>共同廊道（規劃）：台電公告的 10 處離岸風電共同上岸廊道（觀音、竹南、後龍、通霄、房裡、安風、中清、港風、彰化北側、彰化南側），淡色＝廊道範圍、深色條＝各案場（一家開發商一條）、虛線＝竹南分區邊界；圖層預設關閉</div>
      <div><i class="sw" style="background:${POTENTIAL_COLOR};opacity:.35;outline:1px dashed ${POTENTIAL_COLOR}"></i>潛力場址：36 處離岸風電潛力場址（新北到屏東），滑過看公告面積與重疊的風場；圖層預設關閉</div>
      <div><i class="sw sat"></i>衛星影像：點風場後在地圖左上角疊上 Sentinel-2 灰階影像（每天更新挑圖，拍攝日期見面板；圖上的船是拍攝當時的）</div>
-     <div id="ais-attrib"></div>`;
+     <div class="legend-more">資料來源、推估與精度說明：地圖右下角「ⓘ 聲明」</div>`;
 
   // 提示框與點選
   const tip = $("#tooltip");
@@ -384,6 +379,66 @@ class LayerControl {
     return c;
   }
   onRemove() { this._c.remove(); }
+}
+
+// 「聲明」按鈕：使用聲明、資料來源、推估與精度，以及逐筆依據都放在這個面板，提示框只留簡短標記
+class AboutControl {
+  onAdd() {
+    const c = document.createElement("div");
+    c.className = "maplibregl-ctrl about-ctrl";
+    c.innerHTML = `<span class="credits">© Esri, HERE, Garmin, © OpenStreetMap contributors・OpenSeaMap・GEBCO・Open-Meteo・AIS：Open Waters／AISHub</span>
+      <button type="button" class="about-btn" aria-label="聲明與資料來源" aria-expanded="false" aria-controls="about-pop">ⓘ 聲明</button>`;
+    const btn = c.querySelector("button"), pop = $("#about-pop");
+    const set = (open) => {
+      if (open) $("#about-detail").innerHTML = aboutDetail();
+      pop.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+      if (open) place();
+    };
+    // 桌機貼在按鈕上方；手機版由 CSS 撐滿畫面
+    const place = () => {
+      if (MOBILE.matches) { pop.style.right = pop.style.bottom = ""; return; }
+      const r = btn.getBoundingClientRect();
+      pop.style.right = Math.max(8, window.innerWidth - r.right) + "px";
+      pop.style.bottom = window.innerHeight - r.top + 6 + "px";
+    };
+    window.addEventListener("resize", () => { if (!pop.hidden) place(); });
+    btn.addEventListener("click", (e) => { e.stopPropagation(); set(pop.hidden); });
+    $("#about-close").addEventListener("click", () => set(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pop.hidden) set(false); });
+    const outside = (e) => { if (!pop.hidden && !pop.contains(e.target) && !c.contains(e.target)) set(false); };
+    document.addEventListener("pointerdown", outside, true);
+    this._c = c;
+    return c;
+  }
+  onRemove() { this._c.remove(); }
+}
+
+// 逐筆依據：從已載入的資料產生（只用公開資料裡的欄位）
+function aboutDetail() {
+  const sec = (title, rows) => (rows.length ? `<details><summary>${title}</summary><ul>${rows.join("")}</ul></details>` : "");
+  const group = (feats, key, val) => {
+    const m = new Map();
+    for (const f of feats) { const k = key(f.properties), v = val(f.properties); if (!m.has(k)) m.set(k, new Set()); if (v) m.get(k).add(v); }
+    return m;
+  };
+  const farms = S.farms.features.map((f) => f.properties);
+  const common = farms.map((p) => p.source_notice).sort((a, b) => farms.filter((p) => p.source_notice === b).length - farms.filter((p) => p.source_notice === a).length)[0];
+  const farmRows = farms.map((p) => `<li><b>${esc(p.name)}</b>：${esc(capText(p))}` +
+    (p.capacity_source_name ? `，容量來源 ${esc(p.capacity_source_name)}` : "") +
+    (p.capacity_note ? `。${esc(p.capacity_note)}` : "") +
+    (p.source_notice !== common ? `<br>範圍來源：${esc(p.source_notice)}` : "") + `</li>`);
+  const tg = group(S.turbines.features, (p) => p.farm, (p) => `${TURBINE_PREC[p.precision] || p.precision}：${p.source_notice}`);
+  const turbRows = [...tg].map(([k, v]) => `<li><b>${esc(k)}</b>：${[...v].map(esc).join("；")}</li>`);
+  const cg = group(S.cables.features, (p) => p.farm, (p) => p.source_notice);
+  const cableRows = [...cg].map(([k, v]) => `<li><b>${esc(k)}</b>：${[...v].map(esc).join("；")}</li>`);
+  const fixes = S.cables.features.filter((f) => f.properties.quality_note).map((f) => `<li><b>${esc(f.properties.name)}</b>：${esc(f.properties.quality_note)}</li>`);
+  const sch = [...new Set(S.cables.features.filter((f) => f.properties.precision === "schematic").map((f) => `<li><b>${esc(f.properties.farm)}</b>：${esc(f.properties.note)}</li>`))];
+  return `<h3>逐筆依據</h3>` +
+    sec(`風場範圍與容量（範圍未另註者皆為能源署場址座標）`, farmRows) +
+    sec("風機座標", turbRows) +
+    sec("海纜座標", cableRows) +
+    sec("海纜示意線與布告點位修正", [...sch, ...fixes]) +
+    Power.aboutHtml(sec);
 }
 
 // ------------------------------------------------------------------ 手機版分頁
@@ -702,7 +757,7 @@ function renderCounts() {
   let inside = 0, all = 0;
   for (const v of S.vessels.values()) if (v.lat != null) { all++; if (inAoi(v)) inside++; }
   $("#count").textContent = `${inside} / ${all}`;
-  $("#ais-attrib").innerHTML = S.attributions.size ? `<br>AIS 資料來源聲明：<br>${[...S.attributions].map(esc).join("<br>")}` : "";
+  $("#ais-attrib").innerHTML = S.attributions.size ? `<h3>AIS 各來源聲明（照原樣顯示）</h3><p>${[...S.attributions].map(esc).join("<br>")}</p>` : "";
 }
 
 function renderUpstream() {
@@ -805,10 +860,7 @@ function selectFarm(id, fly) {
 
 const capText = (p) => (p.capacity_mw ? p.capacity_mw + " MW" : p.capacity_text || "容量未公開");
 function farmTip(p) {
-  return `<b>${esc(p.name)}</b><span>${p.status}・${esc(capText(p))}` +
-    (p.capacity_source_name ? `<br>容量來源：${esc(p.capacity_source_name)}` : "") +
-    (p.capacity_note ? `<br>${esc(p.capacity_note)}` : "") +
-    `<br>範圍來源：${esc(p.source_notice)}` + cableLine(p) + Sat.tipHtml(p.id) + `</span>` + Power.farmHtml(p.id) + Met.tipHtml(p.id);
+  return `<b>${esc(p.name)}</b><span>${p.status}・${esc(capText(p))}` + cableLine(p) + Sat.tipHtml(p.id) + `</span>` + Power.farmHtml(p.id) + Met.tipHtml(p.id);
 }
 // 風場提示框的海纜摘要：沒有陣列海纜的風場說明原因（不是漏畫，是沒有公開座標）
 function cableLine(p) {
@@ -821,26 +873,24 @@ function cableLine(p) {
     n[q.kind === "corridor" || q.kind === "cable_area" ? "area" : q.kind]++;
   }
   const sch = S.cables.features.some((f) => f.properties.farm_id === p.id && f.properties.precision === "schematic");
-  const parts = [n.export && `輸出 ${n.export} 條`, n.area && "公告路廊／範圍", n.array && `陣列 ${n.array} 段${sch ? "（示意線，依業者附圖判讀）" : ""}`].filter(Boolean);
+  const parts = [n.export && `輸出 ${n.export} 條`, n.area && "公告路廊／範圍", n.array && `陣列 ${n.array} 段${sch ? "（示意線）" : ""}`].filter(Boolean);
   return `<br>海纜：${parts.join("、") || "—"}` +
     (n.array ? (p.id === "gc_sw" ? "（只有二階；一階只公告路廊）" : "")
-      : "<br><small>陣列海纜在航船布告與業者通報裡都沒有逐條座標，所以地圖上沒畫</small>");
+      : "（陣列海纜沒有公開座標，未畫）");
 }
 const CABLE_KIND = { export: "輸出海纜", array: "陣列海纜", corridor: "海纜路廊（僅公告範圍）", cable_area: "海纜施工範圍" };
 function potentialTip(p) {
   return `<b>${esc(p.name)}</b><span>離岸風電潛力場址・第 ${p.no} 處・${esc(p.city)}` +
     `<br>公告面積 ${p.area_km2} km²` +
     (p.farms ? `<br>重疊的風場：${esc(p.farms)}` : "<br>目前沒有和已知風場重疊") +
-    (p.note ? `<br><em>${esc(p.note)}</em>` : "") +
-    `<br><small>來源：${esc(p.source)}</small></span>`;
+    (p.note ? `<br><em>${esc(p.note)}</em>` : "") + `</span>`;
 }
 
 function cableTip(p) {
   if (p.precision === "schematic")
-    return `<b>${esc(p.name)}</b><span>${CABLE_KIND[p.kind] || p.kind}・${esc(p.farm || "")}<br>⚠ 示意線，非實際線位、不可用於航行或下錨判斷` +
-      `<br>來源：${esc(p.source_notice)}<br><small>${esc(p.note)}</small></span>`;
-  return `<b>${esc(p.name)}</b><span>${CABLE_KIND[p.kind] || p.kind}・${esc(p.farm || "")}<br>來源：${esc(p.source_notice)}` +
-    (p.quality_note ? `<br>註：${esc(p.quality_note)}` : "") + `</span>`;
+    return `<b>${esc(p.name)}</b><span>${CABLE_KIND[p.kind] || p.kind}・${esc(p.farm || "")}<br>⚠ 示意線，非實際線位、不可用於航行或下錨判斷</span>`;
+  return `<b>${esc(p.name)}</b><span>${CABLE_KIND[p.kind] || p.kind}・${esc(p.farm || "")}` +
+    (p.quality_note ? `<br>⚠ 布告點位有修正（見聲明）` : "") + `</span>`;
 }
 const TURBINE_PREC = {
   turbines: "官方逐支座標",
@@ -850,8 +900,7 @@ const TURBINE_PREC = {
 function turbineTip(p) {
   const sat = p.precision === "satellite_detected";
   return `<b>${esc(p.farm)} ${esc(p.id)}</b><span>${TURBINE_PREC[p.precision] || esc(p.precision)}` +
-    (sat ? `<br>Sentinel-2 影像 ${esc(p.image_dates)}，${esc(p.detect_hits)} 個日期偵測到<br>位置誤差約 10～15 m；編號為本站自編` +
-      `<br>Contains modified Copernicus Sentinel data` : `<br>來源：${esc(p.source_notice)}`) + `</span>`;
+    (sat ? `<br>${esc(p.detect_hits)} 個日期偵測到，誤差約 10～15 m` : "") + `</span>`;
 }
 function atonTip(p) {
   return `<b>${esc(p.name || "AIS 航標")}</b><span>MMSI ${p.mmsi}・source：${esc(p.source)}</span>`;

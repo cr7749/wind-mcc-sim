@@ -106,7 +106,7 @@ const Cur = (() => {
 
   function tipHtml(p) {
     return `<b>海流</b><span>${p.kn} 節（${p.ms.toFixed(2)} m/s）・往${DIRS[Math.round(p.dir / 45) % 8]} ${p.dir}°` +
-      `<br>Open-Meteo（MeteoFrance SMOC）模式預報，含潮流；近岸準確度有限，非航行用途</span>`;
+      `<br>模式預報，含潮流・非航行用途</span>`;
   }
 
   async function tick() {

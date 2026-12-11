@@ -2,7 +2,7 @@
 // 點風場後，地圖左上角出現衛星影像面板；按「疊上地圖」就把圖放在風場、風機、海纜圖層底下。
 // 圖是幾天到幾週前拍的：圖上的船是拍攝當時的，和現在的 AIS 船位無關，所以拍攝日期顯示在最前面。
 const Sat = (() => {
-  const SRC = "sat-img", LAYER = "sat-img", ATTR = "sat-attr";
+  const SRC = "sat-img", LAYER = "sat-img";
   const QUALITY = { clear: "清晰", partial: "有雲或反光", unknown: "未分級" };
   const st = { idx: null, fid: null, i: 0, shown: false, on: true, opacity: 0.9, hooks: {}, el: null };
 
@@ -50,10 +50,6 @@ const Sat = (() => {
       map.addSource(SRC, { type: "image", url: im.file, coordinates: f.coords });
       map.addLayer({ id: LAYER, type: "raster", source: SRC, paint: { "raster-opacity": st.opacity, "raster-fade-duration": 0 } },
         map.getLayer("flow-bg") ? "flow-bg" : "lanes-fill");
-      // image source 不能帶 attribution：另掛一個空的 GeoJSON 來源，讓右下角的來源聲明在疊圖時出現
-      map.addSource(ATTR, { type: "geojson", data: { type: "FeatureCollection", features: [] },
-        attribution: `衛星影像：${esc(st.idx.attribution)}（Sentinel-2）` });
-      map.addLayer({ id: ATTR, type: "circle", source: ATTR, paint: { "circle-opacity": 0 } });
     }
     map.setLayoutProperty(LAYER, "visibility", st.on ? "visible" : "none");
     if (!st.shown) { st.shown = true; st.hooks.onShow?.(); }
@@ -65,7 +61,7 @@ const Sat = (() => {
 
   function hide() {
     if (typeof map !== "undefined" && map.getLayer(LAYER)) {
-      map.removeLayer(LAYER); map.removeSource(SRC); map.removeLayer(ATTR); map.removeSource(ATTR);
+      map.removeLayer(LAYER); map.removeSource(SRC);
     }
     if (st.shown) { st.shown = false; st.hooks.onHide?.(); }
   }
