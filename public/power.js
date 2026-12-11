@@ -210,9 +210,9 @@ const Power = (() => {
       for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
       const L = cum[cum.length - 1];
       if (L < 8) continue;
-      // 脈搏間距依發電量：100 MW 約每 820 px 一下，600 MW 約每 340 px 一下
-      const gap = Math.max(280, 1500 / Math.sqrt(mw / 30));
-      const base = Math.min(2.4, 0.6 + mw / 400), amp = Math.min(2, 0.7 + mw / 450);
+      // 脈搏間距依發電量：100 MW 約每 640 px 一下，600 MW 約每 260 px 一下
+      const gap = Math.max(220, 1170 / Math.sqrt(mw / 30));
+      const base = Math.min(4, 0.8 + mw / 250), amp = Math.min(3.5, 1.2 + mw / 250);
       const head = (sec * SPEED + r.offset) % gap;
       for (let s0 = head - gap; s0 < L + PULSE; s0 += gap) {
         const lo = Math.max(0, s0 - PULSE * 0.7), hi = Math.min(L, s0 + PULSE * 0.3);
@@ -222,10 +222,10 @@ const Power = (() => {
           const q = along(pts, cum, Math.min(s, hi)), k = bulge(s0 - (s - STEP / 2));
           if (k > 0.02) {
             // 外暈＋亮芯
-            ctx.strokeStyle = `rgba(255,224,138,${0.07 * k})`;
-            ctx.lineWidth = base + amp * k * 1.8;
+            ctx.strokeStyle = `rgba(255,224,138,${0.12 * k})`;
+            ctx.lineWidth = base + amp * k * 2.2;
             ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
-            ctx.strokeStyle = `rgba(255,${Math.round(224 + 22 * k)},${Math.round(138 + 76 * k)},${0.12 + 0.45 * k})`;
+            ctx.strokeStyle = `rgba(255,${Math.round(224 + 22 * k)},${Math.round(138 + 76 * k)},${0.2 + 0.7 * k})`;
             ctx.lineWidth = base + amp * k;
             ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
           }
@@ -295,7 +295,7 @@ const Power = (() => {
     return `<div class="met-tip pw-tip">
       <div>${line}</div>
       <div>機型：${models}${adj}</div>
-      <div>併網點：${esc(c.grid)}${g ? `（${g.kv} kV）` : ""}・${BASIS[c.grid_basis] || ""}</div>
+      <div>併網點：${esc(g?.name || c.grid)}・${BASIS[c.grid_basis] || ""}</div>
       ${spark(fid)}
       <span class="met-src">${c.taipower?.length ? `台電機組：${esc(c.taipower.join("、"))}${c.taipower_share_with ? "（與" + esc(farmProp(c.taipower_share_with)?.name || "") + "合計，依風機數拆分）" : ""}・` : ""}${st.rtErr ? esc(st.rtErr) + "・" : ""}推估＝Open-Meteo 100 m 風速 × 機型功率曲線，非實測</span></div>`;
   }
@@ -383,10 +383,10 @@ const Power = (() => {
     { id: "corridors-boundary", type: "line", source: "grid", filter: ["==", ["get", "kind"], "corridor_boundary"],
       paint: { "line-color": COLOR, "line-width": 1, "line-opacity": 0.6, "line-dasharray": [3, 2] }, layout: { visibility: "none" } },
     { id: "power-routes", type: "line", source: "grid", filter: ["all", ["==", ["get", "kind"], "route"], ["!=", ["get", "grid_basis"], "estimate"]],
-      paint: { "line-color": COLOR, "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], MW, 0, 0.6, 300, 1.8, 900, 3.5] },
+      paint: { "line-color": COLOR, "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], MW, 0, 0.8, 300, 2.5, 900, 5] },
       layout: { "line-join": "round", "line-cap": "round" } },
     { id: "power-routes-est", type: "line", source: "grid", filter: ["all", ["==", ["get", "kind"], "route"], ["==", ["get", "grid_basis"], "estimate"]],
-      paint: { "line-color": COLOR, "line-opacity": 0.5, "line-dasharray": [2, 2], "line-width": ["interpolate", ["linear"], MW, 0, 0.6, 300, 1.8, 900, 3.5] },
+      paint: { "line-color": COLOR, "line-opacity": 0.5, "line-dasharray": [2, 2], "line-width": ["interpolate", ["linear"], MW, 0, 0.8, 300, 2.5, 900, 5] },
       layout: { "line-join": "round" } },
     // 海上變電站（脈搏起點）：深色圓點、發電量色外框
     { id: "oss-points", type: "circle", source: "grid", filter: ["all", ["==", ["get", "kind"], "oss"], ["!=", ["get", "basis"], "no_oss"]],
