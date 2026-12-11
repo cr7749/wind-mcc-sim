@@ -139,8 +139,7 @@ button:hover { border-color: var(--ink-2); }
 #tooltip span { color: var(--ink-2); }
 /* 右下角：簡短版權＋「聲明」按鈕；完整聲明、來源與推估說明在面板裡 */
 .about-ctrl { display: flex; align-items: center; gap: 6px; margin: 0 10px 10px 0 !important; pointer-events: auto; }
-.about-ctrl .credits { background: rgba(25,25,25,.85); color: var(--ink-2); font-size: 10px; padding: 2px 6px; border-radius: 3px; }
-.about-btn { background: var(--surface-2); color: var(--ink-1); border: 1px solid var(--axis); border-radius: 4px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+.about-btn { flex: none; width: 29px; height: 29px; padding: 0; background: var(--surface-2); color: var(--ink-1); border: 1px solid var(--axis); border-radius: 4px; font-size: 17px; line-height: 1; cursor: pointer; }
 .about-btn[aria-expanded="true"] { border-color: var(--ink-2); }
 .about-pop { position: fixed; z-index: 9; right: 12px; bottom: 48px; width: 440px; max-width: calc(100vw - 24px); max-height: min(72vh, 680px);
   display: flex; flex-direction: column; background: var(--surface-1); border: 1px solid var(--axis); border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,.6); }
@@ -280,8 +279,7 @@ button:hover { border-color: var(--ink-2); }
   #event-list li > span:last-child { grid-column: 1 / -1; }
 
   #tooltip { max-width: calc(100vw - 24px); font-size: 13px; pointer-events: auto; }
-  .about-ctrl .credits { display: none; }
-  .about-pop { left: 8px; right: 8px; width: auto; max-width: none; top: 8px; bottom: 8px; max-height: none; z-index: 30; }
+    .about-pop { left: 8px; right: 8px; width: auto; max-width: none; top: 8px; bottom: 8px; max-height: none; z-index: 30; }
   .about-body { font-size: 13px; }
 }
 

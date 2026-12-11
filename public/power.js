@@ -333,22 +333,13 @@ const Power = (() => {
       `</span>`;
   }
 
-  // 「聲明」面板的逐筆依據：海上變電站、併網點、風場對應的併網點、台電機組
-  function aboutHtml(sec) {
-    if (!st.power || !st.grid) return "";
-    const F = st.grid.features.map((f) => f.properties);
-    const fname = (id) => farmProp(id)?.name || id;
-    const oss = F.filter((p) => p.kind === "oss").map((p) => `<li><b>${esc(p.farm)}</b>：${esc(OSS_BASIS[p.basis] || (p.basis === "no_oss" ? "沒有海上變電站" : p.basis))}。${esc(p.note || "")}</li>`);
-    const gp = F.filter((p) => p.kind === "grid_point").map((p) => `<li><b>${esc(p.name)}</b>（${esc(p.address)}）<br>提到的公開文件：${esc(p.named_in)}<br>座標：${esc(p.coord_basis)}</li>`);
-    const map2 = Object.entries(st.power.farms).filter(([, c]) => c.grid).map(([id, c]) => {
-      const to = [[c.grid, c.grid_share || 1, c.grid_basis], ...(c.grid_also || []).map((x) => [x.grid, x.share, x.basis || c.grid_basis])]
-        .map(([g, sh, b]) => `${esc(gridName(g))}${sh < 1 ? `（${Math.round(sh * 100)}%）` : ""}・${esc(BASIS[b] || "")}`).join("；");
-      return `<li><b>${esc(fname(id))}</b> → ${to}${c.grid_note ? `<br>${esc(c.grid_note)}` : ""}</li>`;
-    });
-    const tp = Object.entries(st.power.farms).filter(([, c]) => c.taipower?.length).map(([id, c]) =>
-      `<li><b>${esc(fname(id))}</b>：${esc(c.taipower.join("、"))}${c.taipower_share_with ? `（與${esc(fname(c.taipower_share_with))}合計，依風機數拆分）` : ""}</li>`);
-    return sec("海上變電站位置", oss) + sec("併網點（台電變電所）", gp) + sec("風場接到哪個併網點", map2) + sec("台電即時發電量的機組對應", tp);
+  // 「聲明」面板的逐筆出處：併網點提到的公開文件
+  function aboutHtml() {
+    if (!st.grid) return "";
+    const gp = st.grid.features.map((f) => f.properties).filter((p) => p.kind === "grid_point").map((p) => `${esc(p.name)}：${esc(p.named_in)}`);
+    return gp.length ? `<li>併網點｜${gp.join("；")}</li>` : "";
   }
+
 
   // ---------------------------------------------------------------- 開關、啟動
   function setVisible(on) {

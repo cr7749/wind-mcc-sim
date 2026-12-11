@@ -229,7 +229,7 @@ function buildMap() {
   map.addControl(new LayerControl(), "top-right");
   map.addControl(new Sat.Control(), "top-left");
   map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
-  // 聲明、資料來源、推估說明都收進右下角的「聲明」按鈕；桌機旁邊留一行簡短的圖資版權
+  // 聲明、資料來源（含圖資版權）、推估說明都收進右下角的「ⓘ」按鈕
   map.addControl(new AboutControl(), "bottom-right");
   map.on("load", () => {
     map.addImage("arrow", arrowImage(), { sdf: true }); S.dirtyMap = true;
@@ -386,8 +386,7 @@ class AboutControl {
   onAdd() {
     const c = document.createElement("div");
     c.className = "maplibregl-ctrl about-ctrl";
-    c.innerHTML = `<span class="credits">© Esri, HERE, Garmin, © OpenStreetMap contributors・OpenSeaMap・GEBCO・Open-Meteo・AIS：Open Waters／AISHub</span>
-      <button type="button" class="about-btn" aria-label="聲明與資料來源" aria-expanded="false" aria-controls="about-pop">ⓘ 聲明</button>`;
+    c.innerHTML = `<button type="button" class="about-btn" aria-label="聲明與資料來源" aria-expanded="false" aria-controls="about-pop" title="聲明與資料來源">ⓘ</button>`;
     const btn = c.querySelector("button"), pop = $("#about-pop");
     const set = (open) => {
       if (open) $("#about-detail").innerHTML = aboutDetail();
@@ -413,32 +412,19 @@ class AboutControl {
   onRemove() { this._c.remove(); }
 }
 
-// 逐筆依據：從已載入的資料產生（只用公開資料裡的欄位）
+// 逐筆出處：從已載入的資料產生（只用公開資料裡的欄位），收在一個摺疊區塊裡
 function aboutDetail() {
-  const sec = (title, rows) => (rows.length ? `<details><summary>${title}</summary><ul>${rows.join("")}</ul></details>` : "");
-  const group = (feats, key, val) => {
+  const byFarm = (feats) => {
     const m = new Map();
-    for (const f of feats) { const k = key(f.properties), v = val(f.properties); if (!m.has(k)) m.set(k, new Set()); if (v) m.get(k).add(v); }
-    return m;
+    for (const f of feats) { const q = f.properties; if (!m.has(q.farm)) m.set(q.farm, new Set()); m.get(q.farm).add(q.source_notice); }
+    return [...m].map(([k, v]) => `${esc(k)}：${[...v].map(esc).join("、")}`).join("；");
   };
-  const farms = S.farms.features.map((f) => f.properties);
-  const common = farms.map((p) => p.source_notice).sort((a, b) => farms.filter((p) => p.source_notice === b).length - farms.filter((p) => p.source_notice === a).length)[0];
-  const farmRows = farms.map((p) => `<li><b>${esc(p.name)}</b>：${esc(capText(p))}` +
-    (p.capacity_source_name ? `，容量來源 ${esc(p.capacity_source_name)}` : "") +
-    (p.capacity_note ? `。${esc(p.capacity_note)}` : "") +
-    (p.source_notice !== common ? `<br>範圍來源：${esc(p.source_notice)}` : "") + `</li>`);
-  const tg = group(S.turbines.features, (p) => p.farm, (p) => `${TURBINE_PREC[p.precision] || p.precision}：${p.source_notice}`);
-  const turbRows = [...tg].map(([k, v]) => `<li><b>${esc(k)}</b>：${[...v].map(esc).join("；")}</li>`);
-  const cg = group(S.cables.features, (p) => p.farm, (p) => p.source_notice);
-  const cableRows = [...cg].map(([k, v]) => `<li><b>${esc(k)}</b>：${[...v].map(esc).join("；")}</li>`);
-  const fixes = S.cables.features.filter((f) => f.properties.quality_note).map((f) => `<li><b>${esc(f.properties.name)}</b>：${esc(f.properties.quality_note)}</li>`);
-  const sch = [...new Set(S.cables.features.filter((f) => f.properties.precision === "schematic").map((f) => `<li><b>${esc(f.properties.farm)}</b>：${esc(f.properties.note)}</li>`))];
-  return `<h3>逐筆依據</h3>` +
-    sec(`風場範圍與容量（範圍未另註者皆為能源署場址座標）`, farmRows) +
-    sec("風機座標", turbRows) +
-    sec("海纜座標", cableRows) +
-    sec("海纜示意線與布告點位修正", [...sch, ...fixes]) +
-    Power.aboutHtml(sec);
+  const caps = S.farms.features.map((f) => f.properties).filter((p) => p.capacity_source_name)
+    .map((p) => `${esc(p.name)}：${esc(p.capacity_source_name)}`).join("；");
+  return `<details><summary>逐筆出處</summary><ul>
+    <li>風場容量｜${caps}</li>
+    <li>風機座標｜${byFarm(S.turbines.features)}</li>
+    <li>海纜座標｜${byFarm(S.cables.features)}</li>${Power.aboutHtml()}</ul></details>`;
 }
 
 // ------------------------------------------------------------------ 手機版分頁
