@@ -56,6 +56,7 @@ SOURCES = {
     "developer_id": ("VesselFinder：SFE Developer（MMSI、尺寸）", "https://www.vesselfinder.com/vessels/details/9970052"),
     "hercules_id": ("MagicPort：SFE Hercules（MMSI）", "https://magicport.ai/vessels/offshore/sfe-hercules-mmsi-352004010"),
     "pioneer_id": ("MagicPort：SFE Pioneer（MMSI）", "https://magicport.ai/vessels/offshore/sfe-pioneer-mmsi-352537000"),
+    "express80_id": ("MagicPort：Wind Express 80（MMSI、尺寸）", "https://magicport.ai/vessels/offshore/wind-express-80-mmsi-416012297"),
     "tiamat_id": ("Boskalis：Boka Tiamat 規格表（IMO）", "https://boskalis.com/media/eunhpewi/boka_tiamat.pdf"),
     "hornbill": ("Baird Maritime：Fugro 又德風場地質調查", "https://www.bairdmaritime.com/offshore/exploration-development/subsea-surveying/fugro-secures-geotechnical-site-investigation-contract-for-offshore-wind-farm-in-taiwan"),
     "hornbill_id": ("VesselFinder：Pacific Hornbill（MMSI、尺寸）", "https://www.vesselfinder.com/vessels/details/9579119"),
@@ -85,6 +86,7 @@ SHIPS = [
     ("宏隼2號 Falcon No.2", 416006193, 9884069, "ctv", CTV, 26.8, None, "falcon2"),
     ("宏隼3號 Falcon 3", 416006165, 9894002, "ctv", "公告照片：雙體人員運輸船", 26.3, 10.3, "cf_ships fm_cable"),
     ("臺港22603號 TIPM No.22603", 416006189, 9909833, "ctv", "公告照片：雙體人員運輸船", 24.46, 10.17, "fo_om"),
+    ("Wind Express 80", 416012297, 1055284, "ctv", "公告照片：雙體人員運輸船（載 12 名人員）", 27, 9, "tpc2_cable express80_id"),
     ("MP Dagoda", 416013949, None, "ctv", "公告照片：雙體人員運輸船", None, None, "zn_ships"),
     ("JCAT SIX", 431026553, None, "ctv", "公告照片：雙體人員運輸船", None, None, "zn_ships"),
     # 運維母船

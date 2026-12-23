@@ -181,6 +181,10 @@
    "title": "MagicPort：SFE Pioneer（MMSI）",
    "url": "https://magicport.ai/vessels/offshore/sfe-pioneer-mmsi-352537000"
   },
+  "express80_id": {
+   "title": "MagicPort：Wind Express 80（MMSI、尺寸）",
+   "url": "https://magicport.ai/vessels/offshore/wind-express-80-mmsi-416012297"
+  },
   "tiamat_id": {
    "title": "Boskalis：Boka Tiamat 規格表（IMO）",
    "url": "https://boskalis.com/media/eunhpewi/boka_tiamat.pdf"
@@ -445,6 +449,21 @@
    "beam": 10.17,
    "src": [
     "fo_om"
+   ]
+  },
+  {
+   "name": "Wind Express 80",
+   "mmsi": [
+    416012297
+   ],
+   "imo": 1055284,
+   "kind": "ctv",
+   "stated": "公告照片：雙體人員運輸船（載 12 名人員）",
+   "len": 27,
+   "beam": 9,
+   "src": [
+    "tpc2_cable",
+    "express80_id"
    ]
   },
   {
