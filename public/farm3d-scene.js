@@ -225,18 +225,72 @@ function shipShapes() {
     S.sov = { len: 88, beam: 19.5, top: 30, hull: hull(slab(OUT, 19.5, 88, -4, 4.6), slab(BOW, 19.3, 38, 4.6, 7.5, 0, 25)), kit: o.build() };
   }
   // 風機安裝船：四支樁腳和大吊車。AIS 不知道有沒有頂升，一律畫航行時樁腳收起來的樣子
-  {
+  // tube：樁腳是圓管（Sea Challenger），不然是桁架
+  const jackup = (tube) => {
     const o = new Parts();
     for (const x of [-17.5, 17.5]) for (const z of [-48, 34]) {
-      for (const [a, b] of [[-2.2, -2.2], [2.2, -2.2], [2.2, 2.2], [-2.2, 2.2]]) o.bar([x + a, -5, z + b], [x + a, 76, z + b], 0.55, GREY);
-      for (let y = 9; y < 74; y += 6.5) for (const [a, b, c, d] of [[-2.2, -2.2, 2.2, -2.2], [2.2, 2.2, -2.2, 2.2], [-2.2, 2.2, -2.2, -2.2], [2.2, -2.2, 2.2, 2.2]]) o.bar([x + a, y, z + b], [x + c, y + 6.5, z + d], 0.3, GREY, 4);
-      o.box(9, 7, 9, YEL, x, 12, z);
+      if (tube) {
+        o.at(cyl(2.4, 71, 16), "#5a4038", x, 30.5, z).at(cyl(2.45, 10, 16), LIGHT, x, 71, z);
+        for (const y of [68, 72]) o.at(cyl(2.5, 1.6, 16), RED, x, y, z);
+      } else {
+        for (const [a, b] of [[-2.2, -2.2], [2.2, -2.2], [2.2, 2.2], [-2.2, 2.2]]) o.bar([x + a, -5, z + b], [x + a, 76, z + b], 0.55, GREY);
+        for (let y = 9; y < 74; y += 6.5) for (const [a, b, c, d] of [[-2.2, -2.2, 2.2, -2.2], [2.2, 2.2, -2.2, 2.2], [-2.2, 2.2, -2.2, -2.2], [2.2, -2.2, 2.2, 2.2]]) o.bar([x + a, y, z + b], [x + c, y + 6.5, z + d], 0.3, GREY, 4);
+      }
+      o.box(9, 7, 9, tube ? WHITE : YEL, x, 12, z);
     }
     for (let i = 0; i < 4; i++) deck(o, 27 - i, 3.4, 17 - i, 8.4 + i * 3.4, 51 - i * 0.5);
     helideck(o, 11, 26, 60); for (const s of [-1, 1]) o.bar([s * 7, 16, 57], [s * 7, 25.6, 63], 0.45, LIGHT);
     o.box(41, 0.3, 74, "#5d6b64", 0, 8.5, -8);
-    crane(o, [-17.5, 30, -48], [6, 84, 26], 8, 4);
-    S.install = { len: 140, beam: 44, top: 86, hull: hull(slab(BARGE, 44, 140, -5, 8.4)), kit: o.build() };
+    crane(o, [-17.5, 30, tube ? -60 : -48], [6, 84, 26], 8, 4);
+    return { len: 140, beam: 44, top: 86, hull: hull(slab(BARGE, 44, 140, -5, 8.4)), kit: o.build() };
+  };
+  S.install = jackup(false); S.install_tube = jackup(true);
+  // 方形斷面的桁架吊臂，每節可以換色
+  const truss = (o, a, b, w, n, colors) => {
+    const A = new T.Vector3(...a), d = new T.Vector3(...b).sub(A), side = new T.Vector3(d.z, 0, -d.x).normalize(), up = d.clone().cross(side).normalize();
+    const p = (t, i, j) => A.clone().addScaledVector(d, t).addScaledVector(side, (i * w) / 2).addScaledVector(up, (j * w) / 2).toArray();
+    const C = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+    for (let k = 0; k < n; k++) for (let c = 0; c < 4; c++) {
+      const e = C[(c + 1) % 4], t = k / n, u = (k + 1) / n, col = colors[k % colors.length];
+      o.bar(p(t, ...C[c]), p(u, ...C[c]), w * 0.11, col, 5).bar(p(t, ...C[c]), p(u, ...e), w * 0.05, col, 4);
+    }
+    return o;
+  };
+  // 重吊船 Green Jade：右舷一根高桅杆吊車，吊臂往前放倒擱在支架上，船艏加高、居住艙在最前面（照航港局公告附的照片與公開尺寸）
+  {
+    const o = new Parts(), x = -14, z = -34;
+    o.box(44, 0.3, 150, "#5d6b64", 0, 8.4, -27);
+    o.at(cyl(8.5, 36, 28, 6.4), WHITE, x, 26.3, z).at(cyl(7.4, 1.6, 28), GREEN, x, 41, z).at(cyl(7.2, 5, 28), LIGHT, x, 47, z);
+    o.at(cyl(5.4, 72, 24, 3.2), WHITE, x, 85.5, z).at(cyl(5, 1.6, 24), LIGHT, x, 74, z).at(cyl(4.4, 4, 20), LIGHT, x, 122, z).box(3, 5, 7, WHITE, x, 126, z + 1);
+    o.box(11, 7, 9, WHITE, x, 55, z + 6).bar([x, 58, z + 4], [x, 69, z + 13], 1.1, WHITE).bar([x, 58, z + 14], [x, 69, z + 13], 1, WHITE);
+    truss(o, [x, 56, z + 10], [-6, 58, 62], 6, 14, [RED, RED, GREY]);
+    o.box(9, 7, 8, WHITE, -6, 58, 65).bar([-6, 58, 68], [-6, 50, 76], 1.6, RED);
+    for (const s of [-1.6, 1.6]) o.bar([x + s, 122, z + 3], [-6 + s, 61, 60], 0.22, DARKGREY, 4);
+    for (const s of [-5, 5]) for (const q of [44, 52]) o.bar([-6 + s, 8.4, q], [-6 + s, 54.5, q], 0.9, WHITE); // 吊臂支架
+    for (const y of [22, 38, 54]) o.box(11.5, 1.2, 9.5, WHITE, -6, y, 48);
+    o.at(cyl(3, 12, 18), WHITE, -17, 14.4, -56).box(6, 5, 6, LIGHT, -17, 22.5, -56).bar([-17, 25, -56], [-17, 32, -70], 1.2, WHITE).bar([-17, 32, -70], [-17, 26, -88], 0.9, WHITE); // 副吊車
+    for (let i = 0; i < 8; i++) deck(o, 40 - i * 1.2, 3.2, 25 - i * 1.4, 18 + i * 3.2, 79 - i * 0.4);
+    deck(o, 42, 3.4, 11, 43.6, 80); mast(o, 47, 11, 78);
+    for (const s of [-1, 1]) o.box(3, 3, 9, "#d9541e", s * 21, 23, 72);
+    S.lift_jade = { len: 216.5, beam: 49, top: 128, hull: hull(slab(OUT, 49, 216.5, -8.5, 8.3), slab(BOW, 48.8, 62, 8.3, 18, 0, 77.2)), kit: o.build() };
+  }
+  // 重吊船：船尾的旋轉式吊車（人字架加桁架吊臂），居住艙和直升機坪在船艏（照 SFE Hercules 的公告照片）
+  {
+    const o = new Parts(), z = -70;
+    o.box(43, 0.3, 140, "#3f6b58", 0, 7.2, -25);
+    o.at(cyl(14, 6, 36), RED, 0, 10, z).at(cyl(15.5, 1.4, 36), DARKGREY, 0, 13.6, z).box(25, 10, 24, RED, 0, 19, z);
+    for (const s of [-1, 1]) {
+      o.bar([s * 10, 24, z + 10], [s * 5, 62, z + 4], 1.6, RED).bar([s * 10, 24, z - 9], [s * 5, 62, z + 4], 1.3, WHITE).bar([s * 9, 37, z + 8], [s * 9, 37, z - 5], 0.8, RED);
+      o.bar([s * 4, 62, z + 4], [s * 3, 112, z - 52], 0.28, DARKGREY, 4);
+      truss(o, [s * 8, 19, z - 11], [s * 3, 112, z - 54], 4, 13, [RED]);
+    }
+    for (let i = 1; i < 6; i++) { const t = i / 6; o.bar([-8 + 5 * t, 19 + 93 * t, z - 11 - 43 * t], [8 - 5 * t, 19 + 93 * t, z - 11 - 43 * t], 0.6, RED); }
+    o.box(12, 1.6, 1.6, RED, 0, 62, z + 4).box(9, 3, 4, RED, 0, 112, z - 54).bar([0, 111, z - 55], [0, 52, z - 55], 0.3, DARKGREY, 4).box(3, 5, 3, YEL, 0, 50, z - 55);
+    for (const s of [-1, 1]) { o.at(cyl(2, 9, 14), RED, s * 20, 12, 2).bar([s * 20, 17, 2], [s * 20, 17, 52], 1.1, RED).box(2, 8, 2, RED, s * 20, 11, 50); } // 舷側的甲板吊車
+    for (let i = 0; i < 7; i++) deck(o, 36 - i * 1.4, 3.1, 24 - i * 1.6, 8 + i * 3.1, 72 + i * 0.3);
+    mast(o, 29.7, 11, 70); helideck(o, 12.5, 29, 96);
+    for (const s of [-1, 1]) for (const q of [89, 102]) o.bar([s * 8, 28.6, q], [s * 6, 11, 86], 0.45, LIGHT);
+    S.lift = { len: 200, beam: 48, top: 114, hull: hull(slab(OUT, 48, 200, -9, 7), slab(BOW, 47.8, 56, 7, 11, 0, 72)), kit: o.build() };
   }
   // 佈纜船：甲板上的大轉盤、船尾的佈纜滑道
   {
@@ -252,7 +306,7 @@ function shipShapes() {
     crane(o, [10, 14, -22], [6, 27, -52], 6, 1.2);
     S.cable = { len: 125, beam: 27, top: 31, hull: hull(slab(OUT, 27, 125, -5, 6), slab(BOW, 26.8, 46, 6, 9, 0, 39.5)), kit: o.build() };
   }
-  // 拋石／重型工程船：石料艙、落管塔、重型吊車
+  // 拋石船：石料艙、落管塔、吊車
   {
     const o = new Parts();
     for (let i = 0; i < 5; i++) deck(o, 32 - i * 1.5, 3, 20 - i * 2, 10 + i * 3, 52 - i * 0.5);
@@ -266,6 +320,42 @@ function shipShapes() {
     o.box(7, 2, 7, YEL, 0, 40.5, -4).at(cyl(1.3, 32, 14), GREY, 0, 23, -4);
     crane(o, [14, 22, -56], [6, 48, -8], 7, 2.2);
     S.heavy = { len: 155, beam: 36, top: 44, hull: hull(slab(OUT, 36, 155, -6, 7), slab(BOW, 35.8, 50, 7, 10, 0, 52.5)), kit: o.build() };
+  }
+  // 耙吸式挖泥船：船艏的排泥接頭、駕駛台在前、後面整段是泥艙，舷側吊著吸泥管（照 Brabo、Nile River 的公告照片）
+  {
+    const o = new Parts(), G = "#2c7a4b";
+    for (let i = 0; i < 4; i++) deck(o, 23 - i * 0.8, 3, 17 - i * 1.4, 9 + i * 3, 30 + i * 0.6);
+    deck(o, 27.5, 3.2, 9, 21, 32); mast(o, 24, 11, 30);
+    for (const s of [-1, 1]) o.box(1, 5.5, 66, G, s * 9.5, 6.6, -18);
+    for (const q of [15, -51]) o.box(20, 5.5, 1, G, 0, 6.6, q);
+    o.box(18, 0.4, 65, "#6d5c47", 0, 6.4, -18); // 泥艙
+    for (let i = 0; i < 7; i++) o.box(19, 0.7, 0.9, G, 0, 9.5, 10 - i * 9.5);
+    o.bar([0, 11, 20], [0, 11, -50], 1, G, 10).box(3, 0.4, 62, GREY, 3, 9.9, -18);
+    for (const q of [-4, -34]) o.at(cyl(1.7, 7, 14), G, -3.5, 9.5, q);
+    o.bar([0, 11, 44], [0, 17, 57], 1, G, 10).bar([0, 17, 57], [0, 12, 64], 1, G, 10).at(cyl(2.6, 1, 16), G, 0, 11.5, 64).bar([-4, 9, 52], [0, 17, 57], 0.6, G).bar([4, 9, 52], [0, 17, 57], 0.6, G); // 艏吹接頭
+    o.bar([-15.2, 6, 14], [-15.2, 5, -40], 1, DARKGREY, 10).box(4, 1.8, 4, G, -15.2, 4.6, -42);
+    for (const q of [10, -14, -38]) o.box(1.2, 7, 2, G, -11.5, 8, q).bar([-11.5, 11.5, q], [-15.4, 12, q], 0.7, G).bar([-15.4, 12, q], [-15.2, 6, q], 0.15, DARKGREY, 4);
+    crane(o, [8, 12, 18], [6, 15, -16], 6, 0.9);
+    S.dredge = { len: 130, beam: 28, top: 34, hull: hull(slab(OUT, 28, 130, -6, 4), slab(BOW, 27.8, 50, 4, 9, 0, 40)), kit: o.build() };
+  }
+  // 離岸工程船：駕駛台上方架高的直升機坪、折臂式大吊車、後面開闊的作業甲板（照 Boka Atlantic、Orient Constructor 的公告照片）
+  {
+    const o = new Parts();
+    for (let i = 0; i < 4; i++) deck(o, 20.5 - i * 0.9, 3, 25 - i * 2.6, 10 + i * 3, 27 - i * 0.3);
+    deck(o, 22, 3.2, 10, 22, 28); mast(o, 25, 10, 21);
+    helideck(o, 11, 29, 42); for (const s of [-1, 1]) for (const q of [37, 47]) o.bar([s * 6, 28.4, q], [s * 5, 11, 40], 0.4, LIGHT);
+    for (const s of [-1, 1]) o.box(2.4, 2.4, 7, "#d9541e", s * 10.8, 15, 18);
+    o.box(15, 6, 12, LIGHT, -2, 8.2, 6).box(20.5, 0.3, 48, "#7a5f45", 0, 5.2, -27);
+    for (const s of [-1, 1]) o.box(0.4, 1.3, 48, DARKGREY, s * 10.6, 5.8, -27);
+    o.at(cyl(2.6, 13, 18), YEL, 7.5, 11.5, -10).box(5, 4, 5, YEL, 7.5, 19.5, -10).bar([7.5, 21, -10], [7.5, 39, -20], 1.3, YEL, 8).bar([7.5, 39, -20], [5, 28, -42], 0.9, YEL, 8)
+      .bar([7.5, 25, -14], [7.5, 33, -19], 0.6, LIGHT).bar([5, 28, -42], [5, 17, -42], 0.15, DARKGREY, 4).box(1.4, 2, 1.4, YEL, 5, 16, -42); // 折臂吊車
+    S.csv = { len: 110, beam: 23, top: 40, hull: hull(slab(OUT, 23, 110, -5, 5), slab(BOW, 22.8, 50, 5, 10, 0, 30)), kit: o.build() };
+  }
+  // 駁船：沒有駕駛台的平甲板
+  {
+    const o = new Parts().box(38, 0.3, 126, "#7b4a48", 0, 4.6, 0);
+    for (const q of [-61, 61]) for (const s of [-1, 1]) o.box(4, 2.4, 4, LIGHT, s * 15, 5.8, q).at(cyl(0.5, 1.6, 8), DARKGREY, s * 18.5, 5.2, q * 0.8);
+    S.barge = { len: 135, beam: 40, top: 8, hull: hull(slab([[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]], 40, 135, -4, 4.5)), kit: o.build() };
   }
   // 支援船、拖船：駕駛台偏船頭，後面是空的作業甲板
   {
@@ -430,7 +520,8 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
 
   const sky = skyDome();
   scene.add(sky);
-  const water = new Water(new T.PlaneGeometry(180000, 180000), {
+  // 切成小格：整片只用兩個三角形時深度算不準，海面會蓋住甲板低的小船
+  const water = new Water(new T.PlaneGeometry(180000, 180000, 60, 60), {
     textureWidth: mobile ? 512 : 1024, textureHeight: mobile ? 512 : 1024, waterNormals: waterNormals(),
     sunDirection: sunDir, sunColor: "#8a8f94", waterColor: "#0b3f66", distortionScale: 2.6, fog: true,
   });

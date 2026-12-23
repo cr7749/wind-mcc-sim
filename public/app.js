@@ -44,7 +44,7 @@ function shipTypeName(t) {
 // 風電船的船種：先查名冊（data/vessels.json，依公告與公開報導），名冊沒有才推測；兩種都認不出來就只用 AIS 的船型
 const SHIP_KINDS = {
   ctv: "人員運輸船（CTV）", sov: "風場運維母船（SOV）", install: "風機安裝船", cable: "佈纜船",
-  heavy: "重型工程船", work: "離岸支援船",
+  lift: "重吊船", heavy: "拋石船", dredge: "挖泥船", csv: "離岸工程船", work: "離岸支援船", barge: "駁船",
 };
 const Roster = {
   byMmsi: new Map(), byImo: new Map(), sources: {},
@@ -78,6 +78,11 @@ function shipKind(v) {
   if (s) return { kind: s.kind, label: SHIP_KINDS[s.kind], ship: s };
   const k = guessKind(v);
   return k && { kind: k, label: `可能是${SHIP_KINDS[k]}`, ship: null };
+}
+// 船的長寬：名冊有就用名冊。AIS 是船上自己填的，有的長寬填反、有的把伸出船外的吊臂也算進去
+function shipSize(v) {
+  const s = shipKind(v)?.ship;
+  return s?.len ? { len: s.len, beam: s.beam || v.beam, listed: true } : { len: v.length, beam: v.beam || s?.beam, listed: false };
 }
 const catOf = (v) => (shipKind(v) ? "work" : shipCat(v.type));
 const kindLabel = (v) => shipKind(v)?.label || SHIP_CATS[shipCat(v.type)].label;

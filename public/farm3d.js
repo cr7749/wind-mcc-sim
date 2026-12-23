@@ -294,9 +294,9 @@ const Farm3D = (() => {
     const [s, w, n, e] = boxOf(), dy = SHIP_KM / 110.8, dx = SHIP_KM / 101.5;
     st.near = !shipsOn() ? [] : [...S.vessels.values()].filter((v) => v.lat != null && v.lat > s - dy && v.lat < n + dy && v.lon > w - dx && v.lon < e + dx);
     st.scene.setShips(st.near.map((v) => {
-      const cat = catOf(v), k = shipKind(v), len = v.length || k?.ship?.len || (cat === "merchant" ? 120 : cat === "fishing" ? 20 : 40);
-      return { id: v.mmsi, name: v.name || `MMSI ${v.mmsi}`, coord: [v.lon, v.lat], hdg: heading(v)[0], len, beam: v.beam || k?.ship?.beam || (k ? null : Math.max(4, len / 6.5)),
-        shape: k ? k.kind : cat === "work" ? "work" : cat === "merchant" ? "aft" : "fore", color: SHIP_CATS[cat].color, stale: isStale(v) };
+      const cat = catOf(v), k = shipKind(v), size = shipSize(v), len = size.len || (cat === "merchant" ? 120 : cat === "fishing" ? 20 : 40);
+      return { id: v.mmsi, name: v.name || `MMSI ${v.mmsi}`, coord: [v.lon, v.lat], hdg: heading(v)[0], len, beam: size.beam || (k ? null : Math.max(4, len / 6.5)),
+        shape: k ? k.ship?.shape || k.kind : cat === "work" ? "work" : cat === "merchant" ? "aft" : "fore", color: SHIP_CATS[cat].color, stale: isStale(v) };
     }));
     render();
   }
@@ -408,7 +408,7 @@ const Farm3D = (() => {
       if (!v) return farmHtml();
       const h = heading(v), mins = Math.floor((Date.now() - v.time) / 60000);
       return head(esc(v.name || "（未知船名）"), `${kindLabel(v)}・MMSI ${v.mmsi}`) + `<dl class="v3-grid">${row("航速", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—")}${row(h[1], h[2])}
-        ${row("航行狀態", v.nav != null ? esc(NAV_STATUS[v.nav] || v.nav) : "—")}${row("船長", v.length ? `${v.length} m` : shipKind(v)?.ship?.len ? `${shipKind(v).ship.len} m<small>名冊</small>` : "沒資料，大小為假設")}
+        ${row("航行狀態", v.nav != null ? esc(NAV_STATUS[v.nav] || v.nav) : "—")}${row("船長", shipSize(v).len ? `${shipSize(v).len} m${shipSize(v).listed ? "<small>名冊</small>" : ""}` : "沒資料，大小為假設")}
         ${row("最後回報", `${mins < 1 ? "不到 1 分" : `${mins} 分`}前<small>${fmtTime(v.time)}</small>`)}${row("來源", esc([...v.sources].join("、")))}</dl>
         ${st.list ? "" : `<button type="button" class="v3-more" data-act="list">船舶清單（${st.near.length} 艘）›</button>`}
         <p class="v3-attr">${kindBasis(v)}${kindBasis(v) && "<br>"}AIS 船型・${esc(shipTypeName(v.type))}</p>

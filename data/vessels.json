@@ -49,6 +49,18 @@
    "title": "航港局礙航公告：通霄電廠海底輸氣管道工程",
    "url": "https://www.motcmpb.gov.tw/Information/Detail/3db3cd38-8573-41bf-b93d-21cbcd0b425b?SiteId=1&NodeId=483"
   },
+  "tpc2_found": {
+   "title": "航港局礙航公告：台電二期水下基礎安裝",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/19430a53-8483-4f21-a5dc-6881ffeddb54?SiteId=1&NodeId=483"
+  },
+  "fo_om": {
+   "title": "航港局礙航公告：海洋竹南風場維護船舶",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/4c336a57-4c14-45f5-a610-bef953424776?SiteId=1&NodeId=483"
+  },
+  "hg_lidar": {
+   "title": "航港局礙航公告：海廣風場浮動式光達作業",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/cf306e43-6a30-4b69-b9fb-fa591e5d82bb?SiteId=1&NodeId=483"
+  },
   "umo_reflag": {
    "title": "Maritime Executive：U-Ming Marine Offshore 兩艘 CTV",
    "url": "https://maritime-executive.com/corporate/u-ming-marine-offshore-reflags-vessels-for-offshore-wind-contracts"
@@ -132,6 +144,62 @@
   "boudeuse": {
    "title": "DredgePoint：La Boudeuse",
    "url": "https://dredgepoint.org/equipment/la-boudeuse"
+  },
+  "falcon2": {
+   "title": "東方風能：宏隼2號",
+   "url": "https://www.dfo.com.tw/en/service-detail/40/"
+  },
+  "inspirer": {
+   "title": "Baird Maritime：Orient Inspirer",
+   "url": "https://www.bairdmaritime.com/offshore/offshore-support-maintenance/orient-inspirer-review-hybrid-vessel"
+  },
+  "inspirer_id": {
+   "title": "vesseltracker：Orient Inspirer（MMSI、IMO）",
+   "url": "https://www.vesseltracker.com/en/Ships/Orient-Inspirer-1071288.html"
+  },
+  "artemis": {
+   "title": "Yi Hai Offshore：Artemis 規格書",
+   "url": "https://yihaioffshore.com/assets/download/Artemis_General_Specification_July_2025.pdf"
+  },
+  "artemis_id": {
+   "title": "VesselFinder：Artemis（MMSI、IMO）",
+   "url": "https://www.vesselfinder.com/vessels/details/1034448"
+  },
+  "developer": {
+   "title": "TrustedDocks：SFE Developer",
+   "url": "https://www.trusteddocks.com/vessel/9970052-sfe-developer"
+  },
+  "developer_id": {
+   "title": "VesselFinder：SFE Developer（MMSI、尺寸）",
+   "url": "https://www.vesselfinder.com/vessels/details/9970052"
+  },
+  "hercules_id": {
+   "title": "MagicPort：SFE Hercules（MMSI）",
+   "url": "https://magicport.ai/vessels/offshore/sfe-hercules-mmsi-352004010"
+  },
+  "pioneer_id": {
+   "title": "MagicPort：SFE Pioneer（MMSI）",
+   "url": "https://magicport.ai/vessels/offshore/sfe-pioneer-mmsi-352537000"
+  },
+  "tiamat_id": {
+   "title": "Boskalis：Boka Tiamat 規格表（IMO）",
+   "url": "https://boskalis.com/media/eunhpewi/boka_tiamat.pdf"
+  },
+  "hornbill": {
+   "title": "Baird Maritime：Fugro 又德風場地質調查",
+   "url": "https://www.bairdmaritime.com/offshore/exploration-development/subsea-surveying/fugro-secures-geotechnical-site-investigation-contract-for-offshore-wind-farm-in-taiwan"
+  },
+  "hornbill_id": {
+   "title": "VesselFinder：Pacific Hornbill（MMSI、尺寸）",
+   "url": "https://www.vesselfinder.com/vessels/details/9579119"
+  },
+  "zenith": {
+   "title": "MagicPort：MP Zenith",
+   "url": "https://magicport.ai/vessels/offshore/mp-zenith-mmsi-416106000"
+  },
+  "maker_dim": {
+   "title": "Baird Maritime：Wind Maker（尺寸）",
+   "url": "https://www.bairdmaritime.com/offshore/vessels-rigs/jackups-liftboats/vessel-review-wind-maker-cadeler-places-new-large-capacity-jackup-into-service"
   },
   "canyon": {
    "title": "Helix：Grand Canyon II",
@@ -338,6 +406,86 @@
    ]
   },
   {
+   "name": "宏隼2號 Falcon No.2",
+   "mmsi": [
+    416006193
+   ],
+   "imo": 9884069,
+   "kind": "ctv",
+   "stated": "人員運輸船",
+   "len": 26.8,
+   "src": [
+    "falcon2"
+   ]
+  },
+  {
+   "name": "宏隼3號 Falcon 3",
+   "mmsi": [
+    416006165
+   ],
+   "imo": 9894002,
+   "kind": "ctv",
+   "stated": "公告照片：雙體人員運輸船",
+   "len": 26.3,
+   "beam": 10.3,
+   "src": [
+    "cf_ships",
+    "fm_cable"
+   ]
+  },
+  {
+   "name": "臺港22603號 TIPM No.22603",
+   "mmsi": [
+    416006189
+   ],
+   "imo": 9909833,
+   "kind": "ctv",
+   "stated": "公告照片：雙體人員運輸船",
+   "len": 24.46,
+   "beam": 10.17,
+   "src": [
+    "fo_om"
+   ]
+  },
+  {
+   "name": "MP Dagoda",
+   "mmsi": [
+    416013949
+   ],
+   "kind": "ctv",
+   "stated": "公告照片：雙體人員運輸船",
+   "src": [
+    "zn_ships"
+   ]
+  },
+  {
+   "name": "JCAT SIX",
+   "mmsi": [
+    431026553
+   ],
+   "kind": "ctv",
+   "stated": "公告照片：雙體人員運輸船",
+   "src": [
+    "zn_ships"
+   ]
+  },
+  {
+   "name": "Orient Inspirer",
+   "mmsi": [
+    416101000,
+    636025304
+   ],
+   "imo": 1071288,
+   "kind": "sov",
+   "stated": "運維母船",
+   "len": 102.76,
+   "beam": 19.5,
+   "src": [
+    "inspirer",
+    "inspirer_id"
+   ]
+  },
+  {
    "name": "畢諾克 MMA Pinnacle",
    "mmsi": [
     533130779
@@ -349,7 +497,8 @@
    "beam": 22,
    "src": [
     "zn_om"
-   ]
+   ],
+   "shape": "csv"
   },
   {
    "name": "TSS Pioneer",
@@ -434,18 +583,23 @@
    "beam": 46,
    "src": [
     "hl_wtg"
-   ]
+   ],
+   "shape": "install_tube"
   },
   {
    "name": "Wind Maker",
    "mmsi": [
     538010479
    ],
+   "imo": 9939060,
    "kind": "install",
    "stated": "自升式安裝船",
+   "len": 148,
+   "beam": 56,
    "src": [
     "maker",
-    "cf_ships"
+    "cf_ships",
+    "maker_dim"
    ]
   },
   {
@@ -476,6 +630,34 @@
     "zaratan",
     "cf_ships",
     "zaratan_id"
+   ]
+  },
+  {
+   "name": "Artemis",
+   "mmsi": [
+    416095000
+   ],
+   "imo": 1034448,
+   "kind": "install",
+   "stated": "自升式安裝船（四支樁腳、1,600 噸吊車）",
+   "src": [
+    "artemis",
+    "artemis_id"
+   ]
+  },
+  {
+   "name": "SFE Developer",
+   "mmsi": [
+    352003414
+   ],
+   "imo": 9970052,
+   "kind": "install",
+   "stated": "自升式平台 Self-elevating unit",
+   "len": 131,
+   "beam": 48,
+   "src": [
+    "developer",
+    "developer_id"
    ]
   },
   {
@@ -519,7 +701,8 @@
    "beam": 14.95,
    "src": [
     "tpc2_cable"
-   ]
+   ],
+   "shape": "work"
   },
   {
    "name": "Willem de Vlamingh",
@@ -527,8 +710,40 @@
    "imo": 9573074,
    "kind": "cable",
    "stated": "海纜安裝",
+   "len": 115,
+   "beam": 23,
    "src": [
     "fm_cable"
+   ]
+  },
+  {
+   "name": "環海翡翠輪 Green Jade",
+   "mmsi": [
+    416073000
+   ],
+   "imo": 9915038,
+   "kind": "lift",
+   "stated": "Heavy Lift Floating Crane Vessel（浮式重吊船）",
+   "len": 216.5,
+   "beam": 49,
+   "src": [
+    "fm_found"
+   ],
+   "shape": "lift_jade"
+  },
+  {
+   "name": "SFE Hercules",
+   "mmsi": [
+    352004010
+   ],
+   "imo": 1021439,
+   "kind": "lift",
+   "stated": "Heavy lift vessel（重吊船）",
+   "len": 200.8,
+   "beam": 48,
+   "src": [
+    "tpc2_found",
+    "hercules_id"
    ]
   },
   {
@@ -575,26 +790,12 @@
    ]
   },
   {
-   "name": "環海翡翠輪 Green Jade",
-   "mmsi": [
-    416073000
-   ],
-   "imo": 9915038,
-   "kind": "heavy",
-   "stated": "Heavy Lift Floating Crane Vessel（浮式重吊船）",
-   "len": 216.5,
-   "beam": 49,
-   "src": [
-    "fm_found"
-   ]
-  },
-  {
    "name": "Boka Atlantic",
    "mmsi": [
     538007721
    ],
    "imo": 9545675,
-   "kind": "heavy",
+   "kind": "csv",
    "stated": "Offshore Construction Vessel（離岸工程船）",
    "len": 115.4,
    "beam": 28,
@@ -608,7 +809,7 @@
     525401386
    ],
    "imo": 9382372,
-   "kind": "heavy",
+   "kind": "dredge",
    "stated": "Dredger（挖泥船）",
    "len": 122.19,
    "beam": 28,
@@ -622,7 +823,7 @@
     246472000
    ],
    "imo": 9187007,
-   "kind": "heavy",
+   "kind": "dredge",
    "stated": "海床整平船 Seabed Levelling Vessel",
    "len": 144,
    "beam": 28,
@@ -637,10 +838,145 @@
     470212000
    ],
    "imo": 9593490,
-   "kind": "heavy",
+   "kind": "csv",
    "stated": "管道鋪設船 Pipe laying vessel",
    "src": [
     "tx_pipe"
+   ]
+  },
+  {
+   "name": "Boka Tiamat",
+   "mmsi": [
+    205083000
+   ],
+   "imo": 9792527,
+   "kind": "csv",
+   "stated": "離岸支援船（離岸工程船）",
+   "len": 98.1,
+   "beam": 20,
+   "src": [
+    "tpc2_cable",
+    "tiamat_id"
+   ]
+  },
+  {
+   "name": "SFE Pioneer",
+   "mmsi": [
+    352537000
+   ],
+   "imo": 9413200,
+   "kind": "csv",
+   "stated": "Multi-Purpose Support Vessel（多功能支援船）",
+   "len": 73.2,
+   "beam": 19.2,
+   "src": [
+    "tpc2_cable",
+    "tpc2_found",
+    "pioneer_id"
+   ]
+  },
+  {
+   "name": "Go Explorer",
+   "mmsi": [
+    368230820
+   ],
+   "kind": "work",
+   "stated": "公告照片：離岸支援船",
+   "src": [
+    "zn_ships"
+   ]
+  },
+  {
+   "name": "太平洋犀鳥 Pacific Hornbill",
+   "mmsi": [
+    416006812
+   ],
+   "imo": 9579119,
+   "kind": "work",
+   "stated": "地質鑽探船",
+   "len": 88.1,
+   "beam": 19,
+   "src": [
+    "hornbill",
+    "hornbill_id"
+   ]
+  },
+  {
+   "name": "MP Zenith",
+   "mmsi": [
+    416106000,
+    563345600
+   ],
+   "imo": 9743356,
+   "kind": "work",
+   "stated": "Offshore tug/supply ship（離岸拖船／補給船）",
+   "len": 76,
+   "beam": 18,
+   "src": [
+    "zenith"
+   ]
+  },
+  {
+   "name": "MP Prospect",
+   "mmsi": [],
+   "imo": 9760689,
+   "kind": "work",
+   "stated": "公告照片：離岸支援船",
+   "len": 70,
+   "beam": 16.6,
+   "src": [
+    "tpc2_found"
+   ]
+  },
+  {
+   "name": "全港通503號 APT No.503",
+   "mmsi": [
+    416007985
+   ],
+   "kind": "work",
+   "stated": "公告照片：離岸拖船",
+   "src": [
+    "cf_ships"
+   ]
+  },
+  {
+   "name": "寶拉麗絲二號 Polaris II",
+   "mmsi": [
+    416006689
+   ],
+   "imo": 9522453,
+   "kind": "work",
+   "stated": "公告照片：離岸拖船",
+   "len": 45.79,
+   "beam": 13.2,
+   "src": [
+    "hg_lidar"
+   ]
+  },
+  {
+   "name": "寶拉麗絲三號 Polaris III",
+   "mmsi": [
+    416006264
+   ],
+   "imo": 9533971,
+   "kind": "work",
+   "stated": "公告照片：離岸拖船",
+   "len": 49,
+   "beam": 13.2,
+   "src": [
+    "hg_lidar"
+   ]
+  },
+  {
+   "name": "CSBC No.11",
+   "mmsi": [],
+   "imo": 9709752,
+   "kind": "work",
+   "stated": "Tug（拖船）",
+   "len": 38.1,
+   "beam": 11,
+   "src": [
+    "tpc2_found"
    ]
   },
   {
@@ -677,7 +1013,7 @@
     258096000
    ],
    "imo": 9502477,
-   "kind": "work",
+   "kind": "csv",
    "stated": "MSV（多功能支援船）",
    "len": 82.2,
    "beam": 20.4,
@@ -691,7 +1027,7 @@
     235077315
    ],
    "imo": 9468190,
-   "kind": "work",
+   "kind": "csv",
    "stated": "Offshore Construction Support Vessel（離岸工程支援船）",
    "len": 96.3,
    "beam": 20,
@@ -705,7 +1041,7 @@
     416007369
    ],
    "imo": 9682148,
-   "kind": "work",
+   "kind": "csv",
    "stated": "多功能支援船 Installation Support Vessel",
    "len": 115.4,
    "beam": 22,
@@ -747,7 +1083,7 @@
     257038580
    ],
    "imo": 9653874,
-   "kind": "work",
+   "kind": "csv",
    "stated": "多功能工程支援船",
    "src": [
     "canyon",
@@ -844,6 +1180,46 @@
    "stated": "Tug（拖船）",
    "len": 60.4,
    "beam": 15,
+   "src": [
+    "fm_found"
+   ]
+  },
+  {
+   "name": "CSBC No.15",
+   "mmsi": [
+    416046000
+   ],
+   "kind": "barge",
+   "stated": "Barge（駁船）",
+   "len": 140,
+   "beam": 41,
+   "src": [
+    "fm_found",
+    "tpc2_found"
+   ]
+  },
+  {
+   "name": "TIPM 514001",
+   "mmsi": [
+    416006589
+   ],
+   "kind": "barge",
+   "stated": "Barge（駁船）",
+   "len": 134.44,
+   "beam": 41,
+   "src": [
+    "fm_found"
+   ]
+  },
+  {
+   "name": "EOS 4002",
+   "mmsi": [
+    416058000
+   ],
+   "kind": "barge",
+   "stated": "Barge（駁船）",
+   "len": 122,
+   "beam": 36.6,
    "src": [
     "fm_found"
    ]
