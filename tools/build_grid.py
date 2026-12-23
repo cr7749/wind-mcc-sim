@@ -106,11 +106,16 @@ def read_corridor_gps():
 OSS_JSON = os.path.join(RAW, "oss.json")
 
 
-def export_sea_end(fid, cables, end):
-    """最長那條輸出海纜在海上的那一端（離併網點較遠的一端）與整條線（由海往岸）。"""
+def export_sea_end(fid, cables, end, nearest=False):
+    """最長那條輸出海纜在海上的那一端（離併網點較遠的一端）與整條線（由海往岸）。
+    nearest：一座風場分兩處登陸（允能）時，只看登陸點離這個併網點最近的那一組。"""
     exports = [c for c in cables if c["properties"].get("farm_id") == fid and c["properties"]["kind"] == "export"]
     if not exports:
         return None, None
+    if nearest:
+        land = lambda c: min(km(c["geometry"]["coordinates"][0], end), km(c["geometry"]["coordinates"][-1], end))
+        near = min(map(land, exports))
+        exports = [c for c in exports if land(c) < near + 0.5]
     def length(c):
         g = c["geometry"]["coordinates"]
         return sum(km(g[i], g[i + 1]) for i in range(len(g) - 1))
@@ -120,7 +125,7 @@ def export_sea_end(fid, cables, end):
     return line[0], line
 
 
-def oss_for(fid, farm, gp, cables, manual):
+def oss_for(fid, farm, gp, cables, manual, nearest=False):
     """光點的起點：海上變電站。回傳 (座標, 依據代碼, 說明)。
     1. oss.json 有的（衛星影像偵測、業者附圖）；2. 輸出海纜在海上的端點（布告座標，海纜都從變電站出發）；
     3. 沒有海上變電站的風場（風機串直接上岸）用輸出海纜海上端的風機；4. 都沒有就用風場中心。"""
@@ -128,7 +133,7 @@ def oss_for(fid, farm, gp, cables, manual):
     if fid in manual:
         m = manual[fid]
         return [m["lon"], m["lat"]], m["basis"], m["note"]
-    sea, _ = export_sea_end(fid, cables, end)
+    sea, _ = export_sea_end(fid, cables, end, nearest)
     if sea:
         if fid in NO_OSS:
             return sea, "no_oss", NO_OSS[fid]
@@ -144,11 +149,10 @@ NO_OSS = {
     "formosa1": "海洋示範沒有海上變電站，各組海纜串接風機後直接上岸；起點是最長那條輸出海纜接的第一支風機",
     "haineng": "海能沒有海上變電站，四組內陣列海纜各從一支風機（A01～D01）直接接上岸（TJB）；起點是最長那組的風機",
     "zhongneng": "中能的輸出海纜直接接到風機再逐支串接，沒有海上變電站；起點是最長那條輸出海纜接的風機",
-    # 允能、台電一期沒有輸出海纜逐條座標：起點用海纜廊道（或海纜區域）離風場最近的一點，也就是海纜離開風場的地方
     "yunneng": "允能沒有海上變電站：66 kV 海纜直接送到台西、四湖兩座陸上變電站（Power Technology 等報導）；"
-               "Sentinel-2 在風場外 1.5 km 內也沒有找到風機以外的結構物。起點是海纜廊道離風場最近的一點",
+               "Sentinel-2 在風場外 1.5 km 內也沒有找到風機以外的結構物。台西、四湖各 6 條輸出海纜（公司公開的配置圖，示意線），起點是各自最長那條接的風機",
     "tpc1": "台電一期沒有海上變電站：風機由海纜引接後自永興海埔地上岸、轉陸纜接到大城變電所（環評資料）；"
-            "Sentinel-2 也沒有找到變電站大小的結構物。起點是海纜區域離風場最近的一點",
+            "Sentinel-2 也沒有找到變電站大小的結構物。4 條輸出海纜（環評書件附圖，示意線），起點是最長那條接的風機",
     "changfang": "彰芳西島沒有海上變電站：66 kV 陣列海纜串接風機，7 條輸出海纜（合計約 210 km）直接上岸（offshoreWIND.biz 報導）；"
                  "Sentinel-2 在風場外 1.5 km 內也沒有找到風機以外的結構物。起點是最長那條輸出海纜（業者附圖，示意線）接的風機",
     "xidao": "西島與彰芳同一套海纜系統，沒有海上變電站；起點是西島輸出海纜（業者附圖，示意線）接的風機",
@@ -215,9 +219,10 @@ def corridor_path(ring, a, b, cell_km=0.04):
 def route_for(fid, farm, gp, cables, oss, oss_basis, nearest=False):
     """海上變電站 → 輸出海纜（或海纜廊道）→ 上岸點 → 併網點。回傳 (座標, 依據)。"""
     end = [gp["lon"], gp["lat"]]
-    sea, line = export_sea_end(fid, cables, end)
+    sea, line = export_sea_end(fid, cables, end, nearest)
     if line:
-        return ([oss] if km(oss, line[0]) > 0.05 else []) + line + [end], "export_cable"
+        # 沒有海上變電站：每個登陸點各從自己那組海纜的風機出發
+        return ([oss] if oss_basis != "no_oss" and km(oss, line[0]) > 0.05 else []) + line + [end], "export_cable"
     cid = CORRIDOR_OF.get(fid, fid)
     corridors = [c for c in cables if c["properties"].get("farm_id") == cid and c["properties"]["kind"] in ("corridor", "cable_area")]
     if corridors:
@@ -259,7 +264,7 @@ def main():
         gp = pts.get(norm(c["grid"]))
         if not gp:
             sys.exit(f"{fid} 的併網點 {c['grid']} 沒有座標")
-        oss, oss_basis, oss_note = oss_for(fid, farms[fid], gp, cables, manual)
+        oss, oss_basis, oss_note = oss_for(fid, farms[fid], gp, cables, manual, bool(c.get("grid_also")))
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(oss[0], 6), round(oss[1], 6)]},
                       "properties": {"kind": "oss", "farm_id": fid, "farm": farms[fid]["properties"]["name"],
                                      "basis": oss_basis, "note": oss_note}})
