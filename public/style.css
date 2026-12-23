@@ -388,6 +388,7 @@ button:hover { border-color: var(--ink-2); }
 .v3-area { width: 100%; margin-top: 6px; padding: 5px 8px; font-size: 12px; border-color: var(--accent); background: rgba(20,60,105,.8); color: #d6eaff; }
 .v3-ships button, .v3-more { border: 0; background: none; padding: 0; font: inherit; text-align: right; color: var(--g3d); text-shadow: var(--g3d-glow); }
 .v3-more { margin-top: 6px; font-size: 13px; }
+.v3-return { display: block; margin: 0 0 6px; padding: 2px 8px 2px 0; font-weight: 600; }
 .v3-ships button:hover, .v3-more:hover { color: #b9ffd9; }
 .v3-ships i { display: inline-block; margin-left: 6px; font-style: normal; transition: transform .2s; }
 .v3-ships [aria-expanded="true"] i { transform: rotate(180deg); }
@@ -448,6 +449,7 @@ button:hover { border-color: var(--ink-2); }
   .v3-list li button { min-height: 44px; }
   .v3-mini2d { order: 1; align-self: flex-start; width: 124px; height: 96px; margin: 0; }
   .v3-more { min-height: 32px; margin-top: 2px; }
+  .v3-return { min-height: 36px; margin: -4px 0 2px; }
   .v3-list.on ~ .v3-bottom { visibility: hidden; } /* 清單蓋在卡片上，先藏起卡片，字才不會疊在一起 */
   .v3-views button { flex: 1; min-height: 38px; }
   .v3-note { top: calc(88px + env(safe-area-inset-top)); left: calc(8px + env(safe-area-inset-left)); max-height: calc(100dvh - 100px); }

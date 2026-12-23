@@ -881,6 +881,13 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
       fly([cx, 0, cz + wide * 0.1], [-d * 0.2, d * 0.48, d], jump || was);
     }
   }
+  // 記下現在的鏡頭（正在飛的話取終點）和顯示方式，之後可以回到同一個畫面
+  const pose = () => ({ at: (tween ? tween.tb : ctl.target).clone(), cam: (tween ? tween.b : cam.position).clone(), big: scale !== 1, underwater: under.visible, edge: border.visible });
+  function setPose(p) {
+    const same = p.big === (scale !== 1) && p.underwater === under.visible;
+    mode(p);
+    fly(p.at.toArray(), p.cam.clone().sub(p.at).toArray(), !same);
+  }
   function focus(id) {
     const t = find(id);
     if (!t) return;
@@ -1005,7 +1012,7 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     el.remove(); labels.remove();
   }
 
-  const api = { start, stop, dispose, setView, focus, setWind, setEnv, setShips, setInset, select: (id) => select(find(id)),
+  const api = { start, stop, dispose, setView, pose, setPose, focus, setWind, setEnv, setShips, setInset, select: (id) => select(find(id)),
     info: () => ({ level, scale, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, spin: groups[0].spin, omega: groups[0].omega, groups: groups.map((g) => [g.model.name, g.list.length]), yaw, cam: cam.position.toArray(), selected: selected?.id || null,
       ships: ships.size, sun: env, lamps: lamps.visible, rain: rain.visible, screen: (id) => { const t = find(id); v3.set(t.x, t.top * scale * 0.7, t.z).project(cam); return [((v3.x + 1) / 2) * W, ((1 - v3.y) / 2) * H]; } }) };
   resize();

@@ -95,19 +95,22 @@ const Farm3D = (() => {
       if (act === "area") { setArea(coverage().better, false); syncShips(); }
       if (act === "fly") fly();
       if (act === "list") showList(!st.list);
+      if (act === "back") backToList();
     });
     el.querySelector(".v3-list").addEventListener("click", (e) => {
       if (e.target.closest(".v3-x")) { showList(false); return el.querySelector("[data-act=list]")?.focus({ preventScroll: true }); }
       const id = Number(e.target.closest("[data-ship]")?.dataset.ship);
       if (!id || !st.scene) return;
       syncShips(); // 清單上的船可能剛離開，先更新再選
+      const ret = st.ret || { view: st.view, pose: st.scene.pose() }; // 連點好幾艘時，返回的是最初的畫面
       st.scene.select(id);
+      if (st.sel) st.ret = ret;
       if (tight()) showList(false);
       fly();
     });
     document.addEventListener("keydown", (e) => {
       if (!st.open) return;
-      if (e.key === "Escape") return !el.querySelector(".v3-note").hidden ? showNote(false) : st.list ? showList(false) : close();
+      if (e.key === "Escape") return !el.querySelector(".v3-note").hidden ? showNote(false) : st.list ? showList(false) : st.ret ? backToList() : close();
       if (e.key !== "Tab") return;
       // 焦點留在 3D 畫面裡，不要跑到底下的地圖
       const f = [...el.querySelectorAll("button")].filter((b) => b.offsetParent && !b.closest("[inert]")), i = f.indexOf(document.activeElement);
@@ -166,6 +169,15 @@ const Farm3D = (() => {
     if (st.view !== "under") st.view = null;
     st.scene.focus(st.sel.id); render(); inset(true);
   }
+  // 從清單點進某艘船之後返回：鏡頭回到點船之前，清單再滑出來
+  function backToList() {
+    const { view, pose } = st.ret, id = st.sel.id;
+    st.scene.select(null);
+    st.view = view;
+    st.scene.setPose(pose);
+    showList(true); inset(true);
+    st.el.querySelector(`.v3-list [data-ship="${id}"]`)?.focus({ preventScroll: true });
+  }
   const message = (t) => { const m = st.el.querySelector(".v3-msg"); m.hidden = !t; m.textContent = t || ""; };
 
   // 依機型、基礎分組。大彰化西南：第一階段（113 年第 145 號布告）8 MW＋基樁，第二階段 14 MW＋吸力沉箱；
@@ -200,7 +212,7 @@ const Farm3D = (() => {
     if (!has(fid) || st.open) return;
     if (!st.el) build();
     const tok = ++st.tok;
-    st.fid = fid; st.open = true; st.sel = null; st.view = "oss"; st.groups = groupsOf(fid);
+    st.fid = fid; st.open = true; st.sel = st.ret = null; st.view = "oss"; st.groups = groupsOf(fid);
     st.back = document.activeElement;
     $("#tooltip").hidden = true;
     st.el.hidden = false; showNote(false); st.near = []; showList(false);
@@ -224,7 +236,7 @@ const Farm3D = (() => {
         if (!st.open || st.tok !== tok) return; // 載入途中就按了返回，或換了風場
         st.scene = mod.createScene(st.el.querySelector(".v3-stage"), sceneData(fid), {
           quality: S.cfg.view3d?.quality ?? "auto", mobile: MOBILE.matches || TOUCH,
-          onSelect: (t) => { st.sel = t; render(); },
+          onSelect: (t) => { st.sel = t; st.ret = null; render(); },
           onFly: fly, // 雙擊
         });
         st.sceneFid = fid;
@@ -407,10 +419,10 @@ const Farm3D = (() => {
       const v = S.vessels.get(st.sel.id);
       if (!v) return farmHtml();
       const h = heading(v), mins = Math.floor((Date.now() - v.time) / 60000);
-      return head(esc(v.name || "（未知船名）"), `${kindLabel(v)}・MMSI ${v.mmsi}`) + `<dl class="v3-grid">${row("航速", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—")}${row(h[1], h[2])}
+      return (st.ret ? `<button type="button" class="v3-more v3-return" data-act="back">‹ 返回船舶清單</button>` : "") + head(esc(v.name || "（未知船名）"), `${kindLabel(v)}・MMSI ${v.mmsi}`) + `<dl class="v3-grid">${row("航速", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—")}${row(h[1], h[2])}
         ${row("航行狀態", v.nav != null ? esc(NAV_STATUS[v.nav] || v.nav) : "—")}${row("船長", shipSize(v).len ? `${shipSize(v).len} m${shipSize(v).listed ? "<small>名冊</small>" : ""}` : "沒資料，大小為假設")}
         ${row("最後回報", `${mins < 1 ? "不到 1 分" : `${mins} 分`}前<small>${fmtTime(v.time)}</small>`)}${row("來源", esc([...v.sources].join("、")))}</dl>
-        ${st.list ? "" : `<button type="button" class="v3-more" data-act="list">船舶清單（${st.near.length} 艘）›</button>`}
+        ${st.list || st.ret ? "" : `<button type="button" class="v3-more" data-act="list">船舶清單（${st.near.length} 艘）›</button>`}
         <p class="v3-attr">${kindBasis(v)}${kindBasis(v) && "<br>"}AIS 船型・${esc(shipTypeName(v.type))}</p>
         ${isStale(v) ? `<p class="v3-warn">超過 ${S.cfg.events.signal_lost_minutes} 分鐘沒更新，船可能已經不在這裡</p>` : ""}${v.attribution ? `<p class="v3-attr">${esc(v.attribution)}</p>` : ""}`;
     }
