@@ -2,14 +2,33 @@
 // 資料沿用 2D 地圖已載入的（風機座標、海纜、變電站、台電發電量、Open-Meteo 風向），不另外抓。
 // 場景在 farm3d-scene.js，第一次打開才載入（Three.js 約 700 KB），不影響平常開地圖的速度。
 const Farm3D = (() => {
-  // 先支援大彰化東南：單一機型、每支都有公告座標、有陣列海纜示意線
-  const FARMS = ["gc_se"];
-  // 水下基礎。大彰化東南：三腳管架式、每座 3 支基樁（offshoreWIND.biz、鏡週刊 2021-04-09）；
-  // 基樁長約 80～90 m（鏡週刊）；水深 34～45 m（各報導不一），畫面取 40 m。腳距、斜撐數是示意
-  const FOUNDATION = { gc_se: { legs: 3, depth: 40, pile: 85, text: "三腳管架式＋3 支基樁" } };
+  // 有逐支風機座標的風場都有 3D。水下基礎的型式、腳數、樁數、水深查自下列公開報導（2026-12-23 查，讀的是搜尋摘要，沒有逐篇核對原文）；
+  // depth＝畫面取的水深，depthText＝依據（null＝沒查到，depth 是假設）；pile＝入土深度，腳距、斜撐數、變電站基礎都是示意。
+  // 海洋示範、允能：Power Technology、oedigital；海能、台電一期：offshoreWIND.biz、Jan De Nul；台電二期：FoundOcean；
+  // 大彰化：鏡週刊、offshoreWIND.biz、NGI；彰芳西島：Boskalis、Sika；海龍、渢妙：offshoreWIND.biz、Power Technology；中能：yam（93 支基樁／31 座）
+  const jacket = (legs, pile = 80) => ({ type: "jacket", legs, foot: "pile", pile, text: `${legs === 3 ? "三" : "四"}腳管架式＋${legs} 支基樁` });
+  const mono = (dia, text) => ({ type: "mono", dia, pile: 40, text });
+  const BUCKET = { type: "jacket", legs: 3, foot: "bucket", pile: 12, text: "管架式＋吸力沉箱（腳數為示意）" };
+  const SITE = {
+    formosa1: { depth: 22, depthText: "15～30 m", fnd: mono(8, "單樁式（最大直徑 8.4 m）") },
+    haineng: { depth: 45, depthText: "最深 55 m", fnd: { ...jacket(4, 75), text: "管架式＋4 支基樁" } },
+    gc_se: { depth: 40, depthText: "34～45 m", fnd: jacket(3, 85) },
+    gc_sw: { depth: 40, depthText: "24～45 m", fnd: jacket(3, 85), fnd2: BUCKET },
+    gc_nw: { depth: 36, depthText: "24～44 m", fnd: BUCKET },
+    zhongneng: { depth: 35, depthText: null, fnd: { ...jacket(3), text: "管架式＋3 支基樁" } },
+    changfang: { depth: 32, depthText: "25～40 m", fnd: jacket(3) },
+    xidao: { depth: 32, depthText: "25～40 m", fnd: jacket(3) },
+    yunneng: { depth: 20, depthText: "7～35 m", fnd: mono(10, "單樁式（直徑約 10 m）") },
+    hailong2: { depth: 48, depthText: "41～56 m", fnd: jacket(3) },
+    hailong3: { depth: 48, depthText: "41～56 m", fnd: jacket(3) },
+    tpc1: { depth: 25, depthText: null, fnd: jacket(4) },
+    tpc2: { depth: 35, depthText: null, fnd: jacket(4) },
+    fengmiao1: { depth: 58, depthText: "52～64 m", fnd: jacket(3) },
+  };
+  const DOWNWIND = ["HTW5.2-127"]; // 日立下風型：轉子在塔的背風側
   const VIEWS = { farm: "全場", oss: "變電站近看", under: "水下透視" };
-  const st = { fid: null, open: false, scene: null, sceneFid: null, view: "oss", sel: null, el: null, ctrl: null, timer: 0, back: null };
-  const has = (fid) => FARMS.includes(fid);
+  const st = { fid: null, open: false, scene: null, sceneFid: null, view: "oss", tok: 0, groups: [], sel: null, el: null, ctrl: null, timer: 0, back: null };
+  const has = (fid) => fid in SITE;
   const farm = () => S.farms.features.find((f) => f.properties.id === st.fid).properties;
   const num = (x, d = 0) => (x == null ? "—" : x.toLocaleString("zh-TW", { maximumFractionDigits: d, minimumFractionDigits: d }));
 
@@ -79,42 +98,63 @@ const Farm3D = (() => {
   }
   const message = (t) => { const m = st.el.querySelector(".v3-msg"); m.hidden = !t; m.textContent = t || ""; };
 
+  // 依機型、基礎分組。大彰化西南：第一階段（113 年第 145 號布告）8 MW＋基樁，第二階段 14 MW＋吸力沉箱；
+  // 海洋示範有 2 支 4 MW，資料沒寫是哪兩支，全部畫成 6 MW，卡片上註明
+  function groupsOf(fid) {
+    const p = farm(), s = SITE[fid], ms = Power.farm(fid).models.map((m) => ({ ...m, downwind: DOWNWIND.includes(m.name) }));
+    const ts = S.turbines.features.filter((f) => f.properties.farm === p.name);
+    const g = (model, foundation, list) => ({ model, foundation, turbines: list.map((f) => ({ id: f.properties.id, coord: f.geometry.coordinates })) });
+    if (fid === "gc_sw") {
+      const first = (f) => f.properties.source_notice.startsWith("113 年第 145 號");
+      return [g(ms.find((m) => m.rated_kw === 8000), s.fnd, ts.filter(first)), g(ms.find((m) => m.rated_kw === 14000), s.fnd2, ts.filter((f) => !first(f)))];
+    }
+    return [g(ms.reduce((a, b) => (b.rated_kw > a.rated_kw ? b : a)), s.fnd, ts)];
+  }
+  const gridOf = (fid, kind) => S.grid.features.filter((f) => f.properties.farm_id === fid && f.properties.kind === kind);
+  const cablesOf = (fid, kind) => S.cables.features.filter((f) => f.properties.farm_id === fid && f.properties.kind === kind);
+  const hasOss = (fid) => gridOf(fid, "oss").some((f) => f.properties.basis !== "no_oss");
   function sceneData(fid) {
-    const p = farm(), pw = Power.farm(fid), grid = S.grid.features.filter((f) => f.properties.farm_id === fid);
+    const ring = S.farms.features.find((f) => f.properties.id === fid).geometry.coordinates[0];
+    const lines = (list) => list.map((f) => f.geometry.coordinates), routes = gridOf(fid, "route"), exp = cablesOf(fid, "export");
+    const pts = st.groups.flatMap((g) => g.turbines.map((t) => t.coord)), mid = [0, 1].map((k) => pts.reduce((a, p) => a + p[k], 0) / pts.length);
+    const off = (p) => Math.hypot((p[0] - mid[0]) * 0.91, p[1] - mid[1]);
     return {
-      turbines: S.turbines.features.filter((f) => f.properties.farm === p.name).map((f) => ({ id: f.properties.id, coord: f.geometry.coordinates })),
-      cables: S.cables.features.filter((f) => f.properties.farm_id === fid && f.properties.kind === "array").map((f) => f.geometry.coordinates),
-      oss: grid.find((f) => f.properties.kind === "oss").geometry.coordinates,
-      route: grid.find((f) => f.properties.kind === "route").geometry.coordinates,
-      ring: S.farms.features.find((f) => f.properties.id === fid).geometry.coordinates[0],
-      model: pw.models[0], foundation: FOUNDATION[fid], gridName: pw.gridName,
+      groups: st.groups, depth: SITE[fid].depth, ring, hasOss: hasOss(fid),
+      origin: hasOss(fid) ? gridOf(fid, "oss")[0].geometry.coordinates : pts.reduce((a, b) => (off(b) < off(a) ? b : a)),
+      cables: lines(cablesOf(fid, "array")), exports: lines(exp.length ? exp : routes),
+      routes: routes.map((f) => ({ name: Power.gridName(f.properties.grid), coords: f.geometry.coordinates })),
     };
   }
 
   async function open(fid) {
     if (!has(fid) || st.open) return;
     if (!st.el) build();
-    st.fid = fid; st.open = true; st.sel = null; st.view = "oss";
+    const tok = ++st.tok;
+    st.fid = fid; st.open = true; st.sel = null; st.view = "oss"; st.groups = groupsOf(fid);
     st.back = document.activeElement;
     $("#tooltip").hidden = true;
     st.el.hidden = false;
     st.el.setAttribute("aria-label", `${farm().name} 3D 檢視`);
     st.el.querySelector(".v3-title b").textContent = farm().name;
+    st.el.querySelector("[data-view=oss]").textContent = hasOss(fid) ? VIEWS.oss : "風機近看";
     st.el.querySelector(".v3-back").focus({ preventScroll: true });
     // 蓋住地圖時停掉底下的動畫，省電
     Flow.setVisible(false); Power.setVisible(false);
     st.timer = setInterval(sync, 5000);
     render();
     try {
-      if (!st.scene) {
+      if (st.sceneFid !== fid) {
+        st.scene?.dispose(); st.scene = st.sceneFid = null;
         message("3D 畫面載入中…");
         const mod = await import("./farm3d-scene.js");
         st.big = mod.BIG_SCALE;
         await new Promise((r) => setTimeout(r, 30)); // 先讓「載入中」畫出來
+        if (!st.open || st.tok !== tok) return; // 載入途中就按了返回，或換了風場
         st.scene = mod.createScene(st.el.querySelector(".v3-stage"), sceneData(fid), {
           quality: S.cfg.view3d?.quality ?? "auto", mobile: MOBILE.matches || TOUCH,
           onSelect: (t) => { st.sel = t; render(); },
         });
+        st.sceneFid = fid;
         st.scene.onLost = () => message("顯示卡中斷了 3D 畫面，請回 2D 地圖後重新整理網頁");
         const n = st.el.querySelector(".v3-compass .n"), w = st.el.querySelector(".v3-compass .w");
         st.scene.onFrame = (a) => { // a＝鏡頭在目標的哪個方位；羅盤跟著轉
@@ -123,7 +163,6 @@ const Farm3D = (() => {
           w.setAttribute("transform", `rotate(${(deg + (wind().wd ?? 45) + 180).toFixed(1)})`);
         };
       }
-      if (!st.open) return; // 載入途中就按了返回
       st.scene.select(null);
       sync(); inset();
       st.scene.setView(st.view, true);
@@ -155,17 +194,21 @@ const Farm3D = (() => {
     const m = Met.at(st.fid);
     return { wd: m?.wd ?? null, v: Power.status().now[st.fid]?.v100 ?? null };
   }
-  function sync() { st.scene?.setWind(wind()); render(); }
+  function sync() { st.scene?.setWind({ ...wind(), idle: Power.status().now[st.fid]?.online === false }); render(); }
 
   function render() {
     if (!st.el) return;
     st.el.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === st.view)));
     const big = st.view === "farm" || st.view === "under";
+    const s = SITE[st.fid], arr = cablesOf(st.fid, "array"), sch = arr.some((f) => f.properties.precision === "schematic"), idle = Power.status().now[st.fid]?.online === false;
     st.el.querySelector(".v3-note").textContent = [
+      farm().status === "施工中" && "施工中，畫的是全部完工的樣子",
       big ? `設備放大 ${st.big || 2.5} 倍` : "風機間距與大小照實際比例（輪轂高度為假設）",
-      st.view === "under" ? `水深取約 ${FOUNDATION[st.fid].depth} m，基礎細部、海纜線位為示意` : "變電站外型、基礎為示意",
-      "葉片轉動依風速示意，不是各機實際狀態",
-    ].join("・");
+      st.view === "under" ? `水深${s.depthText ? `取約 ${s.depth} m` : `沒查到，假設 ${s.depth} m`}` : hasOss(st.fid) && "變電站外型為示意",
+      st.view === "under" && (!arr.length ? "陣列海纜沒有公告線位，未畫" : sch ? "海纜線位為示意" : "陣列海纜依公告或業者座標"),
+      "基礎細部為示意",
+      idle ? "尚未發電，葉片不轉" : "葉片轉動依風速示意，不是各機實際狀態",
+    ].filter(Boolean).join("・");
     // 內容沒變就不重畫，焦點才不會跑掉
     const card = st.el.querySelector(".v3-card"), html = st.sel ? pickHtml() : farmHtml();
     if (html !== st.html) card.innerHTML = st.html = html;
@@ -178,26 +221,29 @@ const Farm3D = (() => {
     st.scene.setInset(land ? side.offsetWidth : 0, MOBILE.matches && !land ? bottom.offsetHeight : 0);
   }
   const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  const gridNames = () => gridOf(st.fid, "route").map((f) => Power.gridName(f.properties.grid)).join("、") || Power.farm(st.fid).gridName;
   function farmHtml() {
     const p = farm(), n = Power.status().now[st.fid] || {}, rt = Power.status().rt, pw = Power.farm(st.fid), w = wind();
-    const src = n.src === "taipower" ? `台電 ${esc(rt.slice(11, 16))}` : n.src === "estimate" ? "依風速推估，非實測" : "等資料";
+    const src = n.src === "taipower" ? `台電 ${esc(rt.slice(11, 16))}` : n.src === "estimate" ? "依風速推估，非實測" : n.online === false ? "尚未併網" : "等資料";
     const mw = n.src === "taipower" ? num(n.mw, 1) : n.src === "estimate" ? num(n.mw) : "—";
     return `<small>整場發電・${src}</small>
       <p class="v3-mw"><b>${mw}</b> MW${mw !== "—" && p.capacity_mw ? `<small>裝置容量的 ${num((n.mw / p.capacity_mw) * 100)}%</small>` : ""}</p>
-      <dl class="v3-farm">${row("風機", pw.units.map(([m, k]) => `${k} 支 ${esc(m)}`).join("、"))}${row("併網點", esc(pw.gridName))}
+      <dl class="v3-farm">${row("風機", pw.units.map(([m, k]) => `${k} 支 ${esc(m)}`).join("、"))}${row("併網點", esc(gridNames()))}
       ${row("風（預報）", w.wd == null ? "沒有資料，畫面假設東北風" : `${Met.dirName(w.wd)}${w.v == null ? "" : `・100 m 高 ${num(w.v, 1)} m/s`}`)}</dl>
-      <p class="v3-hint">點風機或變電站看資料；拖曳旋轉、滾輪或雙指縮放</p>`;
+      <p class="v3-hint">點風機${hasOss(st.fid) ? "或變電站" : ""}看資料；拖曳旋轉、滾輪或雙指縮放</p>`;
   }
   function pickHtml() {
     const head = (t) => `<div class="v3-head"><b>${t}</b><button type="button" data-act="close" aria-label="關閉">✕</button></div>`;
     const fly = `<button type="button" class="v3-fly" data-act="fly">飛到這裡</button>`;
     if (st.sel.kind === "oss") {
       const o = S.grid.features.find((f) => f.properties.kind === "oss" && f.properties.farm_id === st.fid).properties;
-      return head("海上變電站") + `<dl>${row("位置依據", esc(Power.ossBasis(o.basis)))}${row("送往", esc(Power.farm(st.fid).gridName))}${row("外型", "通用示意，非實際樣貌")}</dl>${fly}`;
+      return head("海上變電站") + `<dl>${row("位置依據", esc(Power.ossBasis(o.basis)))}${row("送往", esc(gridNames()))}${row("外型", "通用示意，非實際樣貌")}</dl>${fly}`;
     }
-    const t = S.turbines.features.find((f) => f.properties.farm === farm().name && f.properties.id === st.sel.id).properties;
-    const m = Power.farm(st.fid).models[0];
-    return head(`風機 ${esc(t.id)}`) + `<dl>${row("機型", `${esc(m.name)}・${num(m.rated_kw / 1000, m.rated_kw % 1000 ? 1 : 0)} MW`)}${row("轉子直徑", `${num(m.rotor_m)} m`)}${row("水下基礎", FOUNDATION[st.fid].text)}${row("座標", esc(t.dms))}${row("座標出處", esc(t.source_notice))}</dl>
+    const ft = S.turbines.features.find((f) => f.properties.farm === farm().name && f.properties.id === st.sel.id), t = ft.properties, [lon, lat] = ft.geometry.coordinates;
+    const { model: m, foundation: fnd } = st.groups.find((g) => g.turbines.some((x) => x.id === t.id)), s = SITE[st.fid];
+    const mw = (x) => num(x.rated_kw / 1000, x.rated_kw % 1000 ? 1 : 0);
+    const mixed = st.fid === "formosa1" ? `<p class="v3-hint">${Power.farm(st.fid).units.map(([n, k]) => `${k} 支 ${esc(n)}`).join("、")}，資料沒寫各支是哪一種，一律畫成 ${esc(m.name)}</p>` : "";
+    return head(`風機 ${esc(t.id)}`) + `<dl>${row(mixed ? "主要機型" : "機型", `${esc(m.name)}・${mw(m)} MW`)}${row("轉子直徑", `${num(m.rotor_m)} m`)}${row("水下基礎", fnd.text)}${row("風場水深", s.depthText || "沒查到")}${row("座標", t.dms ? esc(t.dms) : `${lat.toFixed(5)}°N ${lon.toFixed(5)}°E`)}${row("座標出處", esc(t.source_notice))}</dl>${mixed}
       <p class="v3-hint">台電只公布整場發電量，沒有單支風機的資料</p>${fly}`;
   }
 
