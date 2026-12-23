@@ -258,13 +258,13 @@ const Farm3D = (() => {
     if (!st.el) return;
     st.el.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === st.view)));
     const big = st.view === "farm" || st.view === "under";
-    const s = SITE[st.fid], arr = cablesOf(st.fid, "array"), sch = arr.some((f) => f.properties.precision === "schematic"), idle = Power.status().now[st.fid]?.online === false;
+    const s = SITE[st.fid], arr = cablesOf(st.fid, "array"), sch = [...arr, ...cablesOf(st.fid, "export")].some((f) => f.properties.precision === "schematic"), idle = Power.status().now[st.fid]?.online === false;
     const notes = [
       `點風機${hasOss(st.fid) ? "、變電站" : ""}或船看資料，雙擊飛過去；拖曳旋轉、滾輪或雙指縮放`,
       farm().status === "施工中" && "施工中，畫的是全部完工的樣子",
       big ? `設備放大 ${st.big || 2.5} 倍` : "風機間距與大小照實際比例（輪轂高度為假設）",
       st.view === "under" ? `水深${s.depthText ? `取約 ${s.depth} m` : `沒查到，假設 ${s.depth} m`}` : hasOss(st.fid) && "變電站外型為示意",
-      st.view === "under" && (!arr.length ? "陣列海纜沒有公告線位，未畫" : sch ? "海纜線位為示意" : "陣列海纜依公告或業者座標"),
+      st.view === "under" && (!arr.length ? "陣列海纜沒有公告線位，未畫" : sch ? "部分或全部海纜線位為示意" : "陣列海纜依公告或業者座標"),
       "基礎細部為示意",
       "台電只公布整場發電量，沒有單支風機的資料",
       idle ? "尚未發電，葉片不轉" : "葉片轉動依風速示意，不是各機實際狀態",

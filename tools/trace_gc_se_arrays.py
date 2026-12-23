@@ -31,7 +31,7 @@ from shapely.geometry import LineString
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "raw", "operator", "gc_se_array_schematic.json")
-OSS = (120.00294, 24.156212)  # Sentinel-2 偵測（tools/detect_turbines_s2.py --validate gc_se 多抓的一點）
+OSS = (120.003049, 24.156155)  # CHW01-Z01，航港局 113 年第 596 號航船布告附件（Sentinel-2 偵測點相差約 13 m）
 
 # 判讀結果：每串依序列出風機；第一支是拉回變電站的那支（FEEDERS），分岔處另列在 BRANCHES
 STRINGS = [
@@ -136,8 +136,8 @@ def main(pdf):
         "farm": "大彰化東南", "farm_id": "gc_se", "precision": "schematic",
         "method": __doc__.strip().split("\n\n")[1],
         "georef_error_m": {"median": round(float(np.median(err)), 1), "max": round(max(err), 1)},
-        "oss": {"lon": OSS[0], "lat": OSS[1], "from": "Sentinel-2 偵測", "map_estimate": oss_map,
-                "map_vs_satellite_m": round(gap)},
+        "oss": {"lon": OSS[0], "lat": OSS[1], "from": "業者附件的公告座標（航港局 113 年第 596 號航船布告）", "map_estimate": oss_map,
+                "map_vs_official_m": round(gap)},
         "source_notice": "漁業署航船布告轉發：沃旭〈大彰化東南風場維護作業計畫〉附圖（內政部台內地字第 1140022450 號函）",
         "source_url": "https://www.fa.gov.tw/view.php?theme=Ship_notice&subtheme=&id=894",
         "related": [{"name": "航港局：大彰化東南、西南一階海纜保護工補強作業（115 年 6～10 月）作業計畫",
@@ -147,7 +147,7 @@ def main(pdf):
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"校正誤差中位數 {out['georef_error_m']['median']} m、最大 {out['georef_error_m']['max']} m；"
-          f"變電站附圖推估與衛星相差 {round(gap)} m；{len(segs)} 段 → {OUT}")
+          f"變電站附圖推估與公告座標相差 {round(gap)} m；{len(segs)} 段 → {OUT}")
 
 
 if __name__ == "__main__":

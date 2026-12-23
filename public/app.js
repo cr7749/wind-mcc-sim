@@ -193,12 +193,15 @@ function buildMap() {
           paint: { "line-color": CABLE_COLOR, "line-width": 1, "line-opacity": 0.7, "line-dasharray": [2, 2] } },
         { id: "cables-array", type: "line", source: "cables", filter: ["all", ["==", ["get", "kind"], "array"], ["!=", ["get", "precision"], "schematic"]],
           paint: { "line-color": CABLE_COLOR, "line-opacity": 0.6, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 12, 1.2] } },
-        // 示意線（大彰化東南，依業者附圖判讀，非實際線位）：虛線
+        // 示意線（依業者附圖判讀，非實際線位）：虛線
         { id: "cables-array-schematic", type: "line", source: "cables", filter: ["all", ["==", ["get", "kind"], "array"], ["==", ["get", "precision"], "schematic"]],
           paint: { "line-color": CABLE_COLOR, "line-opacity": 0.6, "line-dasharray": [2, 2],
             "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 12, 1.2] } },
-        { id: "cables-export", type: "line", source: "cables", filter: ["==", ["get", "kind"], "export"],
+        { id: "cables-export", type: "line", source: "cables", filter: ["all", ["==", ["get", "kind"], "export"], ["!=", ["get", "precision"], "schematic"]],
           paint: { "line-color": CABLE_COLOR, "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 2.5] } },
+        { id: "cables-export-schematic", type: "line", source: "cables", filter: ["all", ["==", ["get", "kind"], "export"], ["==", ["get", "precision"], "schematic"]],
+          paint: { "line-color": CABLE_COLOR, "line-opacity": 0.9, "line-dasharray": [3, 1.5],
+            "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.8, 12, 2] } },
         { id: "turbines", type: "circle", source: "turbines",
           paint: { "circle-color": ["match", ["get", "precision"], "satellite_detected", SAT_TURBINE, "#c2c2c2"],
             "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 12, 3.5], "circle-opacity": 0.8 } },
@@ -265,7 +268,7 @@ function buildMap() {
     ["底圖", ["basemap"], true], ["海事標誌", ["seamark"], true], ["水深", ["gebco"], false],
     ["風場", ["farms-fill", "farms-line-op", "farms-line-uc", "farms-line-dv", "farms-line-pl", "farms-line-ps", "farms-selected"], true],
     ["風機", ["turbines"], true],
-    ["海纜", ["cables-corridor", "cables-corridor-line", "cables-array", "cables-array-schematic", "cables-export"], true], ["航道", ["lanes-fill", "lanes-line", "lanes-report"], true],
+    ["海纜", ["cables-corridor", "cables-corridor-line", "cables-array", "cables-array-schematic", "cables-export", "cables-export-schematic"], true], ["航道", ["lanes-fill", "lanes-line", "lanes-report"], true],
     ["AIS", ["vessels-still", "vessels-moving", "vessel-selected", "atons"], true], ["航跡", ["tracks"], true],
     ["海氣象", (on) => Met.setVisible(on), true],
     ["風場流線", (on) => Flow.setVisible(on), true],
@@ -308,7 +311,7 @@ function buildMap() {
 
   // 提示框與點選
   const tip = $("#tooltip");
-  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "oss-points", "grid-points", "turbines", "cables-export", "cables-array", "cables-array-schematic", "cables-corridor",
+  const hoverLayers = ["vessels-moving", "vessels-still", "atons", "oss-points", "grid-points", "turbines", "cables-export", "cables-export-schematic", "cables-array", "cables-array-schematic", "cables-corridor",
     "power-routes", "power-routes-est", "corridors-lane", "corridors-fill", Cur.layer, "farms-fill", "potential-fill"];
   const tipHtml = (f) => {
     const id = f.layer.id;
@@ -866,18 +869,16 @@ function farmTip(p) {
 // 風場提示框的海纜摘要：沒有陣列海纜的風場說明原因（不是漏畫，是沒有公開座標）
 function cableLine(p) {
   if (!["運轉中", "施工中"].includes(p.status)) return "";
-  if (p.id === "formosa1") return "<br>海纜：各組串接風機後直接上岸（沒有海上變電站，不分陣列／輸出）";
-  const n = { export: 0, array: 0, area: 0 };
+  const n = { export: 0, array: 0, area: 0 }, sch = { export: 0, array: 0 };
   for (const f of S.cables.features) {
-    const q = f.properties;
-    if (q.farm_id !== p.id && !(p.id === "xidao" && q.farm_id === "changfang")) continue;
-    n[q.kind === "corridor" || q.kind === "cable_area" ? "area" : q.kind]++;
+    const q = f.properties, k = q.kind === "corridor" || q.kind === "cable_area" ? "area" : q.kind;
+    if (q.farm_id !== p.id && !(k === "area" && p.id === "xidao" && q.farm_id === "changfang")) continue;
+    n[k]++;
+    if (q.precision === "schematic") sch[k]++;
   }
-  const sch = S.cables.features.some((f) => f.properties.farm_id === p.id && f.properties.precision === "schematic");
-  const parts = [n.export && `輸出 ${n.export} 條`, n.area && "公告路廊／範圍", n.array && `陣列 ${n.array} 段${sch ? "（示意線）" : ""}`].filter(Boolean);
-  return `<br>海纜：${parts.join("、") || "—"}` +
-    (n.array ? (p.id === "gc_sw" ? "（只有二階；一階只公告路廊）" : "")
-      : "（陣列海纜沒有公開座標，未畫）");
+  const mark = (k) => (!sch[k] ? "" : sch[k] === n[k] ? "（示意線）" : `（其中 ${sch[k]} 段示意線）`);
+  const parts = [n.export && `輸出 ${n.export} 條${mark("export")}`, n.area && "公告路廊／範圍", n.array && `陣列 ${n.array} 段${mark("array")}`].filter(Boolean);
+  return `<br>海纜：${parts.join("、") || "—"}` + (n.array ? "" : "（陣列海纜沒有公開座標，未畫）");
 }
 const CABLE_KIND = { export: "輸出海纜", array: "陣列海纜", corridor: "海纜路廊（僅公告範圍）", cable_area: "海纜施工範圍" };
 function potentialTip(p) {

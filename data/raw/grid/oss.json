@@ -1,9 +1,17 @@
 {
- "note": "海上變電站位置（tools/build_grid.py 用作電力流向光點的起點）。有輸出海纜座標的風場直接用輸出海纜在海上的端點，不列在這裡；這裡只列輸出海纜沒有逐條座標的風場。衛星偵測＝tools/detect_turbines_s2.py 在風場附近找到、不在任何已知風機 150 m 內、多個日期都出現且亮塊比風機大的固定結構物。方法用海龍二號驗證：衛星偵測點與布告輸出海纜海上端點相距約 28 m。",
+ "note": "海上變電站位置（tools/build_grid.py 用作電力流向光點的起點）。有輸出海纜座標的風場直接用輸出海纜在海上的端點，不列在這裡；這裡只列輸出海纜沒有逐條座標的風場。兩座都改用業者附件的公告座標（official），和先前 tools/detect_turbines_s2.py 從 Sentinel-2 影像偵測到的位置相差約 12～13 m。",
  "farms": {
-  "gc_se": {"lon": 120.00294, "lat": 24.156212, "basis": "satellite",
-            "note": "Sentinel-2 偵測到的固定結構物（驗證大彰化東南風機時多出的一點），和沃旭維護作業計畫附圖的變電站（CHW01-Z01）位置相差約 42 m"},
-  "tpc2": {"lon": 120.207299, "lat": 24.086848, "basis": "satellite",
-           "note": "Sentinel-2 偵測到的固定結構物：8 個日期中 7 個出現、亮塊 26 px（風機中位數 9 px），不在任何風機 150 m 內"}
+  "gc_se": {
+   "lon": 120.003049,
+   "lat": 24.156155,
+   "basis": "official",
+   "note": "沃旭作業通報附表的 CHW01-Z01（120°00′10.975″E、24°09′22.157″N），交通部航港局 113 年第 596 號航船布告附件（https://www.motcmpb.gov.tw/Information/Detail/27440456-b5da-4db2-83c3-a2dbea46ce80?SiteId=1&NodeId=483）；和 Sentinel-2 偵測位置相差約 13 m"
+  },
+  "tpc2": {
+   "lon": 120.2074,
+   "lat": 24.0868,
+   "basis": "official",
+   "note": "台電二期海纜鋪設作業附件的海上變電站座標（TWD97 169412.0618, 2664863.5553），交通部航港局 115 年第 189 號航船布告附件（https://www.motcmpb.gov.tw/Information/Detail/5b7f2f6f-f838-44fa-89ef-670a63956d39?SiteId=1&NodeId=483）；和 Sentinel-2 偵測位置相差約 12 m"
+  }
  }
 }
