@@ -1,0 +1,852 @@
+{
+ "retrieved": "2026-12-23",
+ "sources": {
+  "fm_found": {
+   "title": "航港局礙航公告：渢妙水下基礎及海上變電站安裝作業",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/1438cea7-3ae9-4339-a4e8-b46b8f6c6add?SiteId=1&NodeId=483"
+  },
+  "fm_scour": {
+   "title": "航港局礙航公告：渢妙水下基礎保護工程作業",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/caa0da59-ec6c-4c97-9e5e-c3500bf6dd51?SiteId=1&NodeId=483"
+  },
+  "fm_cable": {
+   "title": "航港局礙航公告：渢妙風力發電計畫第一期作業",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/0162591d-8f92-49f7-886b-afffeeaf6ae4?SiteId=1&NodeId=483"
+  },
+  "zn_om": {
+   "title": "航港局礙航公告：中能離岸風場維護運轉工作",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/a6478040-5bb4-416a-b5f9-e509936c059e?SiteId=1&NodeId=483"
+  },
+  "zn_ships": {
+   "title": "航港局礙航公告：中能風場運維工作船舶",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/44c4193b-a5ac-423d-a645-8f781a6c5407?SiteId=1&NodeId=483"
+  },
+  "cf_ships": {
+   "title": "航港局礙航公告：彰芳暨西島風場維護船舶",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/99da0ca0-b633-4813-abb4-4b62e1b661a4?SiteId=1&NodeId=483"
+  },
+  "cf_ships0": {
+   "title": "航港局礙航公告：彰芳暨西島風場維護作業",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/3cef54cf-bc1e-4faf-8eb4-5d7e99a0b5d9?SiteId=1&NodeId=483"
+  },
+  "hl_wtg": {
+   "title": "航港局礙航公告：海龍海床整平及風機運輸安裝",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/5c1b8295-b710-4a4f-99b8-dd1ea3a2c5c9?SiteId=1&NodeId=483"
+  },
+  "hl_cable": {
+   "title": "航港局礙航公告：海龍電纜鋪設支援及拋石保護",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/2ab11a41-92cd-473f-969a-e09a0c212214?SiteId=1&NodeId=483"
+  },
+  "gc24": {
+   "title": "航港局礙航公告：大彰化西南第二階段暨西北相關作業",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/22656ecf-58dd-4064-a4d2-aa237a84378c?SiteId=1&NodeId=483"
+  },
+  "tpc2_cable": {
+   "title": "航港局礙航公告：台電二期海纜鋪設作業",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/ec0d12d3-d9ae-4786-a6f7-841995e8b720?SiteId=1&NodeId=483"
+  },
+  "tx_pipe": {
+   "title": "航港局礙航公告：通霄電廠海底輸氣管道工程",
+   "url": "https://www.motcmpb.gov.tw/Information/Detail/3db3cd38-8573-41bf-b93d-21cbcd0b425b?SiteId=1&NodeId=483"
+  },
+  "umo_reflag": {
+   "title": "Maritime Executive：U-Ming Marine Offshore 兩艘 CTV",
+   "url": "https://maritime-executive.com/corporate/u-ming-marine-offshore-reflags-vessels-for-offshore-wind-contracts"
+  },
+  "umo_new": {
+   "title": "Maritime Executive：UMO Green、UMO Jade 交船",
+   "url": "https://maritime-executive.com/corporate/marsun-delivers-umo-green-umo-jade"
+  },
+  "phoenix": {
+   "title": "offshoreWIND.biz：CWind Taiwan CTV",
+   "url": "https://www.offshorewind.biz/2020/11/10/cwind-taiwans-new-ctv-tandem-starts-working-at-yunlin-owf"
+  },
+  "pesanach": {
+   "title": "Baird Maritime：CWind Pesanach",
+   "url": "https://www.bairdmaritime.com/offshore/vessels-rigs/crewboats/vessel-review-cwind-pesanach-fast-versatile-crewboat-for-taiwanese-waters"
+  },
+  "aesen": {
+   "title": "AESEN 船隊：人員運輸船",
+   "url": "https://aesengroup.com/fleet/crew-transfer-vessel/"
+  },
+  "cfa1": {
+   "title": "東方風能：彰漁1號",
+   "url": "https://www.dfo.com.tw/service-detail/CFA-1-3/"
+  },
+  "cfa3": {
+   "title": "東方風能：彰漁3號",
+   "url": "https://www.dfo.com.tw/service-detail/43/"
+  },
+  "tss1": {
+   "title": "VARD：TSS Pioneer",
+   "url": "https://www.vard.com/articles/tss-pioneer-delivered"
+  },
+  "tss1_id": {
+   "title": "MagicPort：TSS Pioneer（MMSI）",
+   "url": "https://magicport.ai/vessels/offshore/tss-pioneer-mmsi-416007689"
+  },
+  "tss2": {
+   "title": "Damen：CSOV TSS Cruiser",
+   "url": "https://www.damen.com/insights-center/news/damen-delivers-csov-9020-tss-cruiser-to-ta-san-shang-marine-co-ltd"
+  },
+  "tss2_id": {
+   "title": "MagicPort：TSS Cruiser（MMSI）",
+   "url": "https://magicport.ai/vessels/offshore/tss-cruiser-mmsi-416091000"
+  },
+  "archer": {
+   "title": "Baird Maritime：CSOV Wind Archer",
+   "url": "https://www.bairdmaritime.com/amp/story/offshore/offshore-support-maintenance/vessel-review-wind-archer-marco-polo-marines-csov-to-support-offshore-wind-projects-in-the-far-east"
+  },
+  "breeze": {
+   "title": "VARD：Norwind Breeze",
+   "url": "https://vard.com/articles/vard-delivered-norwind-offshores-first-vessel-norwind-breeze-goes-straight-into-operation"
+  },
+  "windcat": {
+   "title": "CMB.TECH：CSOV Windcat Rotterdam",
+   "url": "https://cmb.tech/news/official-launch-of-windcat-rotterdam-the-first-windcat-csov-in-the-elevation-series"
+  },
+  "maker": {
+   "title": "offshoreWIND.biz：Wind Maker",
+   "url": "https://www.offshorewind.biz/2025/03/19/cadelers-wind-maker-arrives-in-taiwan-ahead-of-work-at-orsteds-greater-changhua-2b-4-sites"
+  },
+  "bluewind": {
+   "title": "offshoreWIND.biz：Blue Wind",
+   "url": "https://www.offshorewind.biz/2023/03/21/shimizu-corporation-takes-delivery-of-mega-jack-up/"
+  },
+  "zaratan": {
+   "title": "offshoreWIND.biz：Seajacks Zaratan",
+   "url": "https://offshorewind.biz/2012/05/24/uk-seajacks-takes-delivery-of-new-self-propelled-jack-up-vessel-seajacks-zaratan"
+  },
+  "zaratan_id": {
+   "title": "MagicPort：Wind Zaratan（MMSI）",
+   "url": "https://magicport.ai/vessels/offshore/wind-zaratan-mmsi-538012969"
+  },
+  "adventurer": {
+   "title": "DeepOcean：Orient Adventurer",
+   "url": "https://www.deepoceangroup.com/vessels/orient-adventurer"
+  },
+  "adventurer_id": {
+   "title": "MagicPort：Orient Adventurer（MMSI）",
+   "url": "https://magicport.ai/vessels/offshore/orient-adventurer-mmsi-538009865"
+  },
+  "boudeuse": {
+   "title": "DredgePoint：La Boudeuse",
+   "url": "https://dredgepoint.org/equipment/la-boudeuse"
+  },
+  "canyon": {
+   "title": "Helix：Grand Canyon II",
+   "url": "https://helixesg.com/our-assets/grand-canyon-ii"
+  }
+ },
+ "ships": [
+  {
+   "name": "裕風3號 UMO Mistral",
+   "mmsi": [
+    416008897
+   ],
+   "kind": "ctv",
+   "stated": "人員運輸船",
+   "src": [
+    "umo_reflag",
+    "zn_ships"
+   ]
+  },
+  {
+   "name": "裕風5號 UMO Scirocco",
+   "mmsi": [
+    416008896
+   ],
+   "kind": "ctv",
+   "stated": "人員運輸船",
+   "src": [
+    "umo_reflag",
+    "zn_ships"
+   ]
+  },
+  {
+   "name": "裕風6號 UMO Green／裕風7號 UMO Jade",
+   "mmsi": [
+    416255800
+   ],
+   "kind": "ctv",
+   "stated": "人員運輸船 Crew transfer vessel",
+   "len": 30,
+   "beam": 11,
+   "src": [
+    "zn_om",
+    "umo_new"
+   ]
+  },
+  {
+   "name": "宏隼5號 Falcon 5",
+   "mmsi": [
+    416006809
+   ],
+   "imo": 9908009,
+   "kind": "ctv",
+   "stated": "人員運輸船 Crew transfer vessel",
+   "len": 27,
+   "beam": 10,
+   "src": [
+    "zn_om"
+   ]
+  },
+  {
+   "name": "汐威奔騰 CWind Phantom",
+   "mmsi": [
+    416005829
+   ],
+   "imo": 9770490,
+   "kind": "ctv",
+   "stated": "人員運輸船 Crew transfer vessel",
+   "len": 29,
+   "src": [
+    "zn_om"
+   ]
+  },
+  {
+   "name": "汐威奔馳 CWind Phoenix",
+   "mmsi": [
+    416006678
+   ],
+   "kind": "ctv",
+   "stated": "人員運輸船",
+   "src": [
+    "phoenix",
+    "zn_ships"
+   ]
+  },
+  {
+   "name": "奔娜 CWind Pesanach",
+   "mmsi": [
+    416008889
+   ],
+   "kind": "ctv",
+   "stated": "人員運輸船",
+   "src": [
+    "pesanach",
+    "zn_ships"
+   ]
+  },
+  {
+   "name": "迅風2號 AESEN WIND 02",
+   "mmsi": [
+    416013185
+   ],
+   "imo": 1055296,
+   "kind": "ctv",
+   "stated": "人員運輸船",
+   "len": 27.1,
+   "src": [
+    "aesen",
+    "cf_ships"
+   ]
+  },
+  {
+   "name": "彰漁1號 CFA No.1",
+   "mmsi": [
+    416012313
+   ],
+   "imo": 1041740,
+   "kind": "ctv",
+   "stated": "人員運輸船",
+   "src": [
+    "cfa1",
+    "cf_ships"
+   ]
+  },
+  {
+   "name": "彰漁3號 CFA No.3",
+   "mmsi": [
+    416012793
+   ],
+   "kind": "ctv",
+   "stated": "人員運輸船",
+   "src": [
+    "cfa3",
+    "cf_ships"
+   ]
+  },
+  {
+   "name": "Prosperous 3",
+   "mmsi": [
+    416010493
+   ],
+   "imo": 9990076,
+   "kind": "ctv",
+   "stated": "CTV",
+   "len": 27.4,
+   "beam": 8.9,
+   "src": [
+    "fm_found"
+   ]
+  },
+  {
+   "name": "Prosperous 6",
+   "mmsi": [
+    416016054
+   ],
+   "imo": 1114212,
+   "kind": "ctv",
+   "stated": "CTV",
+   "len": 28.4,
+   "beam": 9.13,
+   "src": [
+    "fm_found"
+   ]
+  },
+  {
+   "name": "臺港22601號 TIPM No.22601",
+   "mmsi": [
+    416005553
+   ],
+   "imo": 9854430,
+   "kind": "ctv",
+   "stated": "CTV",
+   "len": 26,
+   "beam": 9.8,
+   "src": [
+    "fm_cable"
+   ]
+  },
+  {
+   "name": "臺港22602號 TIPM No.22602",
+   "mmsi": [
+    416005554
+   ],
+   "imo": 9854442,
+   "kind": "ctv",
+   "stated": "CTV",
+   "len": 26,
+   "beam": 9.8,
+   "src": [
+    "fm_cable"
+   ]
+  },
+  {
+   "name": "臺港22605號 TIPM No.22605",
+   "mmsi": [
+    416006191
+   ],
+   "imo": 9927249,
+   "kind": "ctv",
+   "stated": "CTV",
+   "len": 24.42,
+   "beam": 10.17,
+   "src": [
+    "fm_cable"
+   ]
+  },
+  {
+   "name": "畢諾克 MMA Pinnacle",
+   "mmsi": [
+    533130779
+   ],
+   "imo": 9696187,
+   "kind": "sov",
+   "stated": "風機安裝支援船 Service Operations Vessel",
+   "len": 88,
+   "beam": 22,
+   "src": [
+    "zn_om"
+   ]
+  },
+  {
+   "name": "TSS Pioneer",
+   "mmsi": [
+    416007689
+   ],
+   "imo": 9911094,
+   "kind": "sov",
+   "stated": "運維母船",
+   "len": 85.48,
+   "beam": 19.5,
+   "src": [
+    "tss1",
+    "tss1_id"
+   ]
+  },
+  {
+   "name": "TSS Cruiser",
+   "mmsi": [
+    416091000
+   ],
+   "kind": "sov",
+   "stated": "運維母船",
+   "len": 90,
+   "beam": 20,
+   "src": [
+    "tss2",
+    "tss2_id"
+   ]
+  },
+  {
+   "name": "馬可阿策 MP Wind Archer（御風輪 Wind Archer）",
+   "mmsi": [
+    416089000,
+    636024795
+   ],
+   "imo": 9987732,
+   "kind": "sov",
+   "stated": "運維母船",
+   "len": 83,
+   "beam": 21,
+   "src": [
+    "archer",
+    "cf_ships",
+    "cf_ships0"
+   ]
+  },
+  {
+   "name": "Norwind Breeze",
+   "mmsi": [
+    257981000
+   ],
+   "imo": 9745079,
+   "kind": "sov",
+   "stated": "運維母船",
+   "src": [
+    "breeze",
+    "cf_ships"
+   ]
+  },
+  {
+   "name": "Windcat Rotterdam",
+   "mmsi": [
+    205331000
+   ],
+   "kind": "sov",
+   "stated": "運維母船",
+   "src": [
+    "windcat",
+    "cf_ships"
+   ]
+  },
+  {
+   "name": "Sea Challenger",
+   "mmsi": [
+    219019002
+   ],
+   "imo": 9658290,
+   "kind": "install",
+   "stated": "風機安裝船 Jack-up Vessel",
+   "len": 132.4,
+   "beam": 46,
+   "src": [
+    "hl_wtg"
+   ]
+  },
+  {
+   "name": "Wind Maker",
+   "mmsi": [
+    538010479
+   ],
+   "kind": "install",
+   "stated": "自升式安裝船",
+   "src": [
+    "maker",
+    "cf_ships"
+   ]
+  },
+  {
+   "name": "蔚藍旋風輪 Blue Wind",
+   "mmsi": [
+    431773000
+   ],
+   "kind": "install",
+   "stated": "自升式安裝船",
+   "len": 142,
+   "src": [
+    "bluewind",
+    "cf_ships"
+   ]
+  },
+  {
+   "name": "海上英雄 Seajacks Zaratan（Wind Zaratan）",
+   "mmsi": [
+    431050000,
+    538012969
+   ],
+   "imo": 9596571,
+   "kind": "install",
+   "stated": "自升式安裝船",
+   "len": 81,
+   "beam": 41,
+   "src": [
+    "zaratan",
+    "cf_ships",
+    "zaratan_id"
+   ]
+  },
+  {
+   "name": "Skandi Connector",
+   "mmsi": [
+    219275000
+   ],
+   "imo": 9743813,
+   "kind": "cable",
+   "stated": "佈纜船 Cable Laying vessel",
+   "len": 120.42,
+   "beam": 27.5,
+   "src": [
+    "hl_cable"
+   ]
+  },
+  {
+   "name": "Orient Adventurer",
+   "mmsi": [
+    538009865
+   ],
+   "imo": 9664706,
+   "kind": "cable",
+   "stated": "佈纜船",
+   "len": 130,
+   "beam": 25,
+   "src": [
+    "tpc2_cable",
+    "adventurer",
+    "adventurer_id"
+   ]
+  },
+  {
+   "name": "Miraero",
+   "mmsi": [
+    440041000
+   ],
+   "kind": "cable",
+   "stated": "海纜敷設船",
+   "len": 64.32,
+   "beam": 14.95,
+   "src": [
+    "tpc2_cable"
+   ]
+  },
+  {
+   "name": "Willem de Vlamingh",
+   "mmsi": [],
+   "imo": 9573074,
+   "kind": "cable",
+   "stated": "海纜安裝",
+   "src": [
+    "fm_cable"
+   ]
+  },
+  {
+   "name": "普拉托 Joseph Plateau",
+   "mmsi": [
+    253533000
+   ],
+   "imo": 9619000,
+   "kind": "heavy",
+   "stated": "拋石保護船 Rock installation vessel",
+   "len": 191.5,
+   "beam": 40,
+   "src": [
+    "hl_cable"
+   ]
+  },
+  {
+   "name": "Seahorse",
+   "mmsi": [
+    244137000
+   ],
+   "imo": 8213744,
+   "kind": "heavy",
+   "stated": "DP2 Fall Pipe Vessel（落管拋石船）",
+   "len": 153.23,
+   "beam": 38,
+   "src": [
+    "gc24"
+   ]
+  },
+  {
+   "name": "La Boudeuse",
+   "mmsi": [
+    253035000
+   ],
+   "imo": 9303338,
+   "kind": "heavy",
+   "stated": "拋石船",
+   "len": 99,
+   "beam": 19,
+   "src": [
+    "boudeuse",
+    "zn_ships"
+   ]
+  },
+  {
+   "name": "環海翡翠輪 Green Jade",
+   "mmsi": [
+    416073000
+   ],
+   "imo": 9915038,
+   "kind": "heavy",
+   "stated": "Heavy Lift Floating Crane Vessel（浮式重吊船）",
+   "len": 216.5,
+   "beam": 49,
+   "src": [
+    "fm_found"
+   ]
+  },
+  {
+   "name": "Boka Atlantic",
+   "mmsi": [
+    538007721
+   ],
+   "imo": 9545675,
+   "kind": "heavy",
+   "stated": "Offshore Construction Vessel（離岸工程船）",
+   "len": 115.4,
+   "beam": 28,
+   "src": [
+    "gc24"
+   ]
+  },
+  {
+   "name": "Brabo",
+   "mmsi": [
+    525401386
+   ],
+   "imo": 9382372,
+   "kind": "heavy",
+   "stated": "Dredger（挖泥船）",
+   "len": 122.19,
+   "beam": 28,
+   "src": [
+    "gc24"
+   ]
+  },
+  {
+   "name": "Nile River",
+   "mmsi": [
+    246472000
+   ],
+   "imo": 9187007,
+   "kind": "heavy",
+   "stated": "海床整平船 Seabed Levelling Vessel",
+   "len": 144,
+   "beam": 28,
+   "src": [
+    "hl_wtg",
+    "gc24"
+   ]
+  },
+  {
+   "name": "DLS-4200",
+   "mmsi": [
+    470212000
+   ],
+   "imo": 9593490,
+   "kind": "heavy",
+   "stated": "管道鋪設船 Pipe laying vessel",
+   "src": [
+    "tx_pipe"
+   ]
+  },
+  {
+   "name": "威望 MMA Prestige",
+   "mmsi": [
+    533130592
+   ],
+   "imo": 9696175,
+   "kind": "work",
+   "stated": "Multipurpose Support Vessel（多功能支援船）",
+   "len": 87.8,
+   "beam": 22,
+   "src": [
+    "fm_found"
+   ]
+  },
+  {
+   "name": "警惕 MMA Vigilant",
+   "mmsi": [
+    563580000
+   ],
+   "imo": 9651931,
+   "kind": "work",
+   "stated": "MSV（多功能支援船）",
+   "len": 83.6,
+   "beam": 20,
+   "src": [
+    "fm_scour"
+   ]
+  },
+  {
+   "name": "Normand Australis",
+   "mmsi": [
+    258096000
+   ],
+   "imo": 9502477,
+   "kind": "work",
+   "stated": "MSV（多功能支援船）",
+   "len": 82.2,
+   "beam": 20.4,
+   "src": [
+    "fm_scour"
+   ]
+  },
+  {
+   "name": "Normand Baltic",
+   "mmsi": [
+    235077315
+   ],
+   "imo": 9468190,
+   "kind": "work",
+   "stated": "Offshore Construction Support Vessel（離岸工程支援船）",
+   "len": 96.3,
+   "beam": 20,
+   "src": [
+    "gc24"
+   ]
+  },
+  {
+   "name": "東方建設者 Orient Constructor",
+   "mmsi": [
+    416007369
+   ],
+   "imo": 9682148,
+   "kind": "work",
+   "stated": "多功能支援船 Installation Support Vessel",
+   "len": 115.4,
+   "beam": 22,
+   "src": [
+    "hl_cable"
+   ]
+  },
+  {
+   "name": "騰遠號 Go Supporter",
+   "mmsi": [
+    538005394
+   ],
+   "imo": 9483059,
+   "kind": "work",
+   "stated": "多功能支援船 Installation Support Vessel",
+   "len": 78.56,
+   "beam": 20.4,
+   "src": [
+    "hl_cable"
+   ]
+  },
+  {
+   "name": "東方探勘者 Orient Explorer",
+   "mmsi": [
+    416255500
+   ],
+   "imo": 9625114,
+   "kind": "work",
+   "stated": "調查船 Survey Vessel",
+   "len": 60,
+   "beam": 16,
+   "src": [
+    "hl_wtg"
+   ]
+  },
+  {
+   "name": "大峽谷二號 Grand Canyon II",
+   "mmsi": [
+    257038580
+   ],
+   "imo": 9653874,
+   "kind": "work",
+   "stated": "多功能工程支援船",
+   "src": [
+    "canyon",
+    "cf_ships0"
+   ]
+  },
+  {
+   "name": "Sunny Bright",
+   "mmsi": [
+    416254700
+   ],
+   "imo": 9668520,
+   "kind": "work",
+   "stated": "離岸作業支援船 Offshore Support Vessel",
+   "src": [
+    "tx_pipe"
+   ]
+  },
+  {
+   "name": "Pacific Hawk",
+   "mmsi": [
+    563138200
+   ],
+   "imo": 9579092,
+   "kind": "work",
+   "stated": "Platform Supply Vessel（平台補給船）",
+   "len": 78.14,
+   "beam": 19,
+   "src": [
+    "fm_found"
+   ]
+  },
+  {
+   "name": "Vallianz Commander",
+   "mmsi": [
+    566581000
+   ],
+   "imo": 9503055,
+   "kind": "work",
+   "stated": "Anchor handling tug supply（錨作業拖船）",
+   "len": 76,
+   "beam": 16.8,
+   "src": [
+    "fm_found"
+   ]
+  },
+  {
+   "name": "MP Prowess",
+   "mmsi": [
+    565350000
+   ],
+   "imo": 9725811,
+   "kind": "work",
+   "stated": "錨作業拖船 Anchor Handling Tug",
+   "src": [
+    "tx_pipe"
+   ]
+  },
+  {
+   "name": "探勘船克里司朵號 MMA Crystal",
+   "mmsi": [
+    416254600
+   ],
+   "imo": 9594212,
+   "kind": "work",
+   "stated": "Tug（拖船）",
+   "len": 70.05,
+   "beam": 17,
+   "src": [
+    "fm_found"
+   ]
+  },
+  {
+   "name": "CSBC 16",
+   "mmsi": [
+    416080000
+   ],
+   "imo": 9559030,
+   "kind": "work",
+   "stated": "Tug（拖船）",
+   "len": 76,
+   "beam": 18.5,
+   "src": [
+    "fm_found"
+   ]
+  },
+  {
+   "name": "Binh An",
+   "mmsi": [
+    574335000
+   ],
+   "imo": 9246126,
+   "kind": "work",
+   "stated": "Tug（拖船）",
+   "len": 60.4,
+   "beam": 15,
+   "src": [
+    "fm_found"
+   ]
+  }
+ ]
+}

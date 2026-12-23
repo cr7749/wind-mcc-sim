@@ -19,7 +19,7 @@ const SAT_TURBINE = "#d9b98c"; // 衛星影像偵測的風機（非官方座標�
 const SHIP_CATS = {
   merchant: { label: "商船（貨／油輪）", color: cssVar("--ship-merchant") },
   fishing: { label: "漁船", color: cssVar("--ship-fishing") },
-  work: { label: "工作船／拖船", color: cssVar("--ship-work") },
+  work: { label: "工作船（含風電船、拖船）", color: cssVar("--ship-work") },
   other: { label: "其他／未知", color: cssVar("--ship-other") },
 };
 function shipCat(t) {
@@ -40,6 +40,54 @@ function shipTypeName(t) {
   const ranges = [[20, 29, "地效翼船"], [40, 49, "高速船"], [60, 69, "客船"], [70, 79, "貨船"], [80, 89, "油輪"], [90, 99, "其他"]];
   for (const [a, b, n] of ranges) if (t >= a && t <= b) return `${n}（${t}）`;
   return `代碼 ${t}`;
+}
+// 風電船的船種：先查名冊（data/vessels.json，依公告與公開報導），名冊沒有才推測；兩種都認不出來就只用 AIS 的船型
+const SHIP_KINDS = {
+  ctv: "人員運輸船（CTV）", sov: "風場運維母船（SOV）", install: "風機安裝船", cable: "佈纜船",
+  heavy: "重型工程船", work: "離岸支援船",
+};
+const Roster = {
+  byMmsi: new Map(), byImo: new Map(), sources: {},
+  init(d) {
+    this.sources = d.sources;
+    for (const s of d.ships) {
+      for (const m of s.mmsi) this.byMmsi.set(m, s);
+      if (s.imo) this.byImo.set(s.imo, s);
+    }
+  },
+  // MMSI 換船籍會變、舊號碼也可能給別艘用，所以 IMO 對不上就不算
+  find(v) {
+    const s = this.byMmsi.get(v.mmsi);
+    if (s && !(s.imo && v.imo && s.imo !== v.imo)) return s;
+    return (v.imo && this.byImo.get(v.imo)) || null;
+  },
+};
+// 推測從嚴：只看進過風場的船。拖船和 CTV 大小相近，所以自報拖船的還要跑得比拖船快才算
+function guessKind(v) {
+  const t = v.type, L = v.length, B = v.beam;
+  if (shipCat(t) === "merchant" || t === 30 || (t >= 35 && t <= 37) || [50, 51, 54, 55, 58].includes(t) || (t >= 60 && t <= 69)) return null;
+  if (/\bCTV\b/i.test(v.name)) return "ctv";
+  if (/\bC?SOV\b/i.test(v.name)) return "sov";
+  if (!v.beenIn || !L || !B) return null;
+  if (L >= 15 && L <= 35 && B >= 6.5 && L / B <= 3.8 && (![31, 32, 52].includes(t) || v.fast >= 2)) return "ctv";
+  if (t != null && L >= 60 && L <= 130 && B >= 14 && B <= 32) return "work";
+  return null;
+}
+function shipKind(v) {
+  const s = Roster.find(v);
+  if (s) return { kind: s.kind, label: SHIP_KINDS[s.kind], ship: s };
+  const k = guessKind(v);
+  return k && { kind: k, label: `可能是${SHIP_KINDS[k]}`, ship: null };
+}
+const catOf = (v) => (shipKind(v) ? "work" : shipCat(v.type));
+const kindLabel = (v) => shipKind(v)?.label || SHIP_CATS[shipCat(v.type)].label;
+// 船種是怎麼認出來的（HTML）；商船、漁船直接看 AIS 船型，不用說明
+function kindBasis(v) {
+  const k = shipKind(v);
+  if (!k) return ["merchant", "fishing"].includes(shipCat(v.type)) ? "" : "船種依據・認不出風電船種，只有 AIS 船型";
+  if (!k.ship) return "船種依據・名冊沒有這艘，依船名、大小和進出風場的情形推測，可能不準";
+  const src = Roster.sources[k.ship.src[0]];
+  return `船種依據・名冊：${esc(k.ship.stated)}<br><a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title)}</a>`;
 }
 const NAV_STATUS = ["航行中（使用引擎）", "錨泊", "失去控制", "操縱受限", "吃水受限", "繫泊", "擱淺",
   "從事捕魚", "航行中（帆）", "保留", "保留", "拖帶中（後）", "推頂／併帶", "保留", "AIS-SART", "未定義"];
@@ -97,6 +145,8 @@ const S = {
       .map((u) => fetch(u).then((r) => r.json())));
   Object.assign(S, { cfg, farms, turbines, lanes, cables, grid, potential });
   Power.init(power, grid);
+  // 名冊抓不到時照樣能用，只是認不出風電船
+  try { const r = await fetch("data/vessels.json"); if (r.ok) Roster.init(await r.json()); } catch (e) { console.warn("風電船名冊讀取失敗", e); }
   S.area = cfg.ais.default_area;
   S.areas = farms.features.map((f) => Geo.prepareArea(f, cfg.events.farm_buffer_m));
   buildMap();
@@ -655,6 +705,7 @@ function onAis(d) {
       if (v.lostFired) { addEvent("regained", { vessel: v, text: `${label(v)} 重新收到訊號` }); v.lostFired = false; }
       v.live = true;
     }
+    if (v.sog >= 17 && v.sog <= 40) v.fast = (v.fast || 0) + 1;
     updateFarms(v, live);
   }
   S.dirtyMap = S.dirtyLists = true;
@@ -673,6 +724,7 @@ function updateFarms(v, live) {
     for (const id of v.farms.keys()) if (!now.has(id)) addEvent("exit", { vessel: v, farm: id, text: `${label(v)} 離開 ${farmName(id)}` });
   }
   v.farms = now;
+  if ([...now.values()].some((h) => h.inside)) v.beenIn = true;
 
   // 風場內低速停留
   const slow = v.sog != null && v.sog < S.cfg.events.loiter_sog_kn;
@@ -733,7 +785,7 @@ function renderMap() {
   const vs = [], ts = [];
   for (const v of S.vessels.values()) {
     if (v.lat == null) continue;
-    const color = SHIP_CATS[shipCat(v.type)].color;
+    const color = SHIP_CATS[catOf(v)].color;
     const moving = v.sog != null && v.sog >= 0.5 && v.cog != null;
     vs.push({ type: "Feature", geometry: { type: "Point", coordinates: [v.lon, v.lat] },
       properties: { mmsi: v.mmsi, color, moving, cog: v.cog ?? 0, stale: isStale(v) } });
@@ -920,24 +972,24 @@ function renderVesselList() {
   const c = map ? map.getCenter() : { lng: 0, lat: 0 };
   let list = [...S.vessels.values()].filter((v) => v.lat != null && inAoi(v));
   $("#vessel-count").textContent = `${list.length} 艘`;
-  if (q) list = list.filter((v) => String(v.mmsi).includes(q) || v.name.toLowerCase().includes(q));
+  if (q) list = list.filter((v) => String(v.mmsi).includes(q) || v.name.toLowerCase().includes(q) || `${kindLabel(v)} ${Roster.find(v)?.name || ""}`.toLowerCase().includes(q));
   const dist = (v) => Geo.distKm(c.lng, c.lat, v.lon, v.lat);
   const cmp = {
     recent: (a, b) => b.time - a.time,
     distance: (a, b) => dist(a) - dist(b),
-    type: (a, b) => shipCat(a.type).localeCompare(shipCat(b.type)) || (a.type ?? 999) - (b.type ?? 999) || b.time - a.time,
+    type: (a, b) => catOf(a).localeCompare(catOf(b)) || (shipKind(a)?.kind || "~").localeCompare(shipKind(b)?.kind || "~") || (a.type ?? 999) - (b.type ?? 999) || b.time - a.time,
     name: (a, b) => (a.name || "~").localeCompare(b.name || "~"),
   }[sort];
   list.sort(cmp);
   const shown = list.slice(0, 300);
   $("#vessel-list").innerHTML = shown.map((v) => {
-    const cat = SHIP_CATS[shipCat(v.type)];
+    const cat = SHIP_CATS[catOf(v)], kind = kindLabel(v);
     const extra = sort === "distance" ? `${dist(v).toFixed(1)} km` : ago(v.time);
     return `<li data-mmsi="${v.mmsi}" class="${v.mmsi === S.selected ? "active" : ""} ${isStale(v) ? "stale" : ""}">
-      <i class="sw" style="background:${cat.color}" title="${cat.label}"></i>
+      <i class="sw" style="background:${cat.color}" title="${kind}"></i>
       <span class="nm">${esc(v.name || "（未知船名）")}<small>${v.mmsi}</small></span>
       <span class="sp">${v.sog != null ? v.sog.toFixed(1) + " kn" : "—"}</span>
-      <span class="sub"><span>${cat.label}・source：${esc(v.source)}</span><span>${extra}</span></span></li>`;
+      <span class="sub"><span>${kind}・source：${esc(v.source)}</span><span>${extra}</span></span></li>`;
   }).join("") + (list.length > shown.length ? `<li class="more">…另有 ${list.length - shown.length} 艘，請用搜尋縮小範圍</li>` : "");
 }
 $("#vessel-list").addEventListener("click", (e) => {
@@ -961,7 +1013,7 @@ function renderDetail() {
   const farms = [...v.farms.entries()].map(([id, h]) => farmName(id) + (h.inside ? "" : `（緩衝 ${Math.round(h.distM)} m）`)).join("、");
   const rows = [
     ["MMSI", v.mmsi], ["船名", v.name || "—"], ["呼號", v.callsign || "—"], ["IMO", v.imo || "—"],
-    ["船型", shipTypeName(v.type)], ["航速 SOG", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—"],
+    ["船種", kindLabel(v)], ["AIS 船型", shipTypeName(v.type)], ["航速 SOG", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—"],
     ["航向 COG", v.cog != null ? `${v.cog.toFixed(1)}°` : "—"], ["船艏向", v.hdg != null ? `${v.hdg}°` : "—"],
     ["航行狀態", v.nav != null ? NAV_STATUS[v.nav] || v.nav : "—"], ["目的地", v.dest || "—"],
     ["船長", v.length ? `${v.length} m` : "—"],
@@ -972,13 +1024,14 @@ function renderDetail() {
   ];
   box.innerHTML = `<h3><span>${esc(v.name || "（未知船名）")}</span><button type="button" id="detail-close">關閉</button></h3>
     <dl>${rows.map(([k, val]) => `<dt>${k}</dt><dd>${esc(val)}</dd>`).join("")}</dl>
+    ${kindBasis(v) ? `<div class="attr">${kindBasis(v)}</div>` : ""}
     ${v.attribution ? `<div class="attr">${esc(v.attribution)}</div>` : ""}`;
   $("#detail-close").onclick = () => { S.selected = null; S.dirtyMap = S.dirtyLists = true; };
 }
 
 function vesselTip(v) {
   if (!v) return "";
-  return `<b>${esc(v.name || "（未知船名）")}</b><span>MMSI ${v.mmsi}・${SHIP_CATS[shipCat(v.type)].label}<br>
+  return `<b>${esc(v.name || "（未知船名）")}</b><span>MMSI ${v.mmsi}・${kindLabel(v)}<br>
     ${v.sog != null ? v.sog.toFixed(1) + " 節" : "—"}・COG ${v.cog != null ? v.cog.toFixed(0) + "°" : "—"}・${ago(v.time)}<br>source：${esc(v.source)}</span>`;
 }
 

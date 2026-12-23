@@ -387,6 +387,7 @@ button:hover { border-color: var(--ink-2); }
 .v3-ships span { color: var(--soft); white-space: nowrap; }
 .v3-area { width: 100%; margin-top: 6px; padding: 5px 8px; font-size: 12px; border-color: var(--accent); background: rgba(20,60,105,.8); color: #d6eaff; }
 .v3-attr, .v3-warn, .v3-hint { margin: 6px 0 0; font-size: 12px; color: var(--soft); overflow-wrap: anywhere; }
+.v3-attr a, #vessel-detail .attr a { color: inherit; }
 .v3-warn { color: #ffe08a; }
 .v3-head { display: flex; align-items: center; gap: 8px; }
 .v3-head > div { flex: 1; min-width: 0; }

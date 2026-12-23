@@ -172,14 +172,111 @@ function substationGeometry(depth) {
   return o.build();
 }
 
-// 船：長寬高各為 1 的通用外型，畫的時候再依船長、船寬縮放。船頭朝 +z，y＝0 是水面
-function shipGeometries() {
-  const o = new T.Shape([[-0.42, -0.5], [0.42, -0.5], [0.5, -0.38], [0.5, 0.24], [0.3, 0.4], [0, 0.5], [-0.3, 0.4], [-0.5, 0.24], [-0.5, -0.38]].map(([x, z]) => new T.Vector2(x, -z)));
-  const hull = new T.ExtrudeGeometry(o, { depth: 1.6, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, -0.6, 0);
-  // 駕駛台：商船在船尾，其他（漁船、工作船等）偏船頭
-  const house = (z) => new Parts().box(0.8, 1.6, 0.13, WHITE, 0, 1.8, z).box(0.92, 0.5, 0.09, DARKGREY, 0, 2.7, z + 0.01)
-    .box(0.96, 0.25, 0.12, WHITE, 0, 3.05, z).box(0.12, 1.4, 0.02, LIGHT, 0, 3.8, z).build();
-  return { hull, aft: house(-0.36), fore: house(0.16) };
+// 船：每種船先照典型尺寸（公尺）建好，畫的時候再依船長、船寬縮放。船頭朝 +z，y＝0 是水面
+// 船身用船型分類的顏色，船上設備用固定顏色；外型是船種示意，不是各船實際樣貌
+function shipShapes() {
+  const OUT = [[-0.42, -0.5], [0.42, -0.5], [0.5, -0.38], [0.5, 0.24], [0.3, 0.4], [0, 0.5], [-0.3, 0.4], [-0.5, 0.24], [-0.5, -0.38]];
+  const BARGE = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.36], [0.28, 0.5], [-0.28, 0.5], [-0.5, 0.36]];
+  // 把平面輪廓拉高成船身，y0～y1 是高度
+  const slab = (pts, w, l, y0, y1, x = 0, z = 0) => new T.ExtrudeGeometry(new T.Shape(pts.map(([a, b]) => new T.Vector2(a * w, -b * l))), { depth: y1 - y0, bevelEnabled: false })
+    .rotateX(-Math.PI / 2).translate(x, y0, z);
+  const BOW = [[-0.5, -0.5], [0.5, -0.5], [0.5, -0.05], [0.3, 0.27], [0, 0.5], [-0.3, 0.27], [-0.5, -0.05]]; // 加高的船艏段
+  const hull = (...g) => { const o = new Parts(); for (const x of g) o.add(x, WHITE); return o.build(); };
+  const cyl = (r, h, n = 20, r2 = r) => new T.CylinderGeometry(r2, r, h, n);
+  const helideck = (o, r, y, z) => o.at(cyl(r, 0.8, 8), GREEN, 0, y, z, Math.PI / 8)
+    .at(new T.RingGeometry(r * 0.5, r * 0.6, 32).rotateX(-Math.PI / 2), YEL, 0, y + 0.5, z)
+    .box(r * 0.09, 0.1, r * 0.5, WHITE, -r * 0.16, y + 0.5, z).box(r * 0.09, 0.1, r * 0.5, WHITE, r * 0.16, y + 0.5, z).box(r * 0.3, 0.1, r * 0.09, WHITE, 0, y + 0.5, z);
+  // 一層船艙加一圈窗
+  const deck = (o, w, h, l, y, z, win = true) => { o.box(w, h, l, WHITE, 0, y + h / 2, z); if (win) o.box(w + 0.15, h * 0.32, l + 0.15, DARKGREY, 0, y + h * 0.6, z); return o; };
+  // 吊臂：底座、桁架式吊臂（兩根加斜撐）和鋼索
+  const crane = (o, a, b, r, w) => {
+    o.at(cyl(w * 1.1, a[1] - r, 16), YEL, a[0], (a[1] + r) / 2, a[2]).box(w * 2.6, w * 1.6, w * 2.6, YEL, a[0], a[1] + w * 0.6, a[2]);
+    const p = (t, s) => [a[0] + (b[0] - a[0]) * t + s * w * 0.9 * (1 - t * 0.7), a[1] + (b[1] - a[1]) * t + w * 0.6, a[2] + (b[2] - a[2]) * t];
+    for (const s of [-1, 1]) o.bar(p(0, s), p(1, s), w * 0.16, YEL);
+    for (let i = 0; i < 9; i++) o.bar(p(i / 9, i % 2 ? 1 : -1), p((i + 1) / 9, i % 2 ? -1 : 1), w * 0.09, YEL, 4);
+    const m = [a[0], a[1] + w * 5, a[2]];
+    return o.bar([a[0], a[1], a[2]], m, w * 0.2, YEL).bar(m, p(1, 0), w * 0.06, DARKGREY, 4).bar(p(1, 0), [b[0], b[1] - w * 4, b[2]], w * 0.06, DARKGREY, 4);
+  };
+  const mast = (o, y, h, z) => o.bar([0, y, z], [0, y + h, z], 0.25, LIGHT).bar([-1.6, y + h * 0.7, z], [1.6, y + h * 0.7, z], 0.15, LIGHT);
+  const S = {};
+
+  // 通用外型：商船駕駛台在船尾，其他偏船頭
+  for (const [k, z] of [["aft", -36], ["fore", 16]]) S[k] = { len: 100, beam: 15.4, top: 15.8, hull: hull(slab(OUT, 15.4, 100, -2.1, 3.5)),
+    kit: new Parts().box(12.3, 5.6, 13, WHITE, 0, 6.3, z).box(14.2, 1.75, 9, DARKGREY, 0, 9.4, z + 1).box(14.8, 0.9, 12, WHITE, 0, 10.7, z).box(1.8, 4.9, 2, LIGHT, 0, 13.3, z).build() };
+
+  // 人員運輸船：小型雙體船，船艏有頂靠風機的橡膠墊
+  const side = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.2], [0.12, 0.5], [-0.12, 0.5], [-0.5, 0.2]];
+  S.ctv = { len: 27, beam: 9, top: 10, hull: hull(slab(side, 2.5, 27, -1, 2.3, -3.2), slab(side, 2.5, 27, -1, 2.3, 3.2), slab([[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]], 8.4, 23.5, 1.3, 2.5, 0, -0.9)),
+    kit: mast(new Parts().box(7, 0.9, 1, "#22282c", 0, 2.1, 11.3).box(6.6, 2.4, 10, WHITE, 0, 3.7, -1.5).box(6.75, 0.8, 9, DARKGREY, 0, 4.1, -1.3)
+      .box(4.8, 2.1, 4.6, WHITE, 0, 5.9, 0).box(4.95, 0.9, 4.75, DARKGREY, 0, 6.2, 0).box(1.4, 1.5, 1.4, YEL, -2.4, 3.2, 8).bar([-2.4, 3.9, 8], [0.4, 5.2, 7], 0.16, YEL)
+      .bar([-4, 2.5, 10.5], [-4, 3.6, 10.5], 0.08, YEL).bar([4, 2.5, 10.5], [4, 3.6, 10.5], 0.08, YEL).bar([-4, 3.6, 10.5], [-4, 3.6, 4], 0.08, YEL).bar([4, 3.6, 10.5], [4, 3.6, 4], 0.08, YEL), 7, 2.6, -1).build() };
+
+  // 運維母船：高船樓、直升機坪、船舯一座登塔舷梯
+  {
+    const o = new Parts();
+    for (let i = 0; i < 4; i++) deck(o, 17.5 - i * 0.7, 3, 30 - i * 3, 6 + i * 3, 21 - i * 0.8);
+    deck(o, 18.5, 3.2, 9, 18, 24); mast(o, 21, 9, 20);
+    helideck(o, 9.5, 23, 33); for (const s of [-1, 1]) o.bar([s * 6, 13, 30], [s * 6, 22.6, 36], 0.35, LIGHT);
+    o.box(5, 13, 5, LIGHT, 0, 12.5, -4).box(6, 1, 6, YEL, 0, 19.4, -4); // 舷梯塔
+    for (const s of [-0.8, 0.8]) o.bar([2, 20.5, -4 + s], [25, 23, -9 + s], 0.28, YEL).bar([2, 22, -4 + s], [25, 24, -9 + s], 0.14, YEL);
+    crane(o, [-6.5, 11, -14], [-3, 21, -34], 6, 0.9);
+    for (const s of [-1, 1]) o.box(2.4, 5, 5, LIGHT, s * 7, 8.5, -8);
+    o.box(17, 0.3, 34, "#5d6b64", 0, 4.7, -27);
+    S.sov = { len: 88, beam: 19.5, top: 30, hull: hull(slab(OUT, 19.5, 88, -4, 4.6), slab(BOW, 19.3, 38, 4.6, 7.5, 0, 25)), kit: o.build() };
+  }
+  // 風機安裝船：四支樁腳和大吊車。AIS 不知道有沒有頂升，一律畫航行時樁腳收起來的樣子
+  {
+    const o = new Parts();
+    for (const x of [-17.5, 17.5]) for (const z of [-48, 34]) {
+      for (const [a, b] of [[-2.2, -2.2], [2.2, -2.2], [2.2, 2.2], [-2.2, 2.2]]) o.bar([x + a, -5, z + b], [x + a, 76, z + b], 0.55, GREY);
+      for (let y = 9; y < 74; y += 6.5) for (const [a, b, c, d] of [[-2.2, -2.2, 2.2, -2.2], [2.2, 2.2, -2.2, 2.2], [-2.2, 2.2, -2.2, -2.2], [2.2, -2.2, 2.2, 2.2]]) o.bar([x + a, y, z + b], [x + c, y + 6.5, z + d], 0.3, GREY, 4);
+      o.box(9, 7, 9, YEL, x, 12, z);
+    }
+    for (let i = 0; i < 4; i++) deck(o, 27 - i, 3.4, 17 - i, 8.4 + i * 3.4, 51 - i * 0.5);
+    helideck(o, 11, 26, 60); for (const s of [-1, 1]) o.bar([s * 7, 16, 57], [s * 7, 25.6, 63], 0.45, LIGHT);
+    o.box(41, 0.3, 74, "#5d6b64", 0, 8.5, -8);
+    crane(o, [-17.5, 30, -48], [6, 84, 26], 8, 4);
+    S.install = { len: 140, beam: 44, top: 86, hull: hull(slab(BARGE, 44, 140, -5, 8.4)), kit: o.build() };
+  }
+  // 佈纜船：甲板上的大轉盤、船尾的佈纜滑道
+  {
+    const o = new Parts();
+    for (let i = 0; i < 4; i++) deck(o, 24 - i, 3, 24 - i * 2.5, 9 + i * 3, 38 - i * 0.5);
+    mast(o, 21, 9, 34); helideck(o, 10, 24, 48); for (const s of [-1, 1]) o.bar([s * 6, 15, 46], [s * 6, 23.6, 51], 0.4, LIGHT);
+    o.box(25, 0.3, 80, "#5d6b64", 0, 6.2, -20);
+    for (const [y, r] of [[6.9, 11.6], [13.2, 11.6]]) o.at(cyl(r, 0.9, 40), YEL, 0, y, 6);
+    o.at(cyl(10, 5.6, 40), "#23282b", 0, 10.1, 6).at(cyl(3, 9, 20), YEL, 0, 11, 6); // 轉盤與盤著的海纜
+    for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; o.bar([Math.sin(a) * 11.2, 7, 6 + Math.cos(a) * 11.2], [Math.sin(a) * 11.2, 13, 6 + Math.cos(a) * 11.2], 0.3, YEL); }
+    o.bar([0, 14, 6], [0, 19, -10], 0.5, YEL).bar([0, 19, -10], [0, 10, -28], 0.5, YEL).bar([-4, 6, -10], [0, 19, -10], 0.4, YEL).bar([4, 6, -10], [0, 19, -10], 0.4, YEL);
+    o.box(5, 4, 12, LIGHT, 0, 8.3, -34).box(4, 1.2, 16, YEL, 0, 7.4, -50).at(new T.CylinderGeometry(4, 4, 4, 24, 1, false, 0, Math.PI).rotateZ(Math.PI / 2), YEL, 0, 5, -59);
+    crane(o, [10, 14, -22], [6, 27, -52], 6, 1.2);
+    S.cable = { len: 125, beam: 27, top: 31, hull: hull(slab(OUT, 27, 125, -5, 6), slab(BOW, 26.8, 46, 6, 9, 0, 39.5)), kit: o.build() };
+  }
+  // 拋石／重型工程船：石料艙、落管塔、重型吊車
+  {
+    const o = new Parts();
+    for (let i = 0; i < 5; i++) deck(o, 32 - i * 1.5, 3, 20 - i * 2, 10 + i * 3, 52 - i * 0.5);
+    mast(o, 25, 9, 50);
+    for (const z of [22, -30]) { // 石料艙
+      for (const s of [-1, 1]) o.box(1, 5, 32, DARKGREY, s * 12.5, 9.5, z).box(26, 5, 1, DARKGREY, 0, 9.5, z + s * 16);
+      o.at(new T.ConeGeometry(12, 8, 9).scale(1, 1, 1.25), "#857b6f", 0, 11, z);
+    }
+    for (const [a, b] of [[-5, -5], [5, -5], [5, 5], [-5, 5]]) o.bar([a, 7, -4 + b], [a * 0.5, 40, -4 + b * 0.5], 0.7, YEL); // 落管塔
+    for (let i = 0; i < 4; i++) { const k = (y) => 5 - (2.5 * (y - 7)) / 33, y = 7 + i * 8.2, q = k(y), r = k(y + 8.2); for (const s of [-1, 1]) o.bar([-q, y, -4 + s * q], [r, y + 8.2, -4 + s * r], 0.4, YEL, 5).bar([s * q, y, -4 - q], [s * r, y + 8.2, -4 + r], 0.4, YEL, 5); }
+    o.box(7, 2, 7, YEL, 0, 40.5, -4).at(cyl(1.3, 32, 14), GREY, 0, 23, -4);
+    crane(o, [14, 22, -56], [6, 48, -8], 7, 2.2);
+    S.heavy = { len: 155, beam: 36, top: 44, hull: hull(slab(OUT, 36, 155, -6, 7), slab(BOW, 35.8, 50, 7, 10, 0, 52.5)), kit: o.build() };
+  }
+  // 支援船、拖船：駕駛台偏船頭，後面是空的作業甲板
+  {
+    const o = new Parts();
+    deck(o, 13, 3, 16, 5.6, 14); deck(o, 11.5, 2.8, 12, 8.6, 14.5); deck(o, 10.5, 3, 7.5, 11.4, 15); mast(o, 14.4, 6, 13);
+    for (const s of [-1, 1]) o.box(1.8, 5, 2.4, DARKGREY, s * 4.6, 10.5, 5.5).box(0.4, 1.3, 32, DARKGREY, s * 7, 4.1, -13);
+    o.box(13.4, 0.3, 32, "#7a5f45", 0, 3.6, -13).at(new T.CylinderGeometry(1.6, 1.6, 5, 16).rotateZ(Math.PI / 2), YEL, 0, 5.2, 2);
+    crane(o, [-5.5, 7.5, -4], [-3, 12, -17], 3.5, 0.6);
+    S.work = { len: 60, beam: 15.5, top: 21, hull: hull(slab(OUT, 15.5, 60, -3, 3.5), slab(BOW, 15.3, 27, 3.5, 5.7, 0, 16.5)), kit: o.build() };
+  }
+  return S;
 }
 function dotTexture() {
   const c = document.createElement("canvas"); c.width = c.height = 64;
@@ -449,9 +546,10 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
   under.add(grid);
 
   // AIS 船舶：資料由 farm3d.js 每 2 秒交進來，畫在最後回報的位置，不推算移動
-  const MAXS = 400, ships = new Map(), sg = shipGeometries();
+  const MAXS = 400, ships = new Map(), shapes = shipShapes();
   const shipMesh = (g, m) => { const k = new T.InstancedMesh(g, m, MAXS); k.frustumCulled = false; k.count = 0; things.add(k); return k; };
-  const mHull = shipMesh(sg.hull, new T.MeshStandardMaterial({ roughness: 0.6, side: T.DoubleSide })), mAft = shipMesh(sg.aft, solid), mFore = shipMesh(sg.fore, solid);
+  const paint = new T.MeshStandardMaterial({ roughness: 0.6, side: T.DoubleSide });
+  for (const k of Object.values(shapes)) Object.assign(k, { mHull: shipMesh(k.hull, paint), mKit: shipMesh(k.kit, solid), n: 0 });
   const dots = new T.Points(new T.BufferGeometry(), new T.PointsMaterial({ size: 11, sizeAttenuation: false, map: dotTexture(), vertexColors: true, transparent: true, alphaTest: 0.3, fog: false, toneMapped: false }));
   dots.geometry.setAttribute("position", new T.BufferAttribute(new Float32Array(MAXS * 3), 3));
   dots.geometry.setAttribute("color", new T.BufferAttribute(new Float32Array(MAXS * 3), 3));
@@ -501,30 +599,33 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     renderer.shadowMap.needsUpdate = true;
   }
   function placeShips() {
-    let n = 0, a = 0, f = 0, i = 0;
+    let i = 0;
+    for (const k of Object.values(shapes)) k.n = 0;
     const p = dots.geometry.attributes.position, c = dots.geometry.attributes.color, col = new T.Color();
     for (const t of ships.values()) {
       col.set(t.color); if (t.stale) col.lerp(new T.Color("#5b646b"), 0.7);
       p.setXYZ(i, t.x, (t.top + 5) * scale, t.z); c.setXYZ(i, col.r, col.g, col.b); i++;
       if (t.hdg == null) continue; // 沒回報方向：只畫位置點，不猜船頭朝哪
-      mat.makeRotationY(Math.PI - (t.hdg * Math.PI) / 180).scale(v3.set(t.beam * scale, t.h * scale, t.len * scale)).setPosition(t.x, 0, t.z);
-      mHull.setMatrixAt(n, mat); mHull.setColorAt(n++, col);
-      if (t.aft) mAft.setMatrixAt(a++, mat); else mFore.setMatrixAt(f++, mat);
+      const k = shapes[t.shape], q = t.len / k.len;
+      mat.makeRotationY(Math.PI - (t.hdg * Math.PI) / 180).scale(v3.set((t.beam / k.beam) * scale, q * scale, q * scale)).setPosition(t.x, 0, t.z);
+      k.mHull.setMatrixAt(k.n, mat); k.mHull.setColorAt(k.n, col); k.mKit.setMatrixAt(k.n++, mat);
     }
-    mHull.count = n; mAft.count = a; mFore.count = f;
-    for (const m of [mHull, mAft, mFore]) m.instanceMatrix.needsUpdate = true;
-    if (mHull.instanceColor) mHull.instanceColor.needsUpdate = true;
+    for (const k of Object.values(shapes)) {
+      k.mHull.count = k.mKit.count = k.n;
+      k.mHull.instanceMatrix.needsUpdate = k.mKit.instanceMatrix.needsUpdate = true;
+      if (k.mHull.instanceColor) k.mHull.instanceColor.needsUpdate = true;
+    }
     p.needsUpdate = c.needsUpdate = true;
     dots.geometry.setDrawRange(0, i);
   }
-  // list：{ id, name, coord, hdg, len, beam, aft, color, stale }
+  // list：{ id, name, coord, hdg, len, beam, shape, color, stale }；beam 沒資料時照該船種的典型比例
   function setShips(list) {
     const seen = new Set();
     for (const q of list.slice(0, MAXS)) {
-      const [x, z] = xz(q.coord), h = Math.max(1.2, q.len * 0.035);
+      const [x, z] = xz(q.coord), k = shapes[q.shape], beam = q.beam || (q.len / k.len) * k.beam;
       seen.add(q.id);
       if (!ships.has(q.id)) ships.set(q.id, { kind: "ship" });
-      Object.assign(ships.get(q.id), q, { x, z, h, top: q.hdg == null ? 2 : h * 4.5 });
+      Object.assign(ships.get(q.id), q, { x, z, beam, top: q.hdg == null ? 2 : (q.len / k.len) * k.top });
     }
     for (const [id, t] of ships) if (!seen.has(id)) {
       ships.delete(id);
@@ -697,7 +798,7 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     if (t.kind === "ship") {
       const far = !under.visible && scale !== 1;
       if (far) mode({});
-      const d = Math.max(170, t.len * 2.4 * scale) * Math.min(1.7, fit());
+      const d = Math.max(95, t.len * 2.4 * scale) * Math.min(1.7, fit());
       const a = t.hdg == null ? yaw : Math.PI - (t.hdg * Math.PI) / 180 + 0.8; // 從船頭側前方看
       return fly([t.x, t.top * scale * 0.4, t.z], [Math.sin(a) * d, d * 0.35, Math.cos(a) * d], far);
     }

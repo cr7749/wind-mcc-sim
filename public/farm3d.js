@@ -236,9 +236,9 @@ const Farm3D = (() => {
     const [s, w, n, e] = boxOf(), dy = SHIP_KM / 110.8, dx = SHIP_KM / 101.5;
     st.near = !shipsOn() ? [] : [...S.vessels.values()].filter((v) => v.lat != null && v.lat > s - dy && v.lat < n + dy && v.lon > w - dx && v.lon < e + dx);
     st.scene.setShips(st.near.map((v) => {
-      const cat = shipCat(v.type), len = v.length || (cat === "merchant" ? 120 : cat === "fishing" ? 20 : 40);
-      return { id: v.mmsi, name: v.name || `MMSI ${v.mmsi}`, coord: [v.lon, v.lat], hdg: heading(v)?.[0] ?? null, len, beam: v.beam || Math.max(4, len / 6.5),
-        aft: cat === "merchant", color: SHIP_CATS[cat].color, stale: isStale(v) };
+      const cat = catOf(v), k = shipKind(v), len = v.length || k?.ship?.len || (cat === "merchant" ? 120 : cat === "fishing" ? 20 : 40);
+      return { id: v.mmsi, name: v.name || `MMSI ${v.mmsi}`, coord: [v.lon, v.lat], hdg: heading(v)?.[0] ?? null, len, beam: v.beam || k?.ship?.beam || (k ? null : Math.max(4, len / 6.5)),
+        shape: k ? k.kind : cat === "work" ? "work" : cat === "merchant" ? "aft" : "fore", color: SHIP_CATS[cat].color, stale: isStale(v) };
     }));
     render();
   }
@@ -271,7 +271,7 @@ const Farm3D = (() => {
       Met.at(st.fid) ? "天氣、風、浪、海流是 Open-Meteo 模式預報，不是實測；畫面只跟著天氣和現在時間變，海面起伏不代表實際浪高"
         : "還沒有海氣象資料：天空畫成一般多雲，風向假設東北",
       st.view === "under" ? "水下透視固定用明亮光線" : st.phase !== "day" && "夜間燈光為示意",
-      st.near.length && `船位是 AIS 最後回報的位置、外型為示意，不可用於航行。${[...new Set(st.near.map((v) => v.attribution).filter(Boolean))].join("；")}`,
+      st.near.length && `船位是 AIS 最後回報的位置；外型依船種示意，不是該船實際樣貌，不可用於航行。${[...new Set(st.near.map((v) => v.attribution).filter(Boolean))].join("；")}`,
     ].filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("");
     if (notes !== st.notes) st.el.querySelector(".v3-note").innerHTML = st.notes = notes;
     // 內容沒變就不重畫，焦點才不會跑掉
@@ -319,9 +319,10 @@ const Farm3D = (() => {
       const v = S.vessels.get(st.sel.id);
       if (!v) return farmHtml();
       const h = heading(v), mins = Math.floor((Date.now() - v.time) / 60000);
-      return head(esc(v.name || "（未知船名）"), `${esc(shipTypeName(v.type))}・MMSI ${v.mmsi}`) + `<dl class="v3-grid">${row("航速", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—")}${row(h ? h[1] : "方向", h ? `${Math.round(h[0])}°` : "沒回報，只畫位置點")}
-        ${row("航行狀態", v.nav != null ? esc(NAV_STATUS[v.nav] || v.nav) : "—")}${row("船長", v.length ? `${v.length} m` : "沒資料，大小為假設")}
+      return head(esc(v.name || "（未知船名）"), `${kindLabel(v)}・MMSI ${v.mmsi}`) + `<dl class="v3-grid">${row("航速", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—")}${row(h ? h[1] : "方向", h ? `${Math.round(h[0])}°` : "沒回報，只畫位置點")}
+        ${row("航行狀態", v.nav != null ? esc(NAV_STATUS[v.nav] || v.nav) : "—")}${row("船長", v.length ? `${v.length} m` : shipKind(v)?.ship?.len ? `${shipKind(v).ship.len} m<small>名冊</small>` : "沒資料，大小為假設")}
         ${row("最後回報", `${mins < 1 ? "不到 1 分" : `${mins} 分`}前<small>${fmtTime(v.time)}</small>`)}${row("來源", esc([...v.sources].join("、")))}</dl>
+        <p class="v3-attr">${kindBasis(v)}${kindBasis(v) && "<br>"}AIS 船型・${esc(shipTypeName(v.type))}</p>
         ${isStale(v) ? `<p class="v3-warn">超過 ${S.cfg.events.signal_lost_minutes} 分鐘沒更新，船可能已經不在這裡</p>` : ""}${v.attribution ? `<p class="v3-attr">${esc(v.attribution)}</p>` : ""}`;
     }
     if (st.sel.kind === "oss") {
