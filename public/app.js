@@ -872,7 +872,7 @@ function cableLine(p) {
   const n = { export: 0, array: 0, area: 0 }, sch = { export: 0, array: 0 };
   for (const f of S.cables.features) {
     const q = f.properties, k = q.kind === "corridor" || q.kind === "cable_area" ? "area" : q.kind;
-    if (q.farm_id !== p.id && !(k === "area" && p.id === "xidao" && q.farm_id === "changfang")) continue;
+    if (q.farm_id !== p.id && !(k === "area" && { xidao: "changfang", gc_sw: "gc_se" }[p.id] === q.farm_id)) continue;
     n[k]++;
     if (q.precision === "schematic") sch[k]++;
   }
