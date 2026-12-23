@@ -72,6 +72,7 @@ const Farm3D = (() => {
           <g class="w"><path d="M0 10V-3" stroke="#ffe08a" stroke-width="2.5"/><path d="M0-11 5-2H-5Z" fill="#ffe08a"/></g></svg></div>
       </header>
       <ul id="v3-note" class="v3-note v3-box" hidden></ul>
+      <aside id="v3-list" class="v3-list v3-box" aria-label="船舶清單" inert><div><b>船舶清單</b><button type="button" class="v3-x">收合 ✕</button></div><ul></ul></aside>
       <div class="v3-bottom">
         <div class="v3-side">
           <div class="v3-card v3-box"></div>
@@ -81,20 +82,30 @@ const Farm3D = (() => {
     document.body.append(el);
     el.querySelector(".v3-back").addEventListener("click", close);
     el.querySelector(".v3-info").addEventListener("click", () => showNote(el.querySelector(".v3-note").hidden));
-    el.querySelector(".v3-stage").addEventListener("pointerdown", () => showNote(false)); // 點畫面就收起說明
+    el.querySelector(".v3-stage").addEventListener("pointerdown", () => { showNote(false); if (st.list && tight()) showList(false); }); // 點畫面就收起說明；畫面窄時連清單一起收
     el.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
     el.querySelector(".v3-card").addEventListener("click", (e) => {
       const act = e.target.closest("[data-act]")?.dataset.act;
       if (act === "close") st.scene?.select(null);
       if (act === "area") { setArea(coverage().better, false); syncShips(); }
       if (act === "fly") fly();
+      if (act === "list") showList(!st.list);
+    });
+    el.querySelector(".v3-list").addEventListener("click", (e) => {
+      if (e.target.closest(".v3-x")) { showList(false); return el.querySelector("[data-act=list]")?.focus({ preventScroll: true }); }
+      const id = Number(e.target.closest("[data-ship]")?.dataset.ship);
+      if (!id || !st.scene) return;
+      syncShips(); // 清單上的船可能剛離開，先更新再選
+      st.scene.select(id);
+      if (tight()) showList(false);
+      fly();
     });
     document.addEventListener("keydown", (e) => {
       if (!st.open) return;
-      if (e.key === "Escape") return el.querySelector(".v3-note").hidden ? close() : showNote(false);
+      if (e.key === "Escape") return !el.querySelector(".v3-note").hidden ? showNote(false) : st.list ? showList(false) : close();
       if (e.key !== "Tab") return;
       // 焦點留在 3D 畫面裡，不要跑到底下的地圖
-      const f = [...el.querySelectorAll("button")].filter((b) => b.offsetParent), i = f.indexOf(document.activeElement);
+      const f = [...el.querySelectorAll("button")].filter((b) => b.offsetParent && !b.closest("[inert]")), i = f.indexOf(document.activeElement);
       if (i < 0 || (e.shiftKey ? i === 0 : i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
     });
     document.addEventListener("visibilitychange", () => { if (st.open) document.hidden ? st.scene?.stop() : st.scene?.start(); });
@@ -103,6 +114,7 @@ const Farm3D = (() => {
   }
   // 說明平常收在左上角的 ⓘ 裡，不擋畫面
   function showNote(on) {
+    if (on && st.list) showList(false);
     st.el.querySelector(".v3-note").hidden = !on;
     st.el.querySelector(".v3-info").setAttribute("aria-expanded", String(on));
   }
@@ -148,7 +160,7 @@ const Farm3D = (() => {
     st.fid = fid; st.open = true; st.sel = null; st.view = "oss"; st.groups = groupsOf(fid);
     st.back = document.activeElement;
     $("#tooltip").hidden = true;
-    st.el.hidden = false; showNote(false);
+    st.el.hidden = false; showNote(false); st.near = []; showList(false);
     st.el.setAttribute("aria-label", `${farm().name} 3D 檢視`);
     st.el.querySelector(".v3-title b").textContent = farm().name;
     st.el.querySelector("[data-view=oss]").textContent = hasOss(fid) ? VIEWS.oss : "風機近看";
@@ -237,21 +249,49 @@ const Farm3D = (() => {
     st.near = !shipsOn() ? [] : [...S.vessels.values()].filter((v) => v.lat != null && v.lat > s - dy && v.lat < n + dy && v.lon > w - dx && v.lon < e + dx);
     st.scene.setShips(st.near.map((v) => {
       const cat = catOf(v), k = shipKind(v), len = v.length || k?.ship?.len || (cat === "merchant" ? 120 : cat === "fishing" ? 20 : 40);
-      return { id: v.mmsi, name: v.name || `MMSI ${v.mmsi}`, coord: [v.lon, v.lat], hdg: heading(v)?.[0] ?? null, len, beam: v.beam || k?.ship?.beam || (k ? null : Math.max(4, len / 6.5)),
+      return { id: v.mmsi, name: v.name || `MMSI ${v.mmsi}`, coord: [v.lon, v.lat], hdg: heading(v)[0], len, beam: v.beam || k?.ship?.beam || (k ? null : Math.max(4, len / 6.5)),
         shape: k ? k.kind : cat === "work" ? "work" : cat === "merchant" ? "aft" : "fore", color: SHIP_CATS[cat].color, stale: isStale(v) };
     }));
     render();
   }
-  // 船頭方向：先用船艏向，沒有就用航向（有在動才算）
-  const heading = (v) => (v.hdg != null ? [v.hdg, "船艏向"] : v.cog != null && v.sog >= 0.5 ? [v.cog, "航向"] : null);
+  // 船頭方向：船艏向 → 航向（有在動才算）→ 上次知道的方向 → 都沒有就先畫朝北，卡片上註明是假設
+  const deg = (x) => `${Math.round(x)}°`;
+  const heading = (v) => (v.hdg != null ? [v.hdg, "船艏向", deg(v.hdg)] : v.cog != null && v.sog >= 0.5 ? [v.cog, "航向", deg(v.cog)]
+    : v.dir != null ? [v.dir, "船頭方向", `${deg(v.dir)}<small>沒回報，沿用上次的</small>`] : [0, "船頭方向", "沒回報<small>模型先畫朝北</small>"]);
+  // 船舶清單：點卡片上的船數滑出來，點一艘就飛過去
+  const isIn = (v) => !!v.farms.get(st.fid)?.inside;
+  const tight = () => MOBILE.matches || innerWidth < 1000; // 畫面窄：選了船就收起清單，不擋船
+  function showList(on) {
+    const el = st.el.querySelector(".v3-list");
+    if (on) showNote(false);
+    st.list = on;
+    el.classList.toggle("on", on); el.inert = !on;
+    render();
+  }
+  function renderList() {
+    if (!st.list) return;
+    const el = st.el.querySelector(".v3-list"), ul = el.querySelector("ul"), c = farmCentre();
+    const d = new Map(st.near.map((v) => [v, Geo.distKm(c[0], c[1], v.lon, v.lat)]));
+    const rank = (v) => (shipKind(v)?.ship ? 0 : shipKind(v) ? 1 : 2);
+    const sorted = [...st.near].sort((a, b) => rank(a) - rank(b) || d.get(a) - d.get(b));
+    const li = (v) => `<li><button type="button" data-ship="${v.mmsi}" aria-current="${st.sel?.kind === "ship" && st.sel.id === v.mmsi}"${isStale(v) ? ' class="stale"' : ""}>
+      <i style="background:${SHIP_CATS[catOf(v)].color}"></i><b>${esc(v.name || `MMSI ${v.mmsi}`)}</b><span>${v.sog != null ? `${v.sog.toFixed(1)} 節` : "—"}</span><small>${kindLabel(v)}</small></button></li>`;
+    const part = (t, list) => (list.length ? `<li class="v3-sec">${t} ${list.length} 艘</li>${list.map(li).join("")}` : "");
+    const html = part("風場內", sorted.filter(isIn)) + part(`周邊 ${SHIP_KM} km`, sorted.filter((v) => !isIn(v))) || `<li class="v3-sec">目前沒有船</li>`;
+    if (html === st.listHtml) return;
+    const f = ul.contains(document.activeElement) && document.activeElement.dataset.ship;
+    ul.innerHTML = st.listHtml = html;
+    if (f) ul.querySelector(`[data-ship="${f}"]`)?.focus({ preventScroll: true });
+  }
+  const farmCentre = () => { const [s, w, n, e] = boxOf(); return [(w + e) / 2, (s + n) / 2]; };
   function shipRow() {
-    const line = (t) => `<p class="v3-line v3-ships"><span>船舶（AIS）</span>${t}</p>`;
+    const line = (t, list) => `<p class="v3-line v3-ships"><span>船舶（AIS）</span>${list ? `<button type="button" data-act="list" aria-expanded="${!!st.list}" aria-controls="v3-list">${t}<i>›</i></button>` : t}</p>`;
     if (!shipsOn()) return line("2D 地圖的 AIS 圖層關著");
-    const c = coverage(), inside = st.near.filter((v) => [...v.farms].some(([id, h]) => id === st.fid && h.inside)).length;
+    const c = coverage(), inside = st.near.filter(isIn).length;
     const n = `周邊 ${SHIP_KM} km ${st.near.length} 艘・場內 ${inside}`;
     const off = S.upstream !== "open" ? (st.near.length ? "（連線中斷）" : "") : "";
     const text = c.now === "none" ? "不在 AIS 訂閱範圍" : S.upstream !== "open" && !st.near.length ? "AIS 未連線" : n + off + (c.now === "part" ? "（只涵蓋部分）" : "");
-    return line(text) + (c.better ? `<button type="button" class="v3-area" data-act="area">AIS 改訂閱「${esc(S.cfg.ais.areas[c.better].label)}」，才看得到這裡${c.now === "part" ? "全部" : ""}的船</button>` : "");
+    return line(text, st.near.length > 0) + (c.better ? `<button type="button" class="v3-area" data-act="area">AIS 改訂閱「${esc(S.cfg.ais.areas[c.better].label)}」，才看得到這裡${c.now === "part" ? "全部" : ""}的船</button>` : "");
   }
 
   function render() {
@@ -271,8 +311,9 @@ const Farm3D = (() => {
       Met.at(st.fid) ? "天氣、風、浪、海流是 Open-Meteo 模式預報，不是實測；畫面只跟著天氣和現在時間變，海面起伏不代表實際浪高"
         : "還沒有海氣象資料：天空畫成一般多雲，風向假設東北",
       st.view === "under" ? "水下透視固定用明亮光線" : st.phase !== "day" && "夜間燈光為示意",
-      st.near.length && `船位是 AIS 最後回報的位置；外型依船種示意，不是該船實際樣貌，不可用於航行。${[...new Set(st.near.map((v) => v.attribution).filter(Boolean))].join("；")}`,
+      st.near.length && `船位是 AIS 最後回報的位置；外型依船種示意，不是該船實際樣貌；沒回報船頭方向的船先畫朝北或沿用上次的方向，不可用於航行。${[...new Set(st.near.map((v) => v.attribution).filter(Boolean))].join("；")}`,
     ].filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("");
+    renderList();
     if (notes !== st.notes) st.el.querySelector(".v3-note").innerHTML = st.notes = notes;
     // 內容沒變就不重畫，焦點才不會跑掉
     const card = st.el.querySelector(".v3-card"), html = st.sel ? pickHtml() : farmHtml();
@@ -319,9 +360,10 @@ const Farm3D = (() => {
       const v = S.vessels.get(st.sel.id);
       if (!v) return farmHtml();
       const h = heading(v), mins = Math.floor((Date.now() - v.time) / 60000);
-      return head(esc(v.name || "（未知船名）"), `${kindLabel(v)}・MMSI ${v.mmsi}`) + `<dl class="v3-grid">${row("航速", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—")}${row(h ? h[1] : "方向", h ? `${Math.round(h[0])}°` : "沒回報，只畫位置點")}
+      return head(esc(v.name || "（未知船名）"), `${kindLabel(v)}・MMSI ${v.mmsi}`) + `<dl class="v3-grid">${row("航速", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—")}${row(h[1], h[2])}
         ${row("航行狀態", v.nav != null ? esc(NAV_STATUS[v.nav] || v.nav) : "—")}${row("船長", v.length ? `${v.length} m` : shipKind(v)?.ship?.len ? `${shipKind(v).ship.len} m<small>名冊</small>` : "沒資料，大小為假設")}
         ${row("最後回報", `${mins < 1 ? "不到 1 分" : `${mins} 分`}前<small>${fmtTime(v.time)}</small>`)}${row("來源", esc([...v.sources].join("、")))}</dl>
+        ${st.list ? "" : `<button type="button" class="v3-more" data-act="list">船舶清單（${st.near.length} 艘）›</button>`}
         <p class="v3-attr">${kindBasis(v)}${kindBasis(v) && "<br>"}AIS 船型・${esc(shipTypeName(v.type))}</p>
         ${isStale(v) ? `<p class="v3-warn">超過 ${S.cfg.events.signal_lost_minutes} 分鐘沒更新，船可能已經不在這裡</p>` : ""}${v.attribution ? `<p class="v3-attr">${esc(v.attribution)}</p>` : ""}`;
     }

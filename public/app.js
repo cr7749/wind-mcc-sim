@@ -695,6 +695,7 @@ function onAis(d) {
     v.sog = msg.Sog != null && msg.Sog < 102.2 ? msg.Sog : null;
     v.cog = msg.Cog != null && msg.Cog < 360 ? msg.Cog : null;
     v.hdg = msg.TrueHeading != null && msg.TrueHeading < 360 ? msg.TrueHeading : null;
+    if (v.hdg != null) v.dir = v.hdg; else if (v.cog != null && v.sog >= 0.5) v.dir = v.cog; // 停下來又沒回報船艏向時沿用
     if (msg.NavigationalStatus != null) v.nav = msg.NavigationalStatus;
     const last = v.track[v.track.length - 1];
     if (!last || last[0] !== d.lon || last[1] !== d.lat) {

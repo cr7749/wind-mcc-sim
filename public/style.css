@@ -386,6 +386,26 @@ button:hover { border-color: var(--ink-2); }
 .v3-ships { display: flex; justify-content: space-between; gap: 10px; color: #fff; }
 .v3-ships span { color: var(--soft); white-space: nowrap; }
 .v3-area { width: 100%; margin-top: 6px; padding: 5px 8px; font-size: 12px; border-color: var(--accent); background: rgba(20,60,105,.8); color: #d6eaff; }
+.v3-ships button, .v3-more { border: 0; background: none; padding: 0; font: inherit; text-align: right; color: var(--g3d); text-shadow: var(--g3d-glow); }
+.v3-more { margin-top: 6px; font-size: 13px; }
+.v3-ships button:hover, .v3-more:hover { color: #b9ffd9; }
+.v3-ships i { display: inline-block; margin-left: 6px; font-style: normal; transition: transform .2s; }
+.v3-ships [aria-expanded="true"] i { transform: rotate(180deg); }
+/* 船舶清單：電腦與手機橫式從左邊滑出，手機直式從下面滑出 */
+.v3-list { position: absolute; z-index: 1; top: calc(62px + env(safe-area-inset-top)); left: calc(16px + env(safe-area-inset-left)); width: 290px; max-height: calc(100dvh - 90px); display: flex; flex-direction: column; background: rgba(10,16,22,.62); transform: translateX(calc(-100% - 40px)); visibility: hidden; transition: transform .25s ease, visibility 0s .25s; }
+.v3-list.on { transform: none; visibility: visible; transition: transform .25s ease; }
+.v3-list > div { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 6px 14px; border-bottom: 1px solid rgba(255,255,255,.2); }
+.v3-list ul { margin: 0; padding: 4px 6px 8px; list-style: none; overflow: auto; overscroll-behavior: contain; }
+.v3-sec { padding: 7px 8px 3px; font-size: 12px; color: var(--soft); }
+.v3-list li button { width: 100%; display: grid; grid-template-columns: 10px 1fr auto; gap: 0 8px; align-items: center; padding: 6px 8px; border: 0; border-radius: 7px; background: none; color: #fff; text-align: left; font-size: 13px; }
+.v3-list li button:hover { background: rgba(255,255,255,.12); }
+.v3-list li button[aria-current="true"] { background: rgba(0,0,0,.45); }
+.v3-list li button[aria-current="true"] b { color: var(--g3d); text-shadow: var(--g3d-glow); }
+.v3-list li i { width: 10px; height: 10px; border-radius: 50%; }
+.v3-list li b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v3-list li small { grid-column: 2 / -1; color: var(--soft); font-size: 12px; }
+.v3-list .stale { opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .v3-list, .v3-list.on, .v3-ships i { transition: none; } }
 .v3-attr, .v3-warn, .v3-hint { margin: 6px 0 0; font-size: 12px; color: var(--soft); overflow-wrap: anywhere; }
 .v3-attr a, #vessel-detail .attr a { color: inherit; }
 .v3-warn { color: #ffe08a; }
@@ -413,6 +433,11 @@ button:hover { border-color: var(--ink-2); }
   .v3-mw + .v3-line { display: none; } /* 手機只留發電量、海氣象和船 */
   .v3-left { flex-direction: column; }
   .v3-area { min-height: 34px; }
+  .v3-ships button { min-height: 32px; margin: -6px 0; }
+  .v3-list { z-index: 3; top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right)); width: auto; max-height: 58dvh; transform: translateY(calc(100% + 40px)); }
+  .v3-list li button { min-height: 44px; }
+  .v3-more { min-height: 32px; margin-top: 2px; }
+  .v3-list.on ~ .v3-bottom { visibility: hidden; } /* 清單蓋在卡片上，先藏起卡片，字才不會疊在一起 */
   .v3-views button { flex: 1; min-height: 38px; }
   .v3-note { top: calc(88px + env(safe-area-inset-top)); left: calc(8px + env(safe-area-inset-left)); max-height: calc(100dvh - 100px); }
   .v3-info { width: 38px; height: 38px; }
@@ -423,6 +448,9 @@ button:hover { border-color: var(--ink-2); }
 @media (max-height: 520px) and (orientation: landscape) and (hover: none) {
   .v3-bottom { flex-direction: row; align-items: flex-end; }
   .v3-side { width: min(350px, 48vw); }
+  .v3-list.on ~ .v3-bottom { visibility: visible; }
+  #view3d:has(.v3-list.on) .v3-left { visibility: hidden; }
+  .v3-list { top: calc(8px + env(safe-area-inset-top)); right: auto; width: min(320px, 46vw); max-height: none; transform: translateX(calc(-100% - 60px)); }
   .v3-card { max-height: calc(100dvh - 130px); overflow: auto; }
   .v3-card { padding: 6px 12px; }
   .v3-card dt, .v3-card small { font-size: 11px; line-height: 1.25; }

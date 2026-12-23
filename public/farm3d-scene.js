@@ -605,7 +605,6 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     for (const t of ships.values()) {
       col.set(t.color); if (t.stale) col.lerp(new T.Color("#5b646b"), 0.7);
       p.setXYZ(i, t.x, (t.top + 5) * scale, t.z); c.setXYZ(i, col.r, col.g, col.b); i++;
-      if (t.hdg == null) continue; // 沒回報方向：只畫位置點，不猜船頭朝哪
       const k = shapes[t.shape], q = t.len / k.len;
       mat.makeRotationY(Math.PI - (t.hdg * Math.PI) / 180).scale(v3.set((t.beam / k.beam) * scale, q * scale, q * scale)).setPosition(t.x, 0, t.z);
       k.mHull.setMatrixAt(k.n, mat); k.mHull.setColorAt(k.n, col); k.mKit.setMatrixAt(k.n++, mat);
@@ -625,7 +624,7 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
       const [x, z] = xz(q.coord), k = shapes[q.shape], beam = q.beam || (q.len / k.len) * k.beam;
       seen.add(q.id);
       if (!ships.has(q.id)) ships.set(q.id, { kind: "ship" });
-      Object.assign(ships.get(q.id), q, { x, z, beam, top: q.hdg == null ? 2 : (q.len / k.len) * k.top });
+      Object.assign(ships.get(q.id), q, { x, z, beam, top: (q.len / k.len) * k.top });
     }
     for (const [id, t] of ships) if (!seen.has(id)) {
       ships.delete(id);
@@ -799,7 +798,7 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
       const far = !under.visible && scale !== 1;
       if (far) mode({});
       const d = Math.max(95, t.len * 2.4 * scale) * Math.min(1.7, fit());
-      const a = t.hdg == null ? yaw : Math.PI - (t.hdg * Math.PI) / 180 + 0.8; // 從船頭側前方看
+      const a = Math.PI - (t.hdg * Math.PI) / 180 + 0.8; // 從船頭側前方看
       return fly([t.x, t.top * scale * 0.4, t.z], [Math.sin(a) * d, d * 0.35, Math.cos(a) * d], far);
     }
     if (under.visible) { // 水下透視時留在水下看基礎
