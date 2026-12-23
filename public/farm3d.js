@@ -86,7 +86,7 @@ const Farm3D = (() => {
       const act = e.target.closest("[data-act]")?.dataset.act;
       if (act === "close") st.scene?.select(null);
       if (act === "area") { setArea(coverage().better, false); syncShips(); }
-      if (act === "fly" && st.sel) { if (st.view !== "under") st.view = null; st.scene.focus(st.sel.id); render(); inset(true); }
+      if (act === "fly") fly();
     });
     document.addEventListener("keydown", (e) => {
       if (!st.open) return;
@@ -104,6 +104,11 @@ const Farm3D = (() => {
   function showNote(on) {
     st.el.querySelector(".v3-note").hidden = !on;
     st.el.querySelector(".v3-info").setAttribute("aria-expanded", String(on));
+  }
+  function fly() { // 飛到選取的風機、變電站或船
+    if (!st.sel || !st.scene) return;
+    if (st.view !== "under") st.view = null;
+    st.scene.focus(st.sel.id); render(); inset(true);
   }
   const message = (t) => { const m = st.el.querySelector(".v3-msg"); m.hidden = !t; m.textContent = t || ""; };
 
@@ -163,6 +168,7 @@ const Farm3D = (() => {
         st.scene = mod.createScene(st.el.querySelector(".v3-stage"), sceneData(fid), {
           quality: S.cfg.view3d?.quality ?? "auto", mobile: MOBILE.matches || TOUCH,
           onSelect: (t) => { st.sel = t; render(); },
+          onFly: fly, // 雙擊
         });
         st.sceneFid = fid;
         st.scene.onLost = () => message("顯示卡中斷了 3D 畫面，請回 2D 地圖後重新整理網頁");
@@ -301,7 +307,7 @@ const Farm3D = (() => {
       <dl class="v3-farm">${row("風機", pw.units.map(([m, k]) => `${k} 支 ${esc(m)}`).join("、"))}${row("併網點", esc(gridNames()))}</dl>
       ${metHtml()}
       <dl class="v3-ships">${shipRow()}</dl>
-      <p class="v3-hint">點風機${hasOss(st.fid) ? "、變電站" : ""}或船看資料；拖曳旋轉、滾輪或雙指縮放</p>`;
+      <p class="v3-hint">點風機${hasOss(st.fid) ? "、變電站" : ""}或船看資料，雙擊飛過去；拖曳旋轉、滾輪或雙指縮放</p>`;
   }
   function pickHtml() {
     const head = (t) => `<div class="v3-head"><b>${t}</b><button type="button" data-act="close" aria-label="關閉">✕</button></div>`;

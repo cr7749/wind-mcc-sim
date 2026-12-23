@@ -301,7 +301,7 @@ function glowTexture() {
 }
 
 // ---------------------------------------------------------------- 場景
-export function createScene(root, data, { quality = "auto", mobile = false, onSelect = () => {} } = {}) {
+export function createScene(root, data, { quality = "auto", mobile = false, onSelect = () => {}, onFly = () => {} } = {}) {
   const lat0 = data.origin[1], kx = 111320 * Math.cos((lat0 * Math.PI) / 180), kz = 110800;
   const xz = ([lon, lat]) => [(lon - data.origin[0]) * kx, -(lat - data.origin[1]) * kz];
 
@@ -595,9 +595,19 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     el.style.cursor = hover ? "pointer" : "";
   });
   el.addEventListener("pointerleave", () => { hover = null; });
+  let tap = null; // 上一次點到的東西，用來判斷雙擊（手機沒有可靠的 dblclick，自己算）
   el.addEventListener("pointerup", (e) => {
-    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
-    select(pickAt(e.clientX, e.clientY, e.pointerType === "mouse" ? 16 : 28));
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) { tap = null; return; }
+    const mouse = e.pointerType === "mouse", now = e.timeStamp; // 用事件本身的時間，畫面卡頓時才不會誤判
+    if (mouse && e.button !== 0) return;
+    // 第一下選取後卡片會換內容、畫面可能微移，所以第二下以第一下點到的為準
+    if (tap && now - tap.at < 400 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < (mouse ? 10 : 30) && find(tap.id)) {
+      const id = tap.id; tap = null;
+      select(find(id)); return onFly();
+    }
+    const t = pickAt(e.clientX, e.clientY, mouse ? 16 : 28);
+    tap = t && { id: t.id, at: now, x: e.clientX, y: e.clientY };
+    select(t);
   });
   el.addEventListener("webglcontextlost", (e) => { e.preventDefault(); stop(); api.onLost?.(); });
 
