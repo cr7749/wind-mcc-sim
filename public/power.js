@@ -407,6 +407,13 @@ const Power = (() => {
       } },
   ];
 
-  return { init, start, layers, setVisible, farmHtml, gridTip, routeTip, corridorTip, ossTip, aboutHtml, color: COLOR,
+  // 給 3D 檢視用：機型規格與併網點名稱
+  const farm = (fid) => {
+    const c = st.power.farms[fid];
+    return { units: c.units, models: c.units.map(([m]) => ({ name: m, ...st.power.models[m] })), gridName: gridName(c.grid) };
+  };
+  const ossBasis = (b) => OSS_BASIS[b] || b;
+
+  return { init, start, farm, ossBasis, layers, setVisible, farmHtml, gridTip, routeTip, corridorTip, ossTip, aboutHtml, color: COLOR,
     status: () => ({ rt: st.rt?.time, rtErr: st.rtErr, now: st.now }) };
 })();

@@ -10,6 +10,7 @@ const PORT = Number(process.env.PORT) || config.port || 3000;
 
 const ROUTES = [
   ["/vendor/maplibre-gl/", path.join(ROOT, "node_modules", "maplibre-gl", "dist")],
+  ["/vendor/three/", path.join(ROOT, "node_modules", "three")], // 3D 檢視
   ["/data/", path.join(ROOT, "data")],
   ["/", path.join(ROOT, "public")],
 ];

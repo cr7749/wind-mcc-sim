@@ -7,6 +7,8 @@
   <title>台灣離岸風場 MCC</title>
   <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
+  <!-- 3D 檢視用；按下「3D 檢視」才會真的下載 -->
+  <script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/examples/jsm/" } }</script>
 </head>
 <body>
   <header id="topbar">
@@ -84,6 +86,7 @@
           <li>彰芳、西島的風機為衛星影像偵測；細虛線海纜為示意線，不可用於航行或下錨判斷。</li>
           <li>沒有台電即時資料時，發電量依風速與機型推估；風場接到哪個併網點多為推估（地圖虛線），大城、四湖的座標也是推估。</li>
           <li>海氣象、海流為模式預報，非實測。</li>
+          <li>3D 檢視：風機位置與轉子直徑依資料；變電站外型、基礎、水深與葉片轉動是示意，不代表各機實際狀態。3D 繪圖使用 <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a>（MIT 授權）。</li>
         </ul>
       </details>
       <div id="about-detail"></div>
@@ -130,6 +133,7 @@
   <script src="windflow.js"></script>
   <script src="currents.js"></script>
   <script src="satellite.js"></script>
+  <script src="farm3d.js"></script>
   <script src="layout.js"></script>
   <script src="app.js"></script>
 </body>

@@ -10,6 +10,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "maplibre-gl": "^5.0.0"
+    "maplibre-gl": "^5.0.0",
+    "three": "^0.170.0"
   }
 }

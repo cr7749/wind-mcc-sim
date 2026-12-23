@@ -115,5 +115,5 @@ const Sat = (() => {
     onRemove() { st.el.remove(); }
   }
 
-  return { start, tipHtml, select, setVisible, Control };
+  return { start, tipHtml, select, setVisible, Control, shown: () => st.shown };
 })();

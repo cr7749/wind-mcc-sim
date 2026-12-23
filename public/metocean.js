@@ -201,6 +201,7 @@ const Met = (() => {
   // 給電力流向用：逐時預報（t 為台灣時間、ws100 為 100 m 風速），以及更新時通知
   const series = (id) => st.by[id]?.h || null;
   const onUpdate = (fn) => st.listeners.push(fn);
+  const at = (id) => st.by[id] || null; // 目前值（3D 檢視用風向）
 
-  return { start, tipHtml, setVisible, series, onUpdate };
+  return { start, tipHtml, setVisible, series, onUpdate, at, dirName };
 })();

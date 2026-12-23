@@ -33,16 +33,18 @@ jobs:
         with:
           node-version: "22"
 
-      - name: 安裝 MapLibre
+      - name: 安裝 MapLibre、Three.js
         run: npm ci
 
       - name: 組出網站檔案
         run: |
-          mkdir -p _site/data _site/vendor/maplibre-gl
+          mkdir -p _site/data _site/vendor/maplibre-gl _site/vendor/three
           cp -r public/. _site/
           cp config.json _site/
           cp data/windfarms.geojson data/turbines.geojson data/lanes.geojson data/cables.geojson data/grid.geojson data/power.json data/potential.geojson _site/data/
           cp node_modules/maplibre-gl/dist/maplibre-gl.js node_modules/maplibre-gl/dist/maplibre-gl.css _site/vendor/maplibre-gl/
+          # 3D 檢視用到的 Three.js 檔案（路徑要和 index.html 的 importmap 一致）
+          (cd node_modules/three && cp --parents LICENSE build/three.module.min.js examples/jsm/objects/Water.js examples/jsm/controls/OrbitControls.js ../../_site/vendor/three/)
           ls -R _site
 
       # 風場衛星影像（tools/build_sat.py）：Sentinel-2，經 Earth Search／AWS 公開資料，免金鑰。

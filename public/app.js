@@ -227,6 +227,7 @@ function buildMap() {
   });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-right");
   map.addControl(new LayerControl(), "top-right");
+  map.addControl(new Farm3D.Control(), "top-left");
   map.addControl(new Sat.Control(), "top-left");
   map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
   // 聲明、資料來源（含圖資版權）、推估說明都收進右下角的「ⓘ」按鈕
@@ -825,6 +826,13 @@ function buildFarmList() {
       <span class="ships"><b data-n>0</b><small>艘</small></span>
       <span class="meta">${capText(p)}・${esc(p.name_en)}</span></div>`;
     li.addEventListener("click", () => selectFarm(p.id, true));
+    if (Farm3D.has(p.id)) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "v3-mini"; b.textContent = "3D"; b.title = "3D 檢視";
+      b.setAttribute("aria-label", `${p.name} 3D 檢視`);
+      b.addEventListener("click", (e) => { e.stopPropagation(); selectFarm(p.id, true); Farm3D.open(p.id); });
+      li.querySelector(".name").append(b);
+    }
     ul.append(li);
   }
 }
@@ -838,6 +846,7 @@ function renderFarmCounts() {
 function selectFarm(id, fly) {
   S.selectedFarm = id;
   Sat.select(id);
+  Farm3D.select(id);
   map.setFilter("farms-selected", ["==", ["get", "id"], id]);
   document.querySelectorAll("#farm-list li").forEach((li) => li.classList.toggle("active", li.dataset.id === id));
   const f = S.farms.features.find((x) => x.properties.id === id);
