@@ -354,6 +354,11 @@ button:hover { border-color: var(--ink-2); }
 .v3-card dt { color: #b8b8b8; white-space: nowrap; }
 .v3-card dd { margin: 0; text-align: right; }
 .v3-card dl > div { font-size: 12.5px; }
+.v3-ships { border-top: 1px solid rgba(255,255,255,.12); }
+.v3-ships > div:first-child { border-top: 0; }
+.v3-area { width: 100%; margin: 2px 0 4px; padding: 5px 8px; font-size: 12px; border-color: var(--accent); color: #8cc0f8; }
+.v3-attr, .v3-warn { margin: 4px 0 0; font-size: 11px; color: #b8b8b8; overflow-wrap: anywhere; }
+.v3-warn { color: #ffe08a; }
 .v3-hint { margin: 4px 0 0; font-size: 11px; color: #b8b8b8; }
 .v3-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
 .v3-head b { font-size: 15px; }
@@ -374,7 +379,8 @@ button:hover { border-color: var(--ink-2); }
   .v3-bottom { flex-direction: column-reverse; align-items: stretch; gap: 6px; left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right)); bottom: calc(8px + env(safe-area-inset-bottom)); }
   .v3-side { align-items: stretch; gap: 6px; }
   .v3-card { width: auto; padding: 6px 12px; }
-  .v3-farm > div:not(:last-child), .v3-farm + .v3-hint { display: none; } /* 手機只留發電量和風 */
+  .v3-farm > div:not(:last-child), .v3-ships + .v3-hint { display: none; } /* 手機只留發電量、風和船 */
+  .v3-area { min-height: 34px; }
   .v3-views button { flex: 1; min-height: 38px; }
   .v3-note { font-size: 11px; padding: 4px 10px; }
   .v3-head button { padding: 8px 10px; }

@@ -1,4 +1,4 @@
-// 3D 檢視的場景（Three.js）：海面、天空、風機、海上變電站、水下示意。
+// 3D 檢視的場景（Three.js）：海面、天空、風機、海上變電站、AIS 船舶、水下示意。
 // 只管畫面；資料與面板在 farm3d.js，使用者按下「3D 檢視」才載入這個檔案和 Three.js。
 // 座標：1 單位＝1 公尺，原點在海上變電站（沒有變電站的風場取最靠中央的風機），x 往東、z 往南、y 往上。
 // 風機的位置、轉子直徑、基礎型式依資料；變電站外型、基礎細部、水深都是示意。
@@ -170,6 +170,22 @@ function substationGeometry(depth) {
   o.box(3, 0.15, 0.9, WHITE, hx, hy + 0.58, hz);
   for (const s of [-1, 1]) for (const x of [-7, 4]) o.bar([hx + x, hy - 0.4, hz + s * 6], [hx + 11, hy - 10, hz + s * 5], 0.4, YEL);
   return o.build();
+}
+
+// 船：長寬高各為 1 的通用外型，畫的時候再依船長、船寬縮放。船頭朝 +z，y＝0 是水面
+function shipGeometries() {
+  const o = new T.Shape([[-0.42, -0.5], [0.42, -0.5], [0.5, -0.38], [0.5, 0.24], [0.3, 0.4], [0, 0.5], [-0.3, 0.4], [-0.5, 0.24], [-0.5, -0.38]].map(([x, z]) => new T.Vector2(x, -z)));
+  const hull = new T.ExtrudeGeometry(o, { depth: 1.6, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, -0.6, 0);
+  // 駕駛台：商船在船尾，其他（漁船、工作船等）偏船頭
+  const house = (z) => new Parts().box(0.8, 1.6, 0.13, WHITE, 0, 1.8, z).box(0.92, 0.5, 0.09, DARKGREY, 0, 2.7, z + 0.01)
+    .box(0.96, 0.25, 0.12, WHITE, 0, 3.05, z).box(0.12, 1.4, 0.02, LIGHT, 0, 3.8, z).build();
+  return { hull, aft: house(-0.36), fore: house(0.16) };
+}
+function dotTexture() {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d");
+  g.beginPath(); g.arc(32, 32, 24, 0, 7); g.fillStyle = "#fff"; g.fill(); g.lineWidth = 8; g.strokeStyle = "#1b2630"; g.stroke();
+  return new T.CanvasTexture(c);
 }
 
 // 可無縫拼接的水面法線：多組整數頻率的正弦波相加（不用外部圖檔）
@@ -359,6 +375,17 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
   grid.position.y = -SEABED - SOIL - 20;
   under.add(grid);
 
+  // AIS 船舶：資料由 farm3d.js 每 2 秒交進來，畫在最後回報的位置，不推算移動
+  const MAXS = 400, ships = new Map(), sg = shipGeometries();
+  const shipMesh = (g, m) => { const k = new T.InstancedMesh(g, m, MAXS); k.frustumCulled = false; k.count = 0; things.add(k); return k; };
+  const mHull = shipMesh(sg.hull, new T.MeshStandardMaterial({ roughness: 0.6, side: T.DoubleSide })), mAft = shipMesh(sg.aft, solid), mFore = shipMesh(sg.fore, solid);
+  const dots = new T.Points(new T.BufferGeometry(), new T.PointsMaterial({ size: 11, sizeAttenuation: false, map: dotTexture(), vertexColors: true, transparent: true, alphaTest: 0.3, fog: false, toneMapped: false }));
+  dots.geometry.setAttribute("position", new T.BufferAttribute(new Float32Array(MAXS * 3), 3));
+  dots.geometry.setAttribute("color", new T.BufferAttribute(new Float32Array(MAXS * 3), 3));
+  dots.geometry.setDrawRange(0, 0);
+  dots.frustumCulled = false; dots.renderOrder = 5;
+  scene.add(dots);
+
   // ---------------------------------------------------------------- 狀態
   let level = quality === "auto" ? (mobile ? 1 : 0) : Math.min(2, Math.max(0, +quality || 0));
   let scale = 1, yaw = Math.PI * 0.75, clock = 0;
@@ -379,12 +406,46 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
       g.base.instanceMatrix.needsUpdate = g.nac.instanceMatrix.needsUpdate = true;
     }
     oss?.scale.setScalar(scale);
+    placeShips();
     sun.position.copy(sunDir).multiplyScalar(600 * scale);
     const s = 75 * scale;
     Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 100 * scale, far: 1200 * scale });
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias = 0.15 * scale;
     renderer.shadowMap.needsUpdate = true;
+  }
+  function placeShips() {
+    let n = 0, a = 0, f = 0, i = 0;
+    const p = dots.geometry.attributes.position, c = dots.geometry.attributes.color, col = new T.Color();
+    for (const t of ships.values()) {
+      col.set(t.color); if (t.stale) col.lerp(new T.Color("#5b646b"), 0.7);
+      p.setXYZ(i, t.x, (t.top + 5) * scale, t.z); c.setXYZ(i, col.r, col.g, col.b); i++;
+      if (t.hdg == null) continue; // 沒回報方向：只畫位置點，不猜船頭朝哪
+      mat.makeRotationY(Math.PI - (t.hdg * Math.PI) / 180).scale(v3.set(t.beam * scale, t.h * scale, t.len * scale)).setPosition(t.x, 0, t.z);
+      mHull.setMatrixAt(n, mat); mHull.setColorAt(n++, col);
+      if (t.aft) mAft.setMatrixAt(a++, mat); else mFore.setMatrixAt(f++, mat);
+    }
+    mHull.count = n; mAft.count = a; mFore.count = f;
+    for (const m of [mHull, mAft, mFore]) m.instanceMatrix.needsUpdate = true;
+    if (mHull.instanceColor) mHull.instanceColor.needsUpdate = true;
+    p.needsUpdate = c.needsUpdate = true;
+    dots.geometry.setDrawRange(0, i);
+  }
+  // list：{ id, name, coord, hdg, len, beam, aft, color, stale }
+  function setShips(list) {
+    const seen = new Set();
+    for (const q of list.slice(0, MAXS)) {
+      const [x, z] = xz(q.coord), h = Math.max(1.2, q.len * 0.035);
+      seen.add(q.id);
+      if (!ships.has(q.id)) ships.set(q.id, { kind: "ship" });
+      Object.assign(ships.get(q.id), q, { x, z, h, top: q.hdg == null ? 2 : h * 4.5 });
+    }
+    for (const [id, t] of ships) if (!seen.has(id)) {
+      ships.delete(id);
+      if (hover === t) hover = null;
+      if (selected === t) select(null);
+    }
+    placeShips();
   }
   function placeRotors() {
     for (const g of groups) {
@@ -411,20 +472,20 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     el.classList.toggle("left", v3.x > 0.55);
     el.style.transform = `translate(${((v3.x + 1) / 2) * W}px, ${((1 - v3.y) / 2) * H}px)`;
   }
-  const nameOf = (t) => (t.kind === "oss" ? "海上變電站" : `風機 ${t.id}`);
+  const nameOf = (t) => (t.kind === "ship" ? t.name : t.kind === "oss" ? "海上變電站" : `風機 ${t.id}`);
   function placePills() {
-    const p = (key, t, on) => pill(key, t ? nameOf(t) : "", t?.x, (t?.top || 0) * scale + 12 * scale, t?.z, on && !!t);
+    const p = (key, t, on) => pill(key, t ? nameOf(t) : "", t?.x, ((t?.top || 0) + (t?.kind === "ship" ? 5 : 12)) * scale, t?.z, on && !!t);
     p("oss", ossItem, ossItem && selected !== ossItem);
     p("sel", selected, true);
     p("hov", hover, hover && hover !== selected && hover !== ossItem);
     outs.forEach((o, i) => pill(`out${i}`, `送往${o.names.join("、")} →`, o.x, -SEABED + 40, o.z, under.visible));
   }
 
-  // 找離游標最近的風機／變電站（把塔身投影到畫面上，算點到線段的距離）
+  // 找離游標最近的風機／變電站／船（把塔身投影到畫面上，算點到線段的距離）
   function pickAt(cx, cy, r) {
     const b = renderer.domElement.getBoundingClientRect(), px = cx - b.left, py = cy - b.top;
     let best = null, bd = r;
-    for (const t of all) {
+    for (const t of [...all, ...ships.values()]) {
       v3.set(t.x, 0, t.z).project(cam);
       if (v3.z > 1) continue;
       const ax = ((v3.x + 1) / 2) * W, ay = ((1 - v3.y) / 2) * H, depth = v3.z;
@@ -454,6 +515,7 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
   });
   el.addEventListener("webglcontextlost", (e) => { e.preventDefault(); stop(); api.onLost?.(); });
 
+  const find = (id) => ships.get(id) || all.find((t) => t.id === id) || null;
   function select(t) {
     selected = t; hover = null;
     onSelect(t && { id: t.id, kind: t.kind });
@@ -495,9 +557,16 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     }
   }
   function focus(id) {
-    const t = all.find((q) => q.id === id);
+    const t = find(id);
     if (!t) return;
     selected = t;
+    if (t.kind === "ship") {
+      const far = !under.visible && scale !== 1;
+      if (far) mode({});
+      const d = Math.max(170, t.len * 2.4 * scale) * Math.min(1.7, fit());
+      const a = t.hdg == null ? yaw : Math.PI - (t.hdg * Math.PI) / 180 + 0.8; // 從船頭側前方看
+      return fly([t.x, t.top * scale * 0.4, t.z], [Math.sin(a) * d, d * 0.35, Math.cos(a) * d], far);
+    }
     if (under.visible) { // 水下透視時留在水下看基礎
       const k = Math.min(1.7, fit()) * big, a = yaw + 0.55;
       return fly([t.x, -10 - (SEABED - 100) * 0.4, t.z], [Math.sin(a) * 620 * k, 190 * k, Math.cos(a) * 620 * k]);
@@ -559,8 +628,8 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
       if (tween.t >= 1) tween = null;
     }
     // 平移時不要離開風場太遠
-    ctl.target.x = Math.min(box.x1 + 3000, Math.max(box.x0 - 3000, ctl.target.x));
-    ctl.target.z = Math.min(box.z1 + 3000, Math.max(box.z0 - 3000, ctl.target.z));
+    ctl.target.x = Math.min(box.x1 + 7000, Math.max(box.x0 - 7000, ctl.target.x));
+    ctl.target.z = Math.min(box.z1 + 7000, Math.max(box.z0 - 7000, ctl.target.z));
     ctl.update();
     if (cam.position.y < 8) cam.position.y = 8;
     const dist = cam.position.distanceTo(ctl.target);
@@ -593,15 +662,15 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
   function dispose() {
     stop(); ro.disconnect(); ctl.dispose();
     api.onLost = api.onFrame = null;
-    scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); if (o.isInstancedMesh) o.dispose(); });
+    scene.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose?.(); if (o.isInstancedMesh) o.dispose(); });
     water.material.uniforms.normalSampler.value.dispose();
     renderer.dispose(); renderer.forceContextLoss();
     el.remove(); labels.remove();
   }
 
-  const api = { start, stop, dispose, setView, focus, setWind, setInset, select: (id) => select(all.find((t) => t.id === id) || null),
+  const api = { start, stop, dispose, setView, focus, setWind, setShips, setInset, select: (id) => select(find(id)),
     info: () => ({ level, scale, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, spin: groups[0].spin, omega: groups[0].omega, groups: groups.map((g) => [g.model.name, g.list.length]), yaw, cam: cam.position.toArray(), selected: selected?.id || null,
-      screen: (id) => { const t = all.find((q) => q.id === id); v3.set(t.x, t.top * scale * 0.7, t.z).project(cam); return [((v3.x + 1) / 2) * W, ((1 - v3.y) / 2) * H]; } }) };
+      ships: ships.size, screen: (id) => { const t = find(id); v3.set(t.x, t.top * scale * 0.7, t.z).project(cam); return [((v3.x + 1) / 2) * W, ((1 - v3.y) / 2) * H]; } }) };
   resize();
   return api;
 }

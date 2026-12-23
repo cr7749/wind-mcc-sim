@@ -631,7 +631,10 @@ function onAis(d) {
   if (msg.CallSign || (msg.ReportB && msg.ReportB.CallSign)) v.callsign = (msg.CallSign || msg.ReportB.CallSign).trim();
   if (msg.ImoNumber) v.imo = msg.ImoNumber;
   if (msg.Destination) v.dest = msg.Destination.trim();
-  if (msg.Dimension) v.length = (msg.Dimension.A || 0) + (msg.Dimension.B || 0);
+  if (msg.Dimension) {
+    v.length = (msg.Dimension.A || 0) + (msg.Dimension.B || 0);
+    v.beam = (msg.Dimension.C || 0) + (msg.Dimension.D || 0);
+  }
 
   if (POSITION_TYPES.has(d.msg_type) && validPos(d.lat, d.lon)) {
     if (v.time && t < v.time) return; // 比現有資料舊，略過
@@ -793,21 +796,24 @@ function buildAreaSwitch() {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = a.label;
+    b.dataset.area = key;
     b.setAttribute("aria-pressed", key === S.area);
-    b.addEventListener("click", () => {
-      if (key === S.area) return;
-      S.area = key;
-      box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      S.vessels.clear(); S.atons.clear(); S.selected = null;
-      const [s, w, n, e] = a.bbox;
-      map.fitBounds([[w, s], [e, n]], { padding: 30 });
-      Ais.subscribe(); // 再送一次 subscribe 會取代前一個訂閱
-      Flow.areaChanged();
-      Cur.areaChanged();
-      S.dirtyMap = S.dirtyLists = true;
-    });
+    b.addEventListener("click", () => setArea(key));
     box.append(b);
   }
+}
+// fit＝地圖移到新範圍（從 3D 檢視切換時不移，回到 2D 還在原來的風場）
+function setArea(key, fit = true) {
+  if (key === S.area) return;
+  S.area = key;
+  $("#area-switch").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.area === key));
+  S.vessels.clear(); S.atons.clear(); S.selected = null;
+  const [s, w, n, e] = S.cfg.ais.areas[key].bbox;
+  if (fit) map.fitBounds([[w, s], [e, n]], { padding: 30 });
+  Ais.subscribe(); // 再送一次 subscribe 會取代前一個訂閱
+  Flow.areaChanged();
+  Cur.areaChanged();
+  S.dirtyMap = S.dirtyLists = true;
 }
 
 // ------------------------------------------------------------------ 風場清單

@@ -1,5 +1,5 @@
 // 3D 檢視：點了有支援的風場後，地圖左上角（和風場清單）出現「3D 檢視」，按下去蓋上整頁的 3D 畫面，隨時可回 2D 地圖。
-// 資料沿用 2D 地圖已載入的（風機座標、海纜、變電站、台電發電量、Open-Meteo 風向），不另外抓。
+// 資料沿用 2D 地圖已載入的（風機座標、海纜、變電站、台電發電量、Open-Meteo 風向、AIS 船位），不另外抓也不另外連線。
 // 場景在 farm3d-scene.js，第一次打開才載入（Three.js 約 700 KB），不影響平常開地圖的速度。
 const Farm3D = (() => {
   // 有逐支風機座標的風場都有 3D。水下基礎的型式、腳數、樁數、水深查自下列公開報導（2026-12-23 查，讀的是搜尋摘要，沒有逐篇核對原文）；
@@ -27,7 +27,7 @@ const Farm3D = (() => {
   };
   const DOWNWIND = ["HTW5.2-127"]; // 日立下風型：轉子在塔的背風側
   const VIEWS = { farm: "全場", oss: "變電站近看", under: "水下透視" };
-  const st = { fid: null, open: false, scene: null, sceneFid: null, view: "oss", tok: 0, groups: [], sel: null, el: null, ctrl: null, timer: 0, back: null };
+  const st = { fid: null, open: false, scene: null, sceneFid: null, view: "oss", tok: 0, groups: [], sel: null, near: [], shipTimer: 0, el: null, ctrl: null, timer: 0, back: null };
   const has = (fid) => fid in SITE;
   const farm = () => S.farms.features.find((f) => f.properties.id === st.fid).properties;
   const num = (x, d = 0) => (x == null ? "—" : x.toLocaleString("zh-TW", { maximumFractionDigits: d, minimumFractionDigits: d }));
@@ -82,6 +82,7 @@ const Farm3D = (() => {
     el.querySelector(".v3-card").addEventListener("click", (e) => {
       const act = e.target.closest("[data-act]")?.dataset.act;
       if (act === "close") st.scene?.select(null);
+      if (act === "area") { setArea(coverage().better, false); syncShips(); }
       if (act === "fly" && st.sel) { if (st.view !== "under") st.view = null; st.scene.focus(st.sel.id); render(); inset(true); }
     });
     document.addEventListener("keydown", (e) => {
@@ -141,6 +142,7 @@ const Farm3D = (() => {
     // 蓋住地圖時停掉底下的動畫，省電
     Flow.setVisible(false); Power.setVisible(false);
     st.timer = setInterval(sync, 5000);
+    st.shipTimer = setInterval(syncShips, 2000);
     render();
     try {
       if (st.sceneFid !== fid) {
@@ -164,7 +166,7 @@ const Farm3D = (() => {
         };
       }
       st.scene.select(null);
-      sync(); inset();
+      sync(); syncShips(); inset();
       st.scene.setView(st.view, true);
       if (!document.hidden) st.scene.start();
       message("");
@@ -176,7 +178,7 @@ const Farm3D = (() => {
   function close() {
     if (!st.open) return;
     st.open = false;
-    clearInterval(st.timer);
+    clearInterval(st.timer); clearInterval(st.shipTimer);
     st.scene?.stop();
     st.el.hidden = true;
     Power.setVisible(LAYER_ON["電力流向"] !== false);
@@ -196,6 +198,42 @@ const Farm3D = (() => {
   }
   function sync() { st.scene?.setWind({ ...wind(), idle: Power.status().now[st.fid]?.online === false }); render(); }
 
+  // ---------------------------------------------------------------- AIS 船舶：沿用 2D 收到的船位
+  const SHIP_KM = 6;
+  const shipsOn = () => LAYER_ON["AIS"] !== false;
+  const boxOf = () => {
+    const r = S.farms.features.find((f) => f.properties.id === st.fid).geometry.coordinates[0], x = r.map((p) => p[0]), y = r.map((p) => p[1]);
+    return [Math.min(...y), Math.min(...x), Math.max(...y), Math.max(...x)];
+  };
+  // 目前的 AIS 訂閱範圍有沒有涵蓋這個風場；沒有的話，哪個範圍有
+  function coverage() {
+    const [s, w, n, e] = boxOf(), A = S.cfg.ais.areas;
+    const full = (b) => b[0] <= s && b[1] <= w && b[2] >= n && b[3] >= e, b = A[S.area].bbox;
+    const now = full(b) ? "full" : b[0] < n && b[2] > s && b[1] < e && b[3] > w ? "part" : "none";
+    return { now, better: now === "full" ? null : Object.keys(A).find((k) => full(A[k].bbox)) };
+  }
+  function syncShips() {
+    if (!st.open || !st.scene || st.sceneFid !== st.fid) return;
+    const [s, w, n, e] = boxOf(), dy = SHIP_KM / 110.8, dx = SHIP_KM / 101.5;
+    st.near = !shipsOn() ? [] : [...S.vessels.values()].filter((v) => v.lat != null && v.lat > s - dy && v.lat < n + dy && v.lon > w - dx && v.lon < e + dx);
+    st.scene.setShips(st.near.map((v) => {
+      const cat = shipCat(v.type), len = v.length || (cat === "merchant" ? 120 : cat === "fishing" ? 20 : 40);
+      return { id: v.mmsi, name: v.name || `MMSI ${v.mmsi}`, coord: [v.lon, v.lat], hdg: heading(v)?.[0] ?? null, len, beam: v.beam || Math.max(4, len / 6.5),
+        aft: cat === "merchant", color: SHIP_CATS[cat].color, stale: isStale(v) };
+    }));
+    render();
+  }
+  // 船頭方向：先用船艏向，沒有就用航向（有在動才算）
+  const heading = (v) => (v.hdg != null ? [v.hdg, "船艏向"] : v.cog != null && v.sog >= 0.5 ? [v.cog, "航向"] : null);
+  function shipRow() {
+    if (!shipsOn()) return row("船舶（AIS）", "2D 地圖的 AIS 圖層關著");
+    const c = coverage(), inside = st.near.filter((v) => [...v.farms].some(([id, h]) => id === st.fid && h.inside)).length;
+    const n = `周邊 ${SHIP_KM} km ${st.near.length} 艘・場內 ${inside}`;
+    const off = S.upstream !== "open" ? (st.near.length ? "（連線中斷）" : "") : "";
+    const text = c.now === "none" ? "不在 AIS 訂閱範圍" : S.upstream !== "open" && !st.near.length ? "AIS 未連線" : n + off + (c.now === "part" ? "（只涵蓋部分）" : "");
+    return row("船舶（AIS）", text) + (c.better ? `<button type="button" class="v3-area" data-act="area">AIS 改訂閱「${esc(S.cfg.ais.areas[c.better].label)}」，才看得到這裡${c.now === "part" ? "全部" : ""}的船</button>` : "");
+  }
+
   function render() {
     if (!st.el) return;
     st.el.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === st.view)));
@@ -208,10 +246,15 @@ const Farm3D = (() => {
       st.view === "under" && (!arr.length ? "陣列海纜沒有公告線位，未畫" : sch ? "海纜線位為示意" : "陣列海纜依公告或業者座標"),
       "基礎細部為示意",
       idle ? "尚未發電，葉片不轉" : "葉片轉動依風速示意，不是各機實際狀態",
+      st.near.length && `船位是 AIS 最後回報的位置、外型為示意，不可用於航行・${[...new Set(st.near.map((v) => v.attribution).filter(Boolean))].join("；")}`,
     ].filter(Boolean).join("・");
     // 內容沒變就不重畫，焦點才不會跑掉
     const card = st.el.querySelector(".v3-card"), html = st.sel ? pickHtml() : farmHtml();
-    if (html !== st.html) card.innerHTML = st.html = html;
+    if (html !== st.html) {
+      const act = card.contains(document.activeElement) && document.activeElement.dataset.act;
+      card.innerHTML = st.html = html;
+      if (act) card.querySelector(`[data-act="${act}"]`)?.focus({ preventScroll: true });
+    }
   }
   // 手機的面板佔很大一塊：告訴場景哪裡被蓋住，把風機移到露出的部分
   function inset(force) {
@@ -230,11 +273,21 @@ const Farm3D = (() => {
       <p class="v3-mw"><b>${mw}</b> MW${mw !== "—" && p.capacity_mw ? `<small>裝置容量的 ${num((n.mw / p.capacity_mw) * 100)}%</small>` : ""}</p>
       <dl class="v3-farm">${row("風機", pw.units.map(([m, k]) => `${k} 支 ${esc(m)}`).join("、"))}${row("併網點", esc(gridNames()))}
       ${row("風（預報）", w.wd == null ? "沒有資料，畫面假設東北風" : `${Met.dirName(w.wd)}${w.v == null ? "" : `・100 m 高 ${num(w.v, 1)} m/s`}`)}</dl>
-      <p class="v3-hint">點風機${hasOss(st.fid) ? "或變電站" : ""}看資料；拖曳旋轉、滾輪或雙指縮放</p>`;
+      <dl class="v3-ships">${shipRow()}</dl>
+      <p class="v3-hint">點風機${hasOss(st.fid) ? "、變電站" : ""}或船看資料；拖曳旋轉、滾輪或雙指縮放</p>`;
   }
   function pickHtml() {
     const head = (t) => `<div class="v3-head"><b>${t}</b><button type="button" data-act="close" aria-label="關閉">✕</button></div>`;
     const fly = `<button type="button" class="v3-fly" data-act="fly">飛到這裡</button>`;
+    if (st.sel.kind === "ship") {
+      const v = S.vessels.get(st.sel.id);
+      if (!v) return farmHtml();
+      const h = heading(v), mins = Math.floor((Date.now() - v.time) / 60000);
+      return head(esc(v.name || "（未知船名）")) + `<dl>${row("MMSI", v.mmsi)}${row("船型", esc(shipTypeName(v.type)))}${row("船長", v.length ? `${v.length} m` : "沒有資料，大小為假設")}
+        ${row("航速", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—")}${row(h ? h[1] : "方向", h ? `${Math.round(h[0])}°` : "沒有回報，只畫位置點")}${row("航行狀態", v.nav != null ? esc(NAV_STATUS[v.nav] || v.nav) : "—")}
+        ${row("最後回報", `${fmtTime(v.time)}（${mins < 1 ? "不到 1 分" : `${mins} 分`}前）`)}${row("來源", esc([...v.sources].join("、")))}</dl>
+        ${isStale(v) ? `<p class="v3-warn">超過 ${S.cfg.events.signal_lost_minutes} 分鐘沒更新，船可能已經不在這裡</p>` : ""}${v.attribution ? `<p class="v3-attr">${esc(v.attribution)}</p>` : ""}${fly}`;
+    }
     if (st.sel.kind === "oss") {
       const o = S.grid.features.find((f) => f.properties.kind === "oss" && f.properties.farm_id === st.fid).properties;
       return head("海上變電站") + `<dl>${row("位置依據", esc(Power.ossBasis(o.basis)))}${row("送往", esc(gridNames()))}${row("外型", "通用示意，非實際樣貌")}</dl>${fly}`;
