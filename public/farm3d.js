@@ -204,7 +204,11 @@ const Farm3D = (() => {
     const m = Met.at(st.fid);
     return { wd: m?.wd ?? null, v: Power.status().now[st.fid]?.v100 ?? null };
   }
-  function sync() { st.scene?.setWind({ ...wind(), idle: Power.status().now[st.fid]?.online === false }); render(); }
+  // 天氣代碼（WMO）的中文
+  const WEATHER = { 0: "晴", 1: "晴時多雲", 2: "多雲", 3: "陰", 45: "霧", 48: "霧", 51: "毛毛雨", 53: "毛毛雨", 55: "毛毛雨", 56: "凍雨", 57: "凍雨", 61: "小雨", 63: "雨", 65: "大雨", 66: "凍雨", 67: "凍雨",
+    71: "雪", 73: "雪", 75: "雪", 77: "雪", 80: "陣雨", 81: "陣雨", 82: "大陣雨", 85: "陣雪", 86: "陣雪", 95: "雷雨", 96: "雷雨", 99: "雷雨" };
+  const PHASE = { day: "白天", dawn: "清晨", dusk: "黃昏", night: "夜晚" };
+  function sync() { st.phase = st.scene?.setEnv({ time: Date.now(), code: Met.at(st.fid)?.code ?? null }); st.scene?.setWind({ ...wind(), idle: Power.status().now[st.fid]?.online === false }); render(); }
 
   // ---------------------------------------------------------------- AIS 船舶：沿用 2D 收到的船位
   const SHIP_KM = 6;
@@ -254,6 +258,9 @@ const Farm3D = (() => {
       st.view === "under" && (!arr.length ? "陣列海纜沒有公告線位，未畫" : sch ? "海纜線位為示意" : "陣列海纜依公告或業者座標"),
       "基礎細部為示意",
       idle ? "尚未發電，葉片不轉" : "葉片轉動依風速示意，不是各機實際狀態",
+      Met.at(st.fid) ? "天氣、風、浪、海流是 Open-Meteo 模式預報，不是實測；畫面只跟著天氣和現在時間變，海面起伏不代表實際浪高"
+        : "還沒有海氣象資料：天空畫成一般多雲，風向假設東北",
+      st.view === "under" ? "水下透視固定用明亮光線" : st.phase !== "day" && "夜間燈光為示意",
       st.near.length && `船位是 AIS 最後回報的位置、外型為示意，不可用於航行。${[...new Set(st.near.map((v) => v.attribution).filter(Boolean))].join("；")}`,
     ].filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("");
     if (notes !== st.notes) st.el.querySelector(".v3-note").innerHTML = st.notes = notes;
@@ -272,16 +279,27 @@ const Farm3D = (() => {
     const land = LANDSCAPE.matches, side = st.el.querySelector(".v3-side"), bottom = st.el.querySelector(".v3-bottom");
     st.scene.setInset(land ? side.offsetWidth : 0, MOBILE.matches && !land ? bottom.offsetHeight : 0);
   }
+  // 海氣象：四格文字（天氣、風、浪、海流），單位同 2D 地圖
+  function metHtml() {
+    const m = Met.at(st.fid), w = wind(), cell = (k, v, sub) => `<div><dt>${k}</dt><dd>${v}<small>${sub}</small></dd></div>`;
+    const now = `${PHASE[st.phase] || ""} ${fmtTime(Date.now()).slice(0, 5)}`, dir = (d) => (d == null ? "" : Met.dirName(d));
+    const v = w.v ?? m?.ws;
+    return `<dl class="v3-met" title="Open-Meteo 模式預報，不是實測">
+      ${cell("天氣", esc(m ? WEATHER[m.code] || "—" : "—"), now)}
+      ${cell(w.v == null ? "風速" : "風速 100 m", v == null ? "—" : `${num(v, 1)} m/s`, dir(w.wd))}
+      ${cell("浪高", m?.hs == null ? "—" : `${num(m.hs, 1)} m`, m?.tp == null ? "" : `週期 ${num(m.tp)} 秒`)}
+      ${cell("海流", m?.cs == null ? "—" : `${num(m.cs * 1.943844, 1)} 節`, m?.cs == null ? "" : `往${dir(m.cd)}`)}</dl>`;
+  }
   const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   const gridNames = () => gridOf(st.fid, "route").map((f) => Power.gridName(f.properties.grid)).join("、") || Power.farm(st.fid).gridName;
   function farmHtml() {
-    const p = farm(), n = Power.status().now[st.fid] || {}, rt = Power.status().rt, pw = Power.farm(st.fid), w = wind();
+    const p = farm(), n = Power.status().now[st.fid] || {}, rt = Power.status().rt, pw = Power.farm(st.fid);
     const src = n.src === "taipower" ? `台電 ${esc(rt.slice(11, 16))}` : n.src === "estimate" ? "依風速推估，非實測" : n.online === false ? "尚未併網" : "等資料";
     const mw = n.src === "taipower" ? num(n.mw, 1) : n.src === "estimate" ? num(n.mw) : "—";
     return `<small>整場發電・${src}</small>
       <p class="v3-mw"><b>${mw}</b> MW${mw !== "—" && p.capacity_mw ? `<small>裝置容量的 ${num((n.mw / p.capacity_mw) * 100)}%</small>` : ""}</p>
-      <dl class="v3-farm">${row("風機", pw.units.map(([m, k]) => `${k} 支 ${esc(m)}`).join("、"))}${row("併網點", esc(gridNames()))}
-      ${row("風（預報）", w.wd == null ? "沒有資料，畫面假設東北風" : `${Met.dirName(w.wd)}${w.v == null ? "" : `・100 m 高 ${num(w.v, 1)} m/s`}`)}</dl>
+      <dl class="v3-farm">${row("風機", pw.units.map(([m, k]) => `${k} 支 ${esc(m)}`).join("、"))}${row("併網點", esc(gridNames()))}</dl>
+      ${metHtml()}
       <dl class="v3-ships">${shipRow()}</dl>
       <p class="v3-hint">點風機${hasOss(st.fid) ? "、變電站" : ""}或船看資料；拖曳旋轉、滾輪或雙指縮放</p>`;
   }

@@ -7,7 +7,7 @@ import { Water } from "three/addons/objects/Water.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const BIG = 2.5;      // 全場、水下透視時設備放大倍率（照實際比例在幾公里外看不到）
-const SKY_HAZE = "#c3d0d9", DARK = "#0d141b";
+const DARK = "#0d141b";
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 export const BIG_SCALE = BIG;
 
@@ -215,20 +215,89 @@ function waterNormals() {
   return t;
 }
 
+// ---------------------------------------------------------------- 天色：太陽位置用時間與經緯度算，天氣用 WMO 代碼
+const mix = (a, b, k) => a + (b - a) * k, mix3 = (a, b, k) => a.map((x, i) => mix(x, b[i], k));
+const step = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+// 太陽高度角、方位角（度；方位從北順時針），誤差約 0.1 度內；am＝還沒過中天
+function sunAt(ms, lon, lat) {
+  const D = Math.PI / 180, d = (ms - 946728000000) / 864e5;
+  const g = (357.529 + 0.98560028 * d) * D, L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * D, e = 23.439 * D;
+  const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), dec = Math.asin(Math.sin(e) * Math.sin(L));
+  const H = ((18.697374558 + 24.06570982441908 * d) * 15 + lon) * D - ra, p = lat * D;
+  const alt = Math.asin(Math.sin(p) * Math.sin(dec) + Math.cos(p) * Math.cos(dec) * Math.cos(H));
+  const az = Math.atan2(-Math.sin(H), Math.tan(dec) * Math.cos(p) - Math.sin(p) * Math.cos(H));
+  return { alt: alt / D, az: ((az / D) + 360) % 360, am: Math.sin(H) < 0 };
+}
+// cover＝雲量、rain＝雨勢、fog＝霧、thunder＝雷雨；沒有資料時當一般多雲
+function skyOf(code) {
+  const k = (cover, rain = 0, fog = 0, thunder = false) => ({ cover, rain, fog, thunder });
+  if (code == null) return k(0.42);
+  if (code <= 3) return k([0.05, 0.25, 0.55, 1][code]);
+  if (code === 45 || code === 48) return k(0.9, 0, 1);
+  if (code >= 95) return k(1, 0.9, 0, true);
+  if (code >= 51 && code <= 57) return k(1, 0.25);
+  if ([65, 67, 82, 86].includes(code)) return k(1, 1);
+  if ([63, 81].includes(code)) return k(1, 0.7);
+  return k(1, 0.45);
+}
+
 function skyDome() {
+  const v = (x, y, z) => ({ value: new T.Vector3(x, y, z) }), n = (x) => ({ value: x });
   return new T.Mesh(new T.SphereGeometry(90000, 32, 20), new T.ShaderMaterial({
     side: T.BackSide, depthWrite: false, fog: false,
+    uniforms: { zen: v(0.2, 0.38, 0.6), hor: v(0.77, 0.82, 0.855), cloud: v(0.72, 0.76, 0.8), sun: v(0, 1, 0), cover: n(0.42), warm: n(0), stars: n(0), disc: n(0), haze: n(0), flash: n(0) },
     vertexShader: "varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
-    fragmentShader: `varying vec3 p;
+    fragmentShader: `varying vec3 p; uniform vec3 zen, hor, cloud, sun; uniform float cover, warm, stars, disc, haze, flash;
       float h(vec2 a){ return fract(sin(dot(a, vec2(127.1, 311.7))) * 43758.5); }
       float n(vec2 a){ vec2 i = floor(a), f = fract(a); f = f*f*(3.-2.*f);
         return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
       float fb(vec2 a){ float v = 0., k = .5; for (int i = 0; i < 4; i++) { v += k*n(a); a *= 2.1; k *= .5; } return v; }
-      void main(){ float y = max(normalize(p).y, 0.);
-        vec3 c = mix(vec3(.77,.82,.855), vec3(.2,.38,.6), smoothstep(0., .3, y));
-        float k = smoothstep(.45, .75, fb(p.xz / (y + .12) * 1.3));
-        gl_FragColor = vec4(mix(c, vec3(.72,.76,.8), k * .55 * smoothstep(0., .2, y)), 1.); }`,
+      void main(){ vec3 d = normalize(p); float y = max(d.y, 0.);
+        vec3 c = mix(hor, zen, smoothstep(0., .3, y));
+        // 日出日落：太陽那一側的低空偏橘
+        float side = max(dot(normalize(d.xz + 1e-5), normalize(sun.xz + 1e-5)), 0.);
+        c = mix(c, vec3(.98, .56, .3), warm * (.15 + .75 * side * side) * (1. - smoothstep(0., .4, y)));
+        float s = max(dot(d, sun), 0.);
+        c += vec3(1., .86, .66) * disc * (pow(s, 1500.) * 1.5 + pow(s, 40.) * .22);
+        vec2 q = d.xz / (y + .35) * 70., id = floor(q);
+        c += stars * step(.985, h(id)) * smoothstep(.16, .0, length(fract(q) - .5)) * (.4 + .6 * h(id + 7.)) * smoothstep(.03, .25, y);
+        float a = mix(.78, .0, cover), k = smoothstep(a, a + .3, fb(d.xz / (y + .12) * 1.3));
+        c = mix(c, cloud * mix(1., .82 + .36 * fb(d.xz / (y + .12) * 2.2), cover), k * mix(.5, .95, cover) * smoothstep(0., .2, y));
+        c = mix(c, hor, haze * (1. - .4 * smoothstep(.1, .9, y)));
+        gl_FragColor = vec4(c + flash * vec3(.3, .32, .4), 1.); }`,
   }));
+}
+
+// 雨絲：跟著鏡頭的一塊範圍，位移全在顯示卡上算
+function rainLines(count) {
+  const seed = new Float32Array(count * 6), end = new Float32Array(count * 2);
+  for (let i = 0; i < count; i++) {
+    const p = [Math.random() * 120, Math.random() * 90, Math.random() * 120];
+    seed.set([...p, ...p], i * 6); end[i * 2 + 1] = 1;
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute("position", new T.BufferAttribute(seed, 3));
+  g.setAttribute("tail", new T.BufferAttribute(end, 1));
+  const m = new T.LineSegments(g, new T.ShaderMaterial({
+    transparent: true, depthWrite: false, fog: false,
+    uniforms: { t: { value: 0 }, k: { value: 1 }, slant: { value: new T.Vector2() }, col: { value: new T.Vector4(1, 1, 1, 0.3) } },
+    vertexShader: `attribute float tail; uniform float t, k; uniform vec2 slant;
+      void main(){ vec3 c = cameraPosition / k, q;
+        q.y = mod(position.y - t * 38. - c.y, 90.) - 45.;
+        q.xz = mod(position.xz - slant * q.y - c.xz, 120.) - 60.;
+        q += tail * vec3(-slant.x, 1., -slant.y) * 2.4;
+        gl_Position = projectionMatrix * viewMatrix * vec4((c + q) * k, 1.); }`,
+    fragmentShader: "uniform vec4 col; void main(){ gl_FragColor = col; }",
+  }));
+  m.frustumCulled = false; m.renderOrder = 9; m.visible = false;
+  return m;
+}
+function glowTexture() {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 2, 32, 32, 32);
+  g.addColorStop(0, "#fff"); g.addColorStop(0.25, "rgba(255,255,255,.85)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  return new T.CanvasTexture(c);
 }
 
 // ---------------------------------------------------------------- 場景
@@ -249,12 +318,13 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
 
   const scene = new T.Scene();
   scene.background = new T.Color(DARK);
-  scene.fog = new T.Fog(SKY_HAZE, 1500, 9000);
+  scene.fog = new T.Fog("#c3d0d9", 1500, 9000);
   const cam = new T.PerspectiveCamera(38, 1, 1, 200000);
   const ctl = new OrbitControls(cam, renderer.domElement);
   Object.assign(ctl, { enableDamping: true, dampingFactor: 0.08, screenSpacePanning: false, maxPolarAngle: 1.52, minDistance: 90, maxDistance: 40000, zoomSpeed: 0.8 });
 
-  scene.add(new T.HemisphereLight("#e3efff", "#4c6a86", 2));
+  const hemi = new T.HemisphereLight("#e3efff", "#4c6a86", 2);
+  scene.add(hemi);
   const sunDir = new T.Vector3(0.55, 0.75, -0.55).normalize();
   const sun = new T.DirectionalLight("#fff4e2", 3.2);
   sun.castShadow = true;
@@ -273,11 +343,14 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
   const mirror = water.onBeforeRender;
   const things = new T.Group(); // 會被倒映的物件
   scene.add(things);
-  water.onBeforeRender = (...a) => { // 低畫質：倒影只畫天空
-    const v = things.visible;
+  const rain = rainLines(mobile ? 500 : 1100);
+  scene.add(rain);
+  water.onBeforeRender = (...a) => { // 低畫質：倒影只畫天空；雨絲不倒映
+    const v = things.visible, w = rain.visible;
+    rain.visible = false;
     if (!LEVELS[level].objects) things.visible = false;
     mirror.apply(water, a);
-    things.visible = v;
+    things.visible = v; rain.visible = w;
   };
 
   // 風機：同機型、同基礎的一組，共用底座＋塔、機艙、轉子三個零件，用 instancing 一次畫完
@@ -386,6 +459,16 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
   dots.frustumCulled = false; dots.renderOrder = 5;
   scene.add(dots);
 
+  // 夜間燈光（示意）：風機機艙頂紅燈、平台與變電站的白光
+  const lampAt = []; // [x, y, z, 顏色]；y 是還沒放大的高度，x、z 的偏移也要跟著放大
+  for (const t of items) lampAt.push([t.x, t.z, 0, t.top + 7, 0, "#ff4a3d"], [t.x, t.z, 0, 20, 0, "#ffd9a0"]);
+  if (ossItem) for (const [x, y, z] of [[-20, 36, 17], [20, 36, 17], [-20, 36, -17], [20, 36, -17], [0, 29, 18], [0, 29, -18], [17, 66, 10]]) lampAt.push([0, 0, x, y, z, y > 60 ? "#ff4a3d" : "#ffe2b0"]);
+  const lamps = new T.Points(new T.BufferGeometry(), new T.PointsMaterial({ size: 9, sizeAttenuation: false, map: glowTexture(), vertexColors: true, transparent: true, depthWrite: false, toneMapped: false }));
+  lamps.geometry.setAttribute("position", new T.BufferAttribute(new Float32Array(lampAt.length * 3), 3));
+  lamps.geometry.setAttribute("color", new T.BufferAttribute(new Float32Array(lampAt.flatMap((l) => new T.Color(l[5]).toArray())), 3));
+  lamps.frustumCulled = false; lamps.renderOrder = 4; lamps.visible = false;
+  scene.add(lamps);
+
   // ---------------------------------------------------------------- 狀態
   let level = quality === "auto" ? (mobile ? 1 : 0) : Math.min(2, Math.max(0, +quality || 0));
   let scale = 1, yaw = Math.PI * 0.75, clock = 0;
@@ -407,6 +490,9 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     }
     oss?.scale.setScalar(scale);
     placeShips();
+    const lp = lamps.geometry.attributes.position;
+    lampAt.forEach(([x, z, dx, y, dz], i) => lp.setXYZ(i, x + dx * scale, y * scale, z + dz * scale));
+    lp.needsUpdate = true;
     sun.position.copy(sunDir).multiplyScalar(600 * scale);
     const s = 75 * scale;
     Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 100 * scale, far: 1200 * scale });
@@ -521,6 +607,44 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     onSelect(t && { id: t.id, kind: t.kind });
   }
 
+  // ---------------------------------------------------------------- 天色與天氣
+  let env = { alt: 45, az: 150, w: skyOf(null) }, envKey = "", flashAt = 0, flash = 0, hemiBase = 2;
+  function applyEnv() {
+    const wet = under.visible; // 水下透視固定用明亮光線，才看得清楚基礎
+    const { alt, az, w } = wet ? { alt: 50, az: 150, w: skyOf(1) } : env;
+    const D = step(-9, 9, alt), dusk = Math.exp(-(((alt - 0.5) / 6) ** 2)), over = step(0.5, 1, w.cover), gloom = w.thunder ? 1 : w.rain * 0.6;
+    const u = sky.material.uniforms, grey = mix3([0.075, 0.09, 0.125], [0.64, 0.68, 0.72], D).map((x) => x * (1 - 0.4 * gloom));
+    let zen = mix3(mix3([0.03, 0.05, 0.105], [0.2, 0.38, 0.6], D), [0.27, 0.29, 0.45], dusk * 0.5);
+    let hor = mix3(mix3([0.085, 0.115, 0.18], [0.77, 0.82, 0.855], D), [0.86, 0.62, 0.52], dusk * 0.5);
+    zen = mix3(zen, grey.map((x) => x * 0.9), over * 0.9); hor = mix3(hor, grey, over * 0.75);
+    u.zen.value.fromArray(zen); u.hor.value.fromArray(hor);
+    u.cloud.value.fromArray(mix3(mix3([0.1, 0.12, 0.17], [0.75, 0.79, 0.83], D), [0.8, 0.6, 0.56], dusk * 0.5 * (1 - over)).map((x, i) => mix(x, grey[i], over)));
+    u.cover.value = w.cover; u.haze.value = w.fog; u.warm.value = dusk * (1 - 0.75 * over); u.stars.value = (1 - D) * (1 - w.cover); u.disc.value = step(-1.5, 1, alt) * (1 - over);
+    const rad = Math.PI / 180, dir = (a, z) => [Math.sin(z * rad) * Math.cos(a * rad), Math.sin(a * rad), -Math.cos(z * rad) * Math.cos(a * rad)];
+    u.sun.value.fromArray(dir(alt, az));
+    scene.fog.color.setRGB(...(wet ? [0.05, 0.08, 0.106] : hor), T.SRGBColorSpace);
+    // 主光源：白天是太陽，太陽下山後換成固定方向的微弱月光（示意）
+    const S = 3.2 * step(-2, 12, alt) * (1 - 0.8 * over), day = S > 0.45;
+    sunDir.fromArray(day ? dir(Math.max(8, alt), az) : dir(45, 150));
+    sun.color.setRGB(...(day ? mix3([1, 0.93, 0.8], [1, 0.62, 0.36], dusk) : [0.62, 0.74, 1]));
+    sun.intensity = Math.max(S, 0.55 * (1 - 0.5 * over));
+    hemiBase = 2 * mix(0.42, 1, D ** 0.7) * (1 - 0.2 * gloom); hemi.intensity = hemiBase;
+    hemi.color.setRGB(...mix3([0.5, 0.62, 0.9], [0.77, 0.87, 1], D));
+    const wu = water.material.uniforms;
+    wu.waterColor.value.set("#0b3f66").multiplyScalar(mix(0.16, 1, D) * (1 - 0.3 * gloom));
+    wu.sunColor.value.set("#8a8f94").multiplyScalar(Math.max(0.1, S / 3.2));
+    lamps.visible = !wet && D < 0.6; lamps.material.opacity = step(0.6, 0.25, D);
+    rain.visible = !wet && w.rain > 0;
+    rain.material.uniforms.col.value.set(...mix3([0.45, 0.5, 0.6], [0.86, 0.9, 0.95], D), 0.16 + 0.3 * w.rain);
+    rain.geometry.setDrawRange(0, 2 * Math.round((rain.geometry.attributes.tail.count / 2) * (0.35 + 0.65 * w.rain)));
+  }
+  // 時間（毫秒）與天氣代碼 → 更新天色，傳回 day／dawn／dusk／night
+  function setEnv({ time, code }) {
+    const p = sunAt(time, data.origin[0], data.origin[1]), key = `${p.alt.toFixed(1)}|${p.az.toFixed(0)}|${code}`;
+    if (key !== envKey) { envKey = key; env = { ...p, w: skyOf(code) }; applyEnv(); placeStatic(); }
+    return p.alt >= 6 ? "day" : p.alt < -6 ? "night" : p.am ? "dawn" : "dusk";
+  }
+
   // ---------------------------------------------------------------- 視角
   const cx = (box.x0 + box.x1) / 2, cz = (box.z0 + box.z1) / 2;
   // 直式畫面左右較窄，鏡頭拉遠
@@ -535,7 +659,7 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     under.visible = !!underwater;
     border.visible = !!edge && !underwater;
     water.visible = sky.visible = !underwater;
-    scene.fog.color.set(underwater ? DARK : SKY_HAZE);
+    applyEnv();
     placeStatic(); placeRotors();
   }
   function setView(name, jump = false) {
@@ -635,14 +759,26 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     const dist = cam.position.distanceTo(ctl.target);
     cam.near = Math.min(60, Math.max(1, dist / 300));
     cam.updateProjectionMatrix();
-    scene.fog.near = Math.max(1500, dist * 1.1); scene.fog.far = Math.min(75000, Math.max(9000, dist * 4));
+    const W3 = under.visible ? null : env.w, thick = W3 ? Math.max(W3.fog, W3.rain * 0.45) : 0; // 霧、雨：看不遠，但鏡頭對著的東西還看得到
+    scene.fog.near = mix(Math.max(1500, dist * 1.1), dist * 0.55, thick); scene.fog.far = mix(Math.min(75000, Math.max(9000, dist * 4)), Math.max(1300, dist * 2.3), thick);
     // 天空和海面跟著鏡頭走，看不到邊界
     sky.position.set(cam.position.x, 0, cam.position.z);
     water.position.set(cam.position.x, 0, cam.position.z);
+    if (rain.visible) { // 雨絲往下風處斜；「減少動態效果」時靜止
+      const u = rain.material.uniforms;
+      if (!REDUCED.matches) u.t.value = clock % 900;
+      u.k.value = Math.max(1, cam.near / 5); u.slant.value.set(-Math.sin(yaw) * 0.22, -Math.cos(yaw) * 0.22);
+    }
     if (!REDUCED.matches) {
       clock += s;
       for (const g of groups) g.spin = (g.spin + g.omega * s) % (Math.PI * 2);
       water.material.uniforms.time.value = 14 + clock * 0.6;
+      // 雷雨：每隔 8～18 秒一次柔和的閃光，不連閃
+      if (env.w.thunder && !under.visible) {
+        if (!flashAt) flashAt = clock + 8 + Math.random() * 10;
+        if (clock > flashAt) { flash = 1; flashAt = 0; }
+      }
+      if (flash > 0) { flash = Math.max(0, flash - s / 0.6); sky.material.uniforms.flash.value = flash * 0.7; hemi.intensity = hemiBase + flash * 1.2; }
       placeRotors();
     }
     renderer.render(scene, cam);
@@ -668,9 +804,9 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     el.remove(); labels.remove();
   }
 
-  const api = { start, stop, dispose, setView, focus, setWind, setShips, setInset, select: (id) => select(find(id)),
+  const api = { start, stop, dispose, setView, focus, setWind, setEnv, setShips, setInset, select: (id) => select(find(id)),
     info: () => ({ level, scale, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, spin: groups[0].spin, omega: groups[0].omega, groups: groups.map((g) => [g.model.name, g.list.length]), yaw, cam: cam.position.toArray(), selected: selected?.id || null,
-      ships: ships.size, screen: (id) => { const t = find(id); v3.set(t.x, t.top * scale * 0.7, t.z).project(cam); return [((v3.x + 1) / 2) * W, ((1 - v3.y) / 2) * H]; } }) };
+      ships: ships.size, sun: env, lamps: lamps.visible, rain: rain.visible, screen: (id) => { const t = find(id); v3.set(t.x, t.top * scale * 0.7, t.z).project(cam); return [((v3.x + 1) / 2) * W, ((1 - v3.y) / 2) * H]; } }) };
   resize();
   return api;
 }
