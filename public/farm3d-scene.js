@@ -7,7 +7,6 @@ import { Water } from "three/addons/objects/Water.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const BIG = 2.5;      // 全場、水下透視時設備放大倍率（照實際比例在幾公里外看不到）
-const SEABED = 380;   // 水下透視的示意水深（放大過，不是實際水深）
 const SKY_HAZE = "#c3d0d9", DARK = "#0d141b";
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 export const BIG_SCALE = BIG;
@@ -55,18 +54,25 @@ class Parts {
     }
     return this;
   }
-  // 套管式基礎（通用外型）：底寬 b、頂寬 t、頂高 top
-  jacket(b, t, top, r) {
-    const c = [[1, 1], [1, -1], [-1, -1], [-1, 1]], y0 = -12;
-    const at = (k, y) => { const q = b + ((t - b) * (y - y0)) / (top - y0); return [c[k % 4][0] * q, y, c[k % 4][1] * q]; };
-    const mid = (top + 2) / 2;
-    for (let k = 0; k < 4; k++) {
+  // 管架式基礎：n 支腳往下張開，整段都有交叉斜撐，從海床一路到水面上。rb、rt＝底部與頂部的半徑，y0＝海床
+  jacket(n, rb, rt, y0, top, r, bays) {
+    const at = (k, y) => {
+      const q = rb + ((rt - rb) * (y - y0)) / (top - y0), a = ((k + 0.5) * 2 * Math.PI) / n;
+      return [Math.sin(a) * q, y, Math.cos(a) * q];
+    };
+    // 每層高度往上遞減，斜撐角度才會接近
+    const lv = [y0 + 2], h = top - 0.5 - lv[0], w = Array.from({ length: bays }, (_, i) => 1.35 - (0.7 * i) / Math.max(1, bays - 1));
+    const sum = w.reduce((p, c) => p + c, 0);
+    for (const x of w) lv.push(lv[lv.length - 1] + (h * x) / sum);
+    for (let k = 0; k < n; k++) {
       this.bar(at(k, y0), at(k, top), r, YEL, 8);
-      for (const [u, v] of [[1.5, mid], [mid, top - 0.5]]) {
-        this.bar(at(k, u), at(k + 1, v), r * 0.45, YEL, 5);
-        this.bar(at(k + 1, u), at(k, v), r * 0.45, YEL, 5);
+      for (let i = 0; i < bays; i++) {
+        this.bar(at(k, lv[i]), at(k + 1, lv[i + 1]), r * 0.5, YEL, 5);
+        this.bar(at(k + 1, lv[i]), at(k, lv[i + 1]), r * 0.5, YEL, 5);
       }
-      this.bar(at(k, 1.5), at(k + 1, 1.5), r * 0.45, YEL, 5);
+      this.bar(at(k, lv[0]), at(k + 1, lv[0]), r * 0.5, YEL, 5);
+      const [x, , z] = at(k, y0); // 腳底套在基樁上的套管
+      this.at(new T.CylinderGeometry(r * 1.9, r * 1.9, 5, 10), YEL, x, y0 + 2, z);
     }
     return this;
   }
@@ -102,9 +108,9 @@ function bladeGeometry(len) {
   return g;
 }
 
-function turbineGeometries(model) {
+function turbineGeometries(model, fnd) {
   const hub = model.hub_m;
-  const base = new Parts().jacket(11, 6.5, 17, 0.7).box(17, 1.4, 17, YEL, 0, 17.6, 0).rail(8.5, 8.5, 18.3)
+  const base = new Parts().jacket(fnd.legs, 17, 8, -fnd.depth, 17, 0.8, 4).box(17, 1.4, 17, YEL, 0, 17.6, 0).rail(8.5, 8.5, 18.3)
     .at(new T.CylinderGeometry(3.3, 3.6, 6, 20), YEL, 0, 21, 0)
     .at(new T.CylinderGeometry(2.1, 3.2, hub - 26, 24), WHITE, 0, 24 + (hub - 26) / 2, 0).build();
   // 機艙：原點在塔頂，+z 朝上風處
@@ -114,12 +120,18 @@ function turbineGeometries(model) {
   const blade = bladeGeometry(model.rotor_m / 2), rotor = new Parts();
   rotor.add(new T.SphereGeometry(2.6, 16, 12), WHITE, new T.Matrix4().makeScale(1, 1, 1.25));
   for (let k = 0; k < 3; k++) rotor.add(blade, WHITE, new T.Matrix4().makeRotationZ((k * 2 * Math.PI) / 3));
-  return { base, nacelle, rotor: rotor.build() };
+  // 基樁：從海床往下打進土裡（只在水下透視顯示）
+  const pile = new Parts();
+  for (let k = 0; k < fnd.legs; k++) {
+    const a = ((k + 0.5) * 2 * Math.PI) / fnd.legs, x = Math.sin(a) * 17, z = Math.cos(a) * 17;
+    pile.bar([x, -fnd.depth + 1, z], [x, -fnd.depth - fnd.pile, z], 1.3, GREY, 8);
+  }
+  return { base, nacelle, rotor: rotor.build(), pile: pile.build() };
 }
 
 // 海上變電站（通用外型，不是實際樣貌）
-function substationGeometry() {
-  const o = new Parts().jacket(20, 15, 20, 1.3);
+function substationGeometry(depth) {
+  const o = new Parts().jacket(4, 34, 21, -depth, 20, 1.3, 3);
   const decks = [[20, 46, 34], [27, 46, 34], [34, 44, 32], [41, 40, 28]];
   for (const [y, a, b] of decks) o.box(a, 1, b, LIGHT, 0, y + 0.5, 0).rail(a / 2 - 0.3, b / 2 - 0.3, y + 1, 12);
   for (const [y, a, b] of decks.slice(0, 3)) {
@@ -241,14 +253,14 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
 
   // 風機：所有風機共用三個零件（底座＋塔、機艙、轉子），用 instancing 一次畫完
   const solid = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: T.DoubleSide });
-  const geo = turbineGeometries(data.model), N = data.turbines.length;
+  const geo = turbineGeometries(data.model, data.foundation), N = data.turbines.length;
   const inst = (g) => { const m = new T.InstancedMesh(g, solid, N); m.frustumCulled = false; things.add(m); return m; };
   const mBase = inst(geo.base), mNac = inst(geo.nacelle), mRot = inst(geo.rotor);
   const items = data.turbines.map((t, i) => {
     const [x, z] = xz(t.coord);
     return { id: t.id, kind: "turbine", x, z, top: data.model.hub_m, phase: ((i * 137.5) % 120) * (Math.PI / 180) };
   });
-  const oss = new T.Mesh(substationGeometry(), solid);
+  const oss = new T.Mesh(substationGeometry(data.foundation.depth), solid);
   oss.rotation.y = -0.35;
   oss.castShadow = oss.receiveShadow = true;
   things.add(oss);
@@ -265,29 +277,36 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     }
     if (path.curves.length) parent.add(new T.Mesh(new T.TubeGeometry(path, Math.max(8, pts.length * 6), r, 5), new T.MeshBasicMaterial({ color })));
   };
+  // 水深、入土深度和設備用同一個倍率放大，比例才對
+  const SEABED = data.foundation.depth * BIG, SOIL = (data.foundation.pile + 8) * BIG;
   const border = new T.Group(), under = new T.Group();
   tube(ring, 6, 24, "#9887ef", border);
   scene.add(border, under);
   const shape = new T.Shape(ring.map(([x, z]) => new T.Vector2(x, -z)));
-  const vol = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: SEABED, bevelEnabled: false }),
-    new T.MeshStandardMaterial({ color: "#2374a8", transparent: true, opacity: 0.3, depthWrite: false, side: T.DoubleSide }));
-  const bed = new T.Mesh(new T.ShapeGeometry(shape), new T.MeshStandardMaterial({ color: "#4a4438", side: T.DoubleSide }));
-  for (const m of [vol, bed]) { m.rotation.x = -Math.PI / 2; m.position.y = -SEABED; }
-  vol.renderOrder = 2;
-  under.add(vol, bed);
-  for (const c of data.cables) tube(c.map(xz), -SEABED + 25, 15, "#e08fd0", under);
+  const slab = (depth, y, color, opacity, order) => {
+    const m = new T.Mesh(new T.ExtrudeGeometry(shape, { depth, bevelEnabled: false }),
+      new T.MeshStandardMaterial({ color, transparent: true, opacity, depthWrite: false, side: T.DoubleSide }));
+    m.rotation.x = -Math.PI / 2; m.position.y = y; m.renderOrder = order;
+    under.add(m);
+  };
+  // 上下兩塊各留一點空隙，不和海床同一平面（重疊會閃爍、出現色塊）
+  slab(SOIL, -SEABED - SOIL - 4, "#5a4a34", 0.3, 1);
+  const bed = new T.Mesh(new T.ShapeGeometry(shape),
+    new T.MeshStandardMaterial({ color: "#6b5f48", transparent: true, opacity: 0.62, depthWrite: false, side: T.DoubleSide }));
+  bed.rotation.x = -Math.PI / 2; bed.position.y = -SEABED; bed.renderOrder = 2;
+  under.add(bed);
+  slab(SEABED - 6, -SEABED + 6, "#2374a8", 0.22, 3);
+  for (const c of data.cables) tube(c.map(xz), -SEABED + 5, 4, "#e08fd0", under);
   // 送出方向：只畫出風場外幾公里
   const out = [];
   for (const p of data.route.map(xz)) { out.push(p); if (Math.hypot(...p) > 6000) break; }
-  tube(out, -SEABED + 35, 32, "#ffe08a", under);
-  const legGeo = new Parts();
-  for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) legGeo.bar([a * 27, -20, b * 27], [a * 38, -SEABED, b * 38], 3, YEL, 5);
-  const legs = new T.InstancedMesh(legGeo.build(), solid, N + 1);
-  legs.frustumCulled = false;
-  all.forEach((t, i) => legs.setMatrixAt(i, new T.Matrix4().setPosition(t.x, 0, t.z)));
-  under.add(legs);
+  tube(out, -SEABED + 9, 7, "#ffe08a", under);
+  const piles = new T.InstancedMesh(geo.pile, solid, N);
+  piles.frustumCulled = false;
+  items.forEach((t, i) => piles.setMatrixAt(i, new T.Matrix4().makeScale(BIG, BIG, BIG).setPosition(t.x, 0, t.z)));
+  under.add(piles);
   const grid = new T.GridHelper(120000, 60, "#1d2c38", "#17232d");
-  grid.position.y = -SEABED - 10;
+  grid.position.y = -SEABED - SOIL - 20;
   under.add(grid);
 
   // ---------------------------------------------------------------- 狀態
@@ -411,18 +430,26 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
       const was = scale; mode({});
       const k = Math.min(1.7, f);
       fly([-95, 22, 170], [310 * k, 183 * k, -565 * k], jump || was !== 1);
+    } else if (name === "under") { // 從變電站附近低角度看，基礎和海纜才看得清楚
+      const was = !under.visible;
+      mode({ big: true, underwater: true, edge: true });
+      const k = Math.min(1.7, f);
+      fly([-150, -40, 420], [560 * k, 330 * k, -1050 * k], jump || was);
     } else {
-      const underwater = name === "under";
-      const was = under.visible !== underwater || scale === 1;
-      mode({ big: true, underwater, edge: true });
+      const was = under.visible || scale === 1;
+      mode({ big: true, edge: true });
       const d = wide * 0.82 * f;
-      fly([cx, underwater ? -200 : 0, cz + 1500], [-d * 0.2, d * 0.48, d], jump || was);
+      fly([cx, 0, cz + 1500], [-d * 0.2, d * 0.48, d], jump || was);
     }
   }
   function focus(id) {
     const t = all.find((q) => q.id === id);
     if (!t) return;
     selected = t;
+    if (under.visible) { // 水下透視時留在水下看基礎
+      const k = Math.min(1.7, fit()), a = yaw + 0.55;
+      return fly([t.x, -10, t.z], [Math.sin(a) * 620 * k, 190 * k, Math.cos(a) * 620 * k]);
+    }
     if (t.kind === "oss") return setView("oss");
     const far = scale !== 1; mode({});
     const k = Math.min(1.7, fit()), a = yaw + 0.55; // 從上風處稍偏側面看

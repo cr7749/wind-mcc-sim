@@ -4,6 +4,9 @@
 const Farm3D = (() => {
   // 先支援大彰化東南：單一機型、每支都有公告座標、有陣列海纜示意線
   const FARMS = ["gc_se"];
+  // 水下基礎。大彰化東南：三腳管架式、每座 3 支基樁（offshoreWIND.biz、鏡週刊 2021-04-09）；
+  // 基樁長約 80～90 m（鏡週刊）；水深 34～45 m（各報導不一），畫面取 40 m。腳距、斜撐數是示意
+  const FOUNDATION = { gc_se: { legs: 3, depth: 40, pile: 85, text: "三腳管架式＋3 支基樁" } };
   const VIEWS = { farm: "全場", oss: "變電站近看", under: "水下透視" };
   const st = { fid: null, open: false, scene: null, sceneFid: null, view: "oss", sel: null, el: null, ctrl: null, timer: 0, back: null };
   const has = (fid) => FARMS.includes(fid);
@@ -60,7 +63,7 @@ const Farm3D = (() => {
     el.querySelector(".v3-card").addEventListener("click", (e) => {
       const act = e.target.closest("[data-act]")?.dataset.act;
       if (act === "close") st.scene?.select(null);
-      if (act === "fly" && st.sel) { st.view = null; st.scene.focus(st.sel.id); render(); inset(); }
+      if (act === "fly" && st.sel) { if (st.view !== "under") st.view = null; st.scene.focus(st.sel.id); render(); inset(true); }
     });
     document.addEventListener("keydown", (e) => {
       if (!st.open) return;
@@ -72,7 +75,7 @@ const Farm3D = (() => {
     });
     document.addEventListener("visibilitychange", () => { if (st.open) document.hidden ? st.scene?.stop() : st.scene?.start(); });
     Met.onUpdate(() => setTimeout(() => { if (st.open) sync(); })); // 等 Power 先算完新的發電量
-    new ResizeObserver(inset).observe(el.querySelector(".v3-bottom"));
+    new ResizeObserver(() => inset()).observe(el.querySelector(".v3-bottom"));
   }
   const message = (t) => { const m = st.el.querySelector(".v3-msg"); m.hidden = !t; m.textContent = t || ""; };
 
@@ -84,7 +87,7 @@ const Farm3D = (() => {
       oss: grid.find((f) => f.properties.kind === "oss").geometry.coordinates,
       route: grid.find((f) => f.properties.kind === "route").geometry.coordinates,
       ring: S.farms.features.find((f) => f.properties.id === fid).geometry.coordinates[0],
-      model: pw.models[0], gridName: pw.gridName,
+      model: pw.models[0], foundation: FOUNDATION[fid], gridName: pw.gridName,
     };
   }
 
@@ -160,7 +163,7 @@ const Farm3D = (() => {
     const big = st.view === "farm" || st.view === "under";
     st.el.querySelector(".v3-note").textContent = [
       big ? `設備放大 ${st.big || 2.5} 倍` : "風機間距與大小照實際比例（輪轂高度為假設）",
-      st.view === "under" ? "水深、基礎、海纜線位為示意" : "變電站外型、基礎為示意",
+      st.view === "under" ? `水深取約 ${FOUNDATION[st.fid].depth} m，基礎細部、海纜線位為示意` : "變電站外型、基礎為示意",
       "葉片轉動依風速示意，不是各機實際狀態",
     ].join("・");
     // 內容沒變就不重畫，焦點才不會跑掉
@@ -168,9 +171,9 @@ const Farm3D = (() => {
     if (html !== st.html) card.innerHTML = st.html = html;
   }
   // 手機的面板佔很大一塊：告訴場景哪裡被蓋住，把風機移到露出的部分
-  function inset() {
+  function inset(force) {
     if (!st.open || !st.scene) return;
-    if (st.sel && st.view) return; // 點選時卡片變高，不要把剛點的風機推出畫面；「飛到這裡」才重新置中
+    if (st.sel && st.view && force !== true) return; // 點選時卡片變高，不要把剛點的風機推出畫面；「飛到這裡」才重新置中
     const land = LANDSCAPE.matches, side = st.el.querySelector(".v3-side"), bottom = st.el.querySelector(".v3-bottom");
     st.scene.setInset(land ? side.offsetWidth : 0, MOBILE.matches && !land ? bottom.offsetHeight : 0);
   }
@@ -194,7 +197,7 @@ const Farm3D = (() => {
     }
     const t = S.turbines.features.find((f) => f.properties.farm === farm().name && f.properties.id === st.sel.id).properties;
     const m = Power.farm(st.fid).models[0];
-    return head(`風機 ${esc(t.id)}`) + `<dl>${row("機型", `${esc(m.name)}・${num(m.rated_kw / 1000, m.rated_kw % 1000 ? 1 : 0)} MW`)}${row("轉子直徑", `${num(m.rotor_m)} m`)}${row("座標", esc(t.dms))}${row("座標出處", esc(t.source_notice))}</dl>
+    return head(`風機 ${esc(t.id)}`) + `<dl>${row("機型", `${esc(m.name)}・${num(m.rated_kw / 1000, m.rated_kw % 1000 ? 1 : 0)} MW`)}${row("轉子直徑", `${num(m.rotor_m)} m`)}${row("水下基礎", FOUNDATION[st.fid].text)}${row("座標", esc(t.dms))}${row("座標出處", esc(t.source_notice))}</dl>
       <p class="v3-hint">台電只公布整場發電量，沒有單支風機的資料</p>${fly}`;
   }
 
