@@ -37,7 +37,8 @@ const Farm3D = (() => {
     onAdd() {
       const b = (st.ctrl = document.createElement("button"));
       b.type = "button";
-      b.className = "maplibregl-ctrl v3-open";
+      b.className = "maplibregl-ctrl map-ico v3-open";
+      b.textContent = "3D";
       b.hidden = true;
       b.addEventListener("click", () => open(st.fid));
       return b;
@@ -49,7 +50,7 @@ const Farm3D = (() => {
     st.fid = has(fid) ? fid : null;
     if (!st.ctrl) return;
     st.ctrl.hidden = !st.fid;
-    if (st.fid) st.ctrl.textContent = `3D 檢視・${farm().name}`;
+    if (st.fid) { st.ctrl.title = `3D 檢視・${farm().name}`; st.ctrl.setAttribute("aria-label", st.ctrl.title); }
   }
 
   // ---------------------------------------------------------------- 畫面
@@ -286,7 +287,8 @@ const Farm3D = (() => {
     if (!st.open || !st.scene) return;
     if (st.sel && st.view && force !== true) return; // 點選時卡片變高，不要把剛點的風機推出畫面；「飛到這裡」才重新置中
     const land = LANDSCAPE.matches, side = st.el.querySelector(".v3-side"), bottom = st.el.querySelector(".v3-bottom");
-    st.scene.setInset(land ? side.offsetWidth : 0, MOBILE.matches && !land ? bottom.offsetHeight : 0);
+    const narrow = !MOBILE.matches && innerWidth < 1100; // 電腦窄視窗：主體往左移，不被卡片蓋住
+    st.scene.setInset(land || narrow ? side.offsetWidth : 0, MOBILE.matches && !land ? bottom.offsetHeight : 0);
   }
   // 海氣象：四格文字（天氣、風、浪、海流），單位同 2D 地圖
   function metHtml() {
