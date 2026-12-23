@@ -112,7 +112,7 @@ const S = {
   setInterval(tickChecks, 15000);
   setInterval(flush, 1000);
   tickClock();
-  Ais.connect();
+  Gate.ready.then(() => Ais.connect()); // 公開網址要先輸入密碼才連 AIS
 })();
 
 // ------------------------------------------------------------------ 地圖
