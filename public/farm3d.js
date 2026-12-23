@@ -63,14 +63,15 @@ const Farm3D = (() => {
       <div class="v3-stage"></div>
       <div class="v3-msg" role="status">3D 畫面載入中…</div>
       <header class="v3-top">
-        <div class="v3-title v3-box"><b></b><small>3D 風場示意</small></div>
+        <div class="v3-left"><div class="v3-title v3-box"><b></b><small>3D 風場示意</small></div>
+          <button type="button" class="v3-info v3-box" aria-label="畫面說明與限制" title="畫面說明與限制" aria-expanded="false" aria-controls="v3-note">ⓘ</button></div>
         <div class="v3-seg v3-box"><button type="button" class="v3-back">2D 地圖</button><button type="button" aria-pressed="true">3D 檢視</button></div>
         <div class="v3-compass v3-box" title="N＝北方；黃色箭頭＝風吹去的方向"><svg viewBox="-26 -26 52 52" width="50" height="50" aria-hidden="true">
           <circle r="14" fill="none" stroke="#474747"/><g class="n"><path d="M0-14 3-19H-3Z" fill="#dc3c3d"/><text y="-19.5" text-anchor="middle">N</text></g>
           <g class="w"><path d="M0 10V-3" stroke="#ffe08a" stroke-width="2.5"/><path d="M0-11 5-2H-5Z" fill="#ffe08a"/></g></svg></div>
       </header>
+      <ul id="v3-note" class="v3-note v3-box" hidden></ul>
       <div class="v3-bottom">
-        <p class="v3-note v3-box"></p>
         <div class="v3-side">
           <div class="v3-card v3-box"></div>
           <div class="v3-seg v3-views v3-box" role="group" aria-label="視角">${Object.entries(VIEWS).map(([k, v]) => `<button type="button" data-view="${k}">${v}</button>`).join("")}</div>
@@ -78,6 +79,8 @@ const Farm3D = (() => {
       </div>`;
     document.body.append(el);
     el.querySelector(".v3-back").addEventListener("click", close);
+    el.querySelector(".v3-info").addEventListener("click", () => showNote(el.querySelector(".v3-note").hidden));
+    el.querySelector(".v3-stage").addEventListener("pointerdown", () => showNote(false)); // 點畫面就收起說明
     el.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
     el.querySelector(".v3-card").addEventListener("click", (e) => {
       const act = e.target.closest("[data-act]")?.dataset.act;
@@ -87,7 +90,7 @@ const Farm3D = (() => {
     });
     document.addEventListener("keydown", (e) => {
       if (!st.open) return;
-      if (e.key === "Escape") return close();
+      if (e.key === "Escape") return el.querySelector(".v3-note").hidden ? close() : showNote(false);
       if (e.key !== "Tab") return;
       // 焦點留在 3D 畫面裡，不要跑到底下的地圖
       const f = [...el.querySelectorAll("button")].filter((b) => b.offsetParent), i = f.indexOf(document.activeElement);
@@ -96,6 +99,11 @@ const Farm3D = (() => {
     document.addEventListener("visibilitychange", () => { if (st.open) document.hidden ? st.scene?.stop() : st.scene?.start(); });
     Met.onUpdate(() => setTimeout(() => { if (st.open) sync(); })); // 等 Power 先算完新的發電量
     new ResizeObserver(() => inset()).observe(el.querySelector(".v3-bottom"));
+  }
+  // 說明平常收在左上角的 ⓘ 裡，不擋畫面
+  function showNote(on) {
+    st.el.querySelector(".v3-note").hidden = !on;
+    st.el.querySelector(".v3-info").setAttribute("aria-expanded", String(on));
   }
   const message = (t) => { const m = st.el.querySelector(".v3-msg"); m.hidden = !t; m.textContent = t || ""; };
 
@@ -134,7 +142,7 @@ const Farm3D = (() => {
     st.fid = fid; st.open = true; st.sel = null; st.view = "oss"; st.groups = groupsOf(fid);
     st.back = document.activeElement;
     $("#tooltip").hidden = true;
-    st.el.hidden = false;
+    st.el.hidden = false; showNote(false);
     st.el.setAttribute("aria-label", `${farm().name} 3D 檢視`);
     st.el.querySelector(".v3-title b").textContent = farm().name;
     st.el.querySelector("[data-view=oss]").textContent = hasOss(fid) ? VIEWS.oss : "風機近看";
@@ -239,15 +247,16 @@ const Farm3D = (() => {
     st.el.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === st.view)));
     const big = st.view === "farm" || st.view === "under";
     const s = SITE[st.fid], arr = cablesOf(st.fid, "array"), sch = arr.some((f) => f.properties.precision === "schematic"), idle = Power.status().now[st.fid]?.online === false;
-    st.el.querySelector(".v3-note").textContent = [
+    const notes = [
       farm().status === "施工中" && "施工中，畫的是全部完工的樣子",
       big ? `設備放大 ${st.big || 2.5} 倍` : "風機間距與大小照實際比例（輪轂高度為假設）",
       st.view === "under" ? `水深${s.depthText ? `取約 ${s.depth} m` : `沒查到，假設 ${s.depth} m`}` : hasOss(st.fid) && "變電站外型為示意",
       st.view === "under" && (!arr.length ? "陣列海纜沒有公告線位，未畫" : sch ? "海纜線位為示意" : "陣列海纜依公告或業者座標"),
       "基礎細部為示意",
       idle ? "尚未發電，葉片不轉" : "葉片轉動依風速示意，不是各機實際狀態",
-      st.near.length && `船位是 AIS 最後回報的位置、外型為示意，不可用於航行・${[...new Set(st.near.map((v) => v.attribution).filter(Boolean))].join("；")}`,
-    ].filter(Boolean).join("・");
+      st.near.length && `船位是 AIS 最後回報的位置、外型為示意，不可用於航行。${[...new Set(st.near.map((v) => v.attribution).filter(Boolean))].join("；")}`,
+    ].filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("");
+    if (notes !== st.notes) st.el.querySelector(".v3-note").innerHTML = st.notes = notes;
     // 內容沒變就不重畫，焦點才不會跑掉
     const card = st.el.querySelector(".v3-card"), html = st.sel ? pickHtml() : farmHtml();
     if (html !== st.html) {
