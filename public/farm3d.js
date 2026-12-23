@@ -244,12 +244,13 @@ const Farm3D = (() => {
   // 船頭方向：先用船艏向，沒有就用航向（有在動才算）
   const heading = (v) => (v.hdg != null ? [v.hdg, "船艏向"] : v.cog != null && v.sog >= 0.5 ? [v.cog, "航向"] : null);
   function shipRow() {
-    if (!shipsOn()) return row("船舶（AIS）", "2D 地圖的 AIS 圖層關著");
+    const line = (t) => `<p class="v3-line v3-ships"><span>船舶（AIS）</span>${t}</p>`;
+    if (!shipsOn()) return line("2D 地圖的 AIS 圖層關著");
     const c = coverage(), inside = st.near.filter((v) => [...v.farms].some(([id, h]) => id === st.fid && h.inside)).length;
     const n = `周邊 ${SHIP_KM} km ${st.near.length} 艘・場內 ${inside}`;
     const off = S.upstream !== "open" ? (st.near.length ? "（連線中斷）" : "") : "";
     const text = c.now === "none" ? "不在 AIS 訂閱範圍" : S.upstream !== "open" && !st.near.length ? "AIS 未連線" : n + off + (c.now === "part" ? "（只涵蓋部分）" : "");
-    return row("船舶（AIS）", text) + (c.better ? `<button type="button" class="v3-area" data-act="area">AIS 改訂閱「${esc(S.cfg.ais.areas[c.better].label)}」，才看得到這裡${c.now === "part" ? "全部" : ""}的船</button>` : "");
+    return line(text) + (c.better ? `<button type="button" class="v3-area" data-act="area">AIS 改訂閱「${esc(S.cfg.ais.areas[c.better].label)}」，才看得到這裡${c.now === "part" ? "全部" : ""}的船</button>` : "");
   }
 
   function render() {
@@ -258,11 +259,13 @@ const Farm3D = (() => {
     const big = st.view === "farm" || st.view === "under";
     const s = SITE[st.fid], arr = cablesOf(st.fid, "array"), sch = arr.some((f) => f.properties.precision === "schematic"), idle = Power.status().now[st.fid]?.online === false;
     const notes = [
+      `點風機${hasOss(st.fid) ? "、變電站" : ""}或船看資料，雙擊飛過去；拖曳旋轉、滾輪或雙指縮放`,
       farm().status === "施工中" && "施工中，畫的是全部完工的樣子",
       big ? `設備放大 ${st.big || 2.5} 倍` : "風機間距與大小照實際比例（輪轂高度為假設）",
       st.view === "under" ? `水深${s.depthText ? `取約 ${s.depth} m` : `沒查到，假設 ${s.depth} m`}` : hasOss(st.fid) && "變電站外型為示意",
       st.view === "under" && (!arr.length ? "陣列海纜沒有公告線位，未畫" : sch ? "海纜線位為示意" : "陣列海纜依公告或業者座標"),
       "基礎細部為示意",
+      "台電只公布整場發電量，沒有單支風機的資料",
       idle ? "尚未發電，葉片不轉" : "葉片轉動依風速示意，不是各機實際狀態",
       Met.at(st.fid) ? "天氣、風、浪、海流是 Open-Meteo 模式預報，不是實測；畫面只跟著天氣和現在時間變，海面起伏不代表實際浪高"
         : "還沒有海氣象資料：天空畫成一般多雲，風向假設東北",
@@ -302,35 +305,34 @@ const Farm3D = (() => {
     const p = farm(), n = Power.status().now[st.fid] || {}, rt = Power.status().rt, pw = Power.farm(st.fid);
     const src = n.src === "taipower" ? `台電 ${esc(rt.slice(11, 16))}` : n.src === "estimate" ? "依風速推估，非實測" : n.online === false ? "尚未併網" : "等資料";
     const mw = n.src === "taipower" ? num(n.mw, 1) : n.src === "estimate" ? num(n.mw) : "—";
-    return `<small>整場發電・${src}</small>
-      <p class="v3-mw"><b>${mw}</b> MW${mw !== "—" && p.capacity_mw ? `<small>裝置容量的 ${num((n.mw / p.capacity_mw) * 100)}%</small>` : ""}</p>
-      <dl class="v3-farm">${row("風機", pw.units.map(([m, k]) => `${k} 支 ${esc(m)}`).join("、"))}${row("併網點", esc(gridNames()))}</dl>
+    const pct = mw !== "—" && p.capacity_mw ? `・裝置容量的 ${num((n.mw / p.capacity_mw) * 100)}%` : "";
+    return `<div class="v3-mw"><b>${mw}</b> MW<small>整場發電${pct}<br>${src}</small></div>
+      <p class="v3-line">${pw.units.map(([m, k]) => `${k} 支 ${esc(m)}`).join("、")}<br>送往 ${esc(gridNames())}</p>
       ${metHtml()}
-      <dl class="v3-ships">${shipRow()}</dl>
-      <p class="v3-hint">點風機${hasOss(st.fid) ? "、變電站" : ""}或船看資料，雙擊飛過去；拖曳旋轉、滾輪或雙指縮放</p>`;
+      ${shipRow()}`;
   }
   function pickHtml() {
-    const head = (t) => `<div class="v3-head"><b>${t}</b><button type="button" data-act="close" aria-label="關閉">✕</button></div>`;
-    const fly = `<button type="button" class="v3-fly" data-act="fly">飛到這裡</button>`;
+    const head = (t, sub) => `<div class="v3-head"><div><b>${t}</b><small>${sub}</small></div><button type="button" class="v3-fly" data-act="fly">飛到這裡</button><button type="button" class="v3-x" data-act="close" aria-label="關閉">✕</button></div>`;
     if (st.sel.kind === "ship") {
       const v = S.vessels.get(st.sel.id);
       if (!v) return farmHtml();
       const h = heading(v), mins = Math.floor((Date.now() - v.time) / 60000);
-      return head(esc(v.name || "（未知船名）")) + `<dl>${row("MMSI", v.mmsi)}${row("船型", esc(shipTypeName(v.type)))}${row("船長", v.length ? `${v.length} m` : "沒有資料，大小為假設")}
-        ${row("航速", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—")}${row(h ? h[1] : "方向", h ? `${Math.round(h[0])}°` : "沒有回報，只畫位置點")}${row("航行狀態", v.nav != null ? esc(NAV_STATUS[v.nav] || v.nav) : "—")}
-        ${row("最後回報", `${fmtTime(v.time)}（${mins < 1 ? "不到 1 分" : `${mins} 分`}前）`)}${row("來源", esc([...v.sources].join("、")))}</dl>
-        ${isStale(v) ? `<p class="v3-warn">超過 ${S.cfg.events.signal_lost_minutes} 分鐘沒更新，船可能已經不在這裡</p>` : ""}${v.attribution ? `<p class="v3-attr">${esc(v.attribution)}</p>` : ""}${fly}`;
+      return head(esc(v.name || "（未知船名）"), `${esc(shipTypeName(v.type))}・MMSI ${v.mmsi}`) + `<dl class="v3-grid">${row("航速", v.sog != null ? `${v.sog.toFixed(1)} 節` : "—")}${row(h ? h[1] : "方向", h ? `${Math.round(h[0])}°` : "沒回報，只畫位置點")}
+        ${row("航行狀態", v.nav != null ? esc(NAV_STATUS[v.nav] || v.nav) : "—")}${row("船長", v.length ? `${v.length} m` : "沒資料，大小為假設")}
+        ${row("最後回報", `${mins < 1 ? "不到 1 分" : `${mins} 分`}前<small>${fmtTime(v.time)}</small>`)}${row("來源", esc([...v.sources].join("、")))}</dl>
+        ${isStale(v) ? `<p class="v3-warn">超過 ${S.cfg.events.signal_lost_minutes} 分鐘沒更新，船可能已經不在這裡</p>` : ""}${v.attribution ? `<p class="v3-attr">${esc(v.attribution)}</p>` : ""}`;
     }
     if (st.sel.kind === "oss") {
       const o = S.grid.features.find((f) => f.properties.kind === "oss" && f.properties.farm_id === st.fid).properties;
-      return head("海上變電站") + `<dl>${row("位置依據", esc(Power.ossBasis(o.basis)))}${row("送往", esc(gridNames()))}${row("外型", "通用示意，非實際樣貌")}</dl>${fly}`;
+      return head("海上變電站", "外型為通用示意") + `<dl class="v3-grid">${row("送往", esc(gridNames()))}${row("位置依據", esc(Power.ossBasis(o.basis)))}</dl>`;
     }
     const ft = S.turbines.features.find((f) => f.properties.farm === farm().name && f.properties.id === st.sel.id), t = ft.properties, [lon, lat] = ft.geometry.coordinates;
     const { model: m, foundation: fnd } = st.groups.find((g) => g.turbines.some((x) => x.id === t.id)), s = SITE[st.fid];
     const mw = (x) => num(x.rated_kw / 1000, x.rated_kw % 1000 ? 1 : 0);
     const mixed = st.fid === "formosa1" ? `<p class="v3-hint">${Power.farm(st.fid).units.map(([n, k]) => `${k} 支 ${esc(n)}`).join("、")}，資料沒寫各支是哪一種，一律畫成 ${esc(m.name)}</p>` : "";
-    return head(`風機 ${esc(t.id)}`) + `<dl>${row(mixed ? "主要機型" : "機型", `${esc(m.name)}・${mw(m)} MW`)}${row("轉子直徑", `${num(m.rotor_m)} m`)}${row("水下基礎", fnd.text)}${row("風場水深", s.depthText || "沒查到")}${row("座標", t.dms ? esc(t.dms) : `${lat.toFixed(5)}°N ${lon.toFixed(5)}°E`)}${row("座標出處", esc(t.source_notice))}</dl>${mixed}
-      <p class="v3-hint">台電只公布整場發電量，沒有單支風機的資料</p>${fly}`;
+    return head(`風機 ${esc(t.id)}`, `${mixed ? "主要 " : ""}${esc(m.name)}・${mw(m)} MW`) + `<dl class="v3-grid">${row("轉子直徑", `${num(m.rotor_m)} m`)}${row("風場水深", s.depthText || "沒查到")}
+      <div class="wide"><dt>水下基礎</dt><dd>${fnd.text}</dd></div>
+      <div class="wide"><dt>座標・${esc(t.source_notice)}</dt><dd>${t.dms ? esc(t.dms) : `${lat.toFixed(5)}°N ${lon.toFixed(5)}°E`}</dd></div></dl>${mixed}`;
   }
 
   return { Control, select, open, close, has, scene: () => st.scene };
