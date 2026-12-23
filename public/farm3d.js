@@ -74,6 +74,7 @@ const Farm3D = (() => {
       <ul id="v3-note" class="v3-note v3-box" hidden></ul>
       <aside id="v3-list" class="v3-list v3-box" aria-label="船舶清單" inert><div><b>船舶清單</b><button type="button" class="v3-x">收合 ✕</button></div><ul></ul></aside>
       <div class="v3-bottom">
+        <div class="v3-mini2d v3-box"><button type="button" title="回到 2D 地圖" aria-label="回到 2D 地圖"><span>2D 地圖</span></button></div>
         <div class="v3-side">
           <div class="v3-card v3-box"></div>
           <div class="v3-seg v3-views v3-box" role="group" aria-label="視角">${Object.entries(VIEWS).map(([k, v]) => `<button type="button" data-view="${k}">${v}</button>`).join("")}</div>
@@ -81,6 +82,10 @@ const Farm3D = (() => {
       </div>`;
     document.body.append(el);
     el.querySelector(".v3-back").addEventListener("click", close);
+    el.querySelector(".v3-mini2d > button").addEventListener("click", () => {
+      close();
+      if (MOBILE.matches) $('#tabs [data-tab="map"]').click(); // 手機可能是從「風場」分頁進來的
+    });
     el.querySelector(".v3-info").addEventListener("click", () => showNote(el.querySelector(".v3-note").hidden));
     el.querySelector(".v3-stage").addEventListener("pointerdown", () => { showNote(false); if (st.list && tight()) showList(false); }); // 點畫面就收起說明；畫面窄時連清單一起收
     el.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
@@ -110,7 +115,45 @@ const Farm3D = (() => {
     });
     document.addEventListener("visibilitychange", () => { if (st.open) document.hidden ? st.scene?.stop() : st.scene?.start(); });
     Met.onUpdate(() => setTimeout(() => { if (st.open) sync(); })); // 等 Power 先算完新的發電量
-    new ResizeObserver(() => inset()).observe(el.querySelector(".v3-bottom"));
+    new ResizeObserver(() => inset()).observe(el.querySelector(".v3-side"));
+  }
+  // 左下角的小地圖：把 2D 地圖本身搬進來縮小顯示，所以船位、圖層都和 2D 一致，也不用多開一張地圖；回 2D 時搬回原位、還原視野
+  const mini = { home: null, cam: null, eye: null, key: "" };
+  function dockMap() {
+    const box = map.getContainer();
+    mini.cam = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
+    map.stop();
+    mini.home = document.createComment("map");
+    box.replaceWith(mini.home);
+    st.el.querySelector(".v3-mini2d").prepend(box);
+    map.resize();
+    if (!mini.eye) {
+      const e = document.createElement("div");
+      e.className = "v3-eye";
+      e.innerHTML = `<svg viewBox="-22 -22 44 44" width="44" height="44" aria-hidden="true"><path d="M0 0-11-19A22 22 0 0 1 11-19Z"/><circle r="4.5"/></svg>`;
+      mini.eye = new maplibregl.Marker({ element: e, rotationAlignment: "map" });
+    }
+    mini.key = "";
+    lookAt(0, farmCentre());
+  }
+  function undockMap() {
+    if (!mini.home) return;
+    mini.eye.remove();
+    map.stop();
+    mini.home.replaceWith(map.getContainer());
+    mini.home = null;
+    map.resize();
+    map.jumpTo(mini.cam);
+  }
+  // 標出 3D 正在看的位置和方向（北方朝上）；看的地方跑出風場時，小地圖把範圍拉大
+  function lookAt(a, [lon, lat]) {
+    if (!mini.home) return;
+    mini.eye.setLngLat([lon, lat]).setRotation((-a * 180) / Math.PI).addTo(map);
+    const [s, w, n, e] = boxOf(), out = lon < w || lon > e || lat < s || lat > n;
+    const key = out ? `${lon.toFixed(2)},${lat.toFixed(2)}` : "in";
+    if (key === mini.key) return;
+    map.fitBounds([[Math.min(w, lon), Math.min(s, lat)], [Math.max(e, lon), Math.max(n, lat)]], { padding: 12, bearing: 0, pitch: 0, duration: mini.key ? 400 : 0 });
+    mini.key = key;
   }
   // 說明平常收在左上角的 ⓘ 裡，不擋畫面
   function showNote(on) {
@@ -161,6 +204,7 @@ const Farm3D = (() => {
     st.back = document.activeElement;
     $("#tooltip").hidden = true;
     st.el.hidden = false; showNote(false); st.near = []; showList(false);
+    dockMap();
     st.el.setAttribute("aria-label", `${farm().name} 3D 檢視`);
     st.el.querySelector(".v3-title b").textContent = farm().name;
     st.el.querySelector("[data-view=oss]").textContent = hasOss(fid) ? VIEWS.oss : "風機近看";
@@ -186,8 +230,9 @@ const Farm3D = (() => {
         st.sceneFid = fid;
         st.scene.onLost = () => message("顯示卡中斷了 3D 畫面，請回 2D 地圖後重新整理網頁");
         const n = st.el.querySelector(".v3-compass .n"), w = st.el.querySelector(".v3-compass .w");
-        st.scene.onFrame = (a) => { // a＝鏡頭在目標的哪個方位；羅盤跟著轉
+        st.scene.onFrame = (a, at) => { // a＝鏡頭在目標的哪個方位；羅盤跟著轉
           const deg = (a * 180) / Math.PI;
+          lookAt(a, at);
           n.setAttribute("transform", `rotate(${deg.toFixed(1)})`);
           w.setAttribute("transform", `rotate(${(deg + (wind().wd ?? 45) + 180).toFixed(1)})`);
         };
@@ -208,6 +253,7 @@ const Farm3D = (() => {
     clearInterval(st.timer); clearInterval(st.shipTimer);
     st.scene?.stop();
     st.el.hidden = true;
+    undockMap();
     Power.setVisible(LAYER_ON["電力流向"] !== false);
     Flow.setVisible(LAYER_ON["風場流線"] !== false && !Sat.shown());
     st.back?.focus?.({ preventScroll: true });
@@ -302,6 +348,7 @@ const Farm3D = (() => {
     const notes = [
       `點風機${hasOss(st.fid) ? "、變電站" : ""}或船看資料，雙擊飛過去；拖曳旋轉、滾輪或雙指縮放`,
       farm().status === "施工中" && "施工中，畫的是全部完工的樣子",
+      "左下角是縮小的 2D 地圖，綠色扇形是 3D 正在看的位置和方向，點一下回到 2D",
       big ? `設備放大 ${st.big || 2.5} 倍` : "風機間距與大小照實際比例（輪轂高度為假設）",
       st.view === "under" ? `水深${s.depthText ? `取約 ${s.depth} m` : `沒查到，假設 ${s.depth} m`}` : hasOss(st.fid) && "變電站外型為示意",
       st.view === "under" && (!arr.length ? "陣列海纜沒有公告線位，未畫" : sch ? "部分或全部海纜線位為示意" : "陣列海纜依公告或業者座標"),
@@ -327,7 +374,7 @@ const Farm3D = (() => {
   function inset(force) {
     if (!st.open || !st.scene) return;
     if (st.sel && st.view && force !== true) return; // 點選時卡片變高，不要把剛點的風機推出畫面；「飛到這裡」才重新置中
-    const land = LANDSCAPE.matches, side = st.el.querySelector(".v3-side"), bottom = st.el.querySelector(".v3-bottom");
+    const land = LANDSCAPE.matches, side = st.el.querySelector(".v3-side"), bottom = st.el.querySelector(".v3-side");
     const narrow = !MOBILE.matches && innerWidth < 1100; // 電腦窄視窗：主體往左移，不被卡片蓋住
     st.scene.setInset(land || narrow ? side.offsetWidth : 0, MOBILE.matches && !land ? bottom.offsetHeight : 0);
   }

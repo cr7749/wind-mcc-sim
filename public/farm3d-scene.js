@@ -893,7 +893,7 @@ export function createScene(root, data, { quality = "auto", mobile = false, onSe
     }
     renderer.render(scene, cam);
     placePills();
-    api.onFrame?.(Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z));
+    api.onFrame?.(Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z), [data.origin[0] + ctl.target.x / kx, data.origin[1] - ctl.target.z / kz]);
   }
   function start() {
     if (running) return;
