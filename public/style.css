@@ -209,8 +209,12 @@ button:hover { border-color: var(--ink-2); }
 .map-ico[hidden], .sat-ctl[hidden] { display: none; }
 .maplibregl-ctrl-top-left > .v3-open { margin-right: 0; }
 .maplibregl-ctrl-top-left > .sat-ctl { clear: none; position: relative; }
+/* 衛星 icon：藍色、只有圖示微微發光（和旁邊綠色的 3D 同一套）；疊圖開著時外框也變藍 */
+.sat-open { color: #6db3ff; }
+.sat-open svg { filter: drop-shadow(0 0 4px rgba(77,160,255,.6)); }
+.sat-open:hover { color: #b5d8ff; }
 .sat-open[aria-expanded="true"] { border-color: var(--ink-1); }
-.sat-open.on { color: #8cc0f8; border-color: var(--accent); }
+.sat-open.on { border-color: var(--accent); background: #12283f; }
 .sat-panel { position: absolute; top: 44px; left: 0; }
 .v3-open:not([hidden]) + .sat-ctl .sat-panel { left: -48px; } /* 對齊 3D icon 的左邊 */
 .sat-panel { width: 250px; background: rgba(25,25,25,.94); border: 1px solid var(--axis); border-radius: 4px; padding: 8px 10px; color: var(--ink-1); font-size: 12px; pointer-events: auto; }
