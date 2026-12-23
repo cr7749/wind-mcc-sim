@@ -2,7 +2,7 @@
   "port": 3000,
   "ais": {
     "url": "wss://ais.openwaters.io/v1/stream",
-    "default_area": "taichung",
+    "default_area": "west_tw",
     "areas": {
       "taichung": { "label": "台中外海", "bbox": [24.0, 119.9, 24.5, 120.6] },
       "west_tw": { "label": "台灣西部", "bbox": [22.0, 118.5, 25.5, 121.0] }
