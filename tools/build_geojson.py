@@ -472,11 +472,12 @@ def build():
         turbines += turbines_trailing_id(k, "海龍二號", "Hai Long 2")
     turbines += turbines_from("26-198", "風機位置", "海龍二號", "Hai Long 2")
 
-    # 9. 海龍三號（施工範圍）
-    farm("hailong3", "海龍三號", "Hai Long 3", "施工中",
+    # 9. 海龍三號（範圍取自施工布告；狀態依完工併網報導）
+    farm("hailong3", "海龍三號", "Hai Long 3", "運轉中",
          {"type": "Polygon", "coordinates": [ring(ordered(section("24-34", "(B) 離岸風場-海龍三")))]},
          "boundary", "construction_area", "24-34", related=["25-189", "26-47"],
-         status_note="施工期依 115 年第 47(暫) 號布告展延至 115-12-31。")
+         status_note="海龍計畫 2026-11-17 宣布完工，二號、三號合計 73 座風機全數併網（工商時報、自由財經報導）；"
+                     "預計 2027 年全面商轉。航船布告還沒有三號的完工公告，最後一份施工布告（115 年第 47(暫) 號）工期到 115-12-31。")
 
     # 10. 台電二期（施工範圍）
     farm("tpc2", "台電離岸風力第二期", "Taipower Offshore Wind Phase 2", "施工中",

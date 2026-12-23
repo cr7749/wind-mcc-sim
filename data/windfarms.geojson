@@ -864,7 +864,7 @@
     "id": "hailong3",
     "name": "海龍三號",
     "name_en": "Hai Long 3",
-    "status": "施工中",
+    "status": "運轉中",
     "capacity_mw": 512,
     "capacity_source": "https://www.power-technology.com/projects/hailong-offshore-wind-power-project-taiwan/",
     "capacity_source_name": "Power Technology〈Hailong Offshore Wind Power Project〉",
@@ -882,7 +882,7 @@
      "115 年第 47(暫) 號航船布告"
     ],
     "note": "範圍取自能源署許可場址（海龍三號離岸風力發電計畫）。原本採用的 113 年第 34(暫) 號航船布告（construction_area）與它重疊：占場址 100%、占原範圍 100%。",
-    "status_note": "施工期依 115 年第 47(暫) 號布告展延至 115-12-31。"
+    "status_note": "海龍計畫 2026-11-17 宣布完工，二號、三號合計 73 座風機全數併網（工商時報、自由財經報導）；預計 2027 年全面商轉。航船布告還沒有三號的完工公告，最後一份施工布告（115 年第 47(暫) 號）工期到 115-12-31。"
    }
   },
   {
