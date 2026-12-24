@@ -185,6 +185,14 @@
    "title": "MagicPort：Wind Express 80（MMSI、尺寸）",
    "url": "https://magicport.ai/vessels/offshore/wind-express-80-mmsi-416012297"
   },
+  "haiduong": {
+   "title": "MyShipTracking：Hai Duong 06",
+   "url": "https://www.myshiptracking.com/vessels/hai-duong-06-mmsi-574005720-imo-9388625"
+  },
+  "haiduong_id": {
+   "title": "VesselFinder：Hai Duong 06（尺寸）",
+   "url": "https://www.vesselfinder.com/vessels/details/9388625"
+  },
   "tiamat_id": {
    "title": "Boskalis：Boka Tiamat 規格表（IMO）",
    "url": "https://boskalis.com/media/eunhpewi/boka_tiamat.pdf"
@@ -1201,6 +1209,21 @@
    "beam": 15,
    "src": [
     "fm_found"
+   ]
+  },
+  {
+   "name": "Hai Duong 06",
+   "mmsi": [
+    574005720
+   ],
+   "imo": 9388625,
+   "kind": "work",
+   "stated": "Anchor Handling Vessel（錨作業拖船）",
+   "len": 73.2,
+   "beam": 20,
+   "src": [
+    "haiduong",
+    "haiduong_id"
    ]
   },
   {

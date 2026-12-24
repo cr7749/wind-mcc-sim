@@ -57,6 +57,8 @@ SOURCES = {
     "hercules_id": ("MagicPort：SFE Hercules（MMSI）", "https://magicport.ai/vessels/offshore/sfe-hercules-mmsi-352004010"),
     "pioneer_id": ("MagicPort：SFE Pioneer（MMSI）", "https://magicport.ai/vessels/offshore/sfe-pioneer-mmsi-352537000"),
     "express80_id": ("MagicPort：Wind Express 80（MMSI、尺寸）", "https://magicport.ai/vessels/offshore/wind-express-80-mmsi-416012297"),
+    "haiduong": ("MyShipTracking：Hai Duong 06", "https://www.myshiptracking.com/vessels/hai-duong-06-mmsi-574005720-imo-9388625"),
+    "haiduong_id": ("VesselFinder：Hai Duong 06（尺寸）", "https://www.vesselfinder.com/vessels/details/9388625"),
     "tiamat_id": ("Boskalis：Boka Tiamat 規格表（IMO）", "https://boskalis.com/media/eunhpewi/boka_tiamat.pdf"),
     "hornbill": ("Baird Maritime：Fugro 又德風場地質調查", "https://www.bairdmaritime.com/offshore/exploration-development/subsea-surveying/fugro-secures-geotechnical-site-investigation-contract-for-offshore-wind-farm-in-taiwan"),
     "hornbill_id": ("VesselFinder：Pacific Hornbill（MMSI、尺寸）", "https://www.vesselfinder.com/vessels/details/9579119"),
@@ -147,6 +149,7 @@ SHIPS = [
     ("探勘船克里司朵號 MMA Crystal", 416254600, 9594212, "work", "Tug（拖船）", 70.05, 17, "fm_found"),
     ("CSBC 16", 416080000, 9559030, "work", "Tug（拖船）", 76, 18.5, "fm_found"),
     ("Binh An", 574335000, 9246126, "work", "Tug（拖船）", 60.4, 15, "fm_found"),
+    ("Hai Duong 06", 574005720, 9388625, "work", "Anchor Handling Vessel（錨作業拖船）", 73.2, 20, "haiduong haiduong_id"),
     # 駁船
     ("CSBC No.15", 416046000, None, "barge", "Barge（駁船）", 140, 41, "fm_found tpc2_found"),
     ("TIPM 514001", 416006589, None, "barge", "Barge（駁船）", 134.44, 41, "fm_found"),
